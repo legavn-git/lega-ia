@@ -1,0 +1,2415 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEGA IA Platform — Bảo Tàng Sống Văn Hoá Việt</title>
+<meta name="description" content="Khám phá hồn Việt · Định danh căn tính · Số hoá di sản — Nền tảng AI Agent-first cho văn hoá Việt Nam">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23C8633C'/%3E%3Ctext x='50' y='68' font-family='Georgia' font-size='60' font-weight='700' fill='%23F5EFE0' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+<style>
+  /* =========================================================
+     PHÙ SA VIỆT — Design Tokens
+     ========================================================= */
+  :root {
+    /* Primary palette */
+    --terracotta:   #C8633C;        /* đất nung */
+    --terracotta-d: #9F4A2A;
+    --terracotta-l: #E89472;
+    --olive:        #7C8A3D;        /* lúa non */
+    --olive-d:      #5A6428;
+    --olive-l:      #B5C175;
+    --hue-purple:   #8B5A8C;        /* tím Huế */
+    --hue-purple-l: #C19BC2;
+
+    /* Neutrals */
+    --cream:        #F5EFE0;        /* kem giấy dó */
+    --cream-dark:   #E8DFC9;
+    --paper:        #FFFCF5;
+    --ink:          #2D2418;        /* mực tàu */
+    --ink-soft:     #5C4E40;
+    --ink-mute:     #8B7E6E;
+
+    /* System */
+    --gold:         #D4A574;
+    --jade:         #4A6B5C;
+    --shadow-sm:    0 2px 8px rgba(45,36,24,0.06);
+    --shadow:       0 4px 24px rgba(45,36,24,0.10);
+    --shadow-lg:    0 12px 48px rgba(45,36,24,0.16);
+    --radius:       16px;
+    --radius-sm:    10px;
+    --radius-lg:    24px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: var(--cream-dark); border-radius: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+
+  /* =========================================================
+     TOP NAVIGATION
+     ========================================================= */
+  .topnav {
+    position: sticky;
+    top: 0;
+    background: var(--paper);
+    border-bottom: 1px solid var(--cream-dark);
+    padding: 14px 32px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    z-index: 50;
+    backdrop-filter: blur(12px);
+    background: rgba(255,252,245,0.92);
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .nav-brand-mark {
+    width: 38px;
+    height: 38px;
+    background: linear-gradient(135deg, var(--terracotta), var(--terracotta-d));
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    color: var(--cream);
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 18px;
+    box-shadow: 0 2px 8px rgba(200,99,60,0.3);
+  }
+
+  .nav-brand-text {
+    line-height: 1;
+  }
+  .nav-brand-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--terracotta);
+  }
+  .nav-brand-text p {
+    font-size: 9px;
+    color: var(--ink-mute);
+    letter-spacing: 1.5px;
+    margin-top: 2px;
+    font-weight: 600;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 4px;
+    list-style: none;
+    margin-left: 24px;
+  }
+
+  .nav-link {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+  }
+
+  .nav-link:hover {
+    background: var(--cream);
+    color: var(--terracotta);
+  }
+
+  .nav-link.active {
+    background: var(--cream-dark);
+    color: var(--terracotta-d);
+    font-weight: 600;
+  }
+
+  .nav-spacer { flex: 1; }
+
+  .nav-search {
+    background: var(--cream);
+    border: 1px solid transparent;
+    padding: 8px 14px 8px 36px;
+    border-radius: 20px;
+    width: 220px;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--ink);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238B7E6E' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 12px center;
+    transition: all 0.2s;
+  }
+  .nav-search:focus {
+    outline: none;
+    border-color: var(--terracotta);
+    background-color: var(--paper);
+    width: 260px;
+  }
+
+  .btn {
+    padding: 9px 20px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-ghost { background: transparent; color: var(--ink-soft); }
+  .btn-ghost:hover { background: var(--cream); color: var(--terracotta); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--terracotta), var(--terracotta-d));
+    color: var(--paper);
+    box-shadow: 0 2px 8px rgba(200,99,60,0.25);
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(200,99,60,0.35); }
+  .btn-secondary {
+    background: var(--cream);
+    color: var(--ink);
+    border: 1px solid var(--cream-dark);
+  }
+  .btn-secondary:hover { background: var(--cream-dark); }
+  .btn-pro {
+    background: linear-gradient(135deg, var(--gold), #B8924F);
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  /* =========================================================
+     PAGE CONTAINERS
+     ========================================================= */
+  .page {
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* =========================================================
+     HOMEPAGE — HERO
+     ========================================================= */
+  .hero {
+    padding: 80px 32px 60px;
+    text-align: center;
+    position: relative;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(200,99,60,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(139,90,140,0.06) 0%, transparent 50%);
+  }
+
+  .hero-eyebrow {
+    display: inline-block;
+    padding: 6px 16px;
+    background: var(--cream-dark);
+    color: var(--terracotta-d);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 6vw, 64px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    color: var(--ink);
+  }
+  .hero h1 .accent {
+    color: var(--terracotta);
+    font-style: italic;
+  }
+  .hero h1 .ornament {
+    color: var(--olive);
+    font-weight: 400;
+  }
+
+  .hero-tagline {
+    font-size: 18px;
+    color: var(--ink-soft);
+    max-width: 640px;
+    margin: 0 auto 36px;
+    line-height: 1.6;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn-lg { padding: 14px 28px; font-size: 15px; border-radius: 26px; }
+
+  .hero-stats {
+    margin-top: 56px;
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--terracotta);
+  }
+  .hero-stat-label {
+    font-size: 12px;
+    color: var(--ink-mute);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* =========================================================
+     AGENT FIRST HOOK — Trên Hero
+     ========================================================= */
+  .agent-hook {
+    max-width: 720px;
+    margin: 48px auto 0;
+    background: var(--paper);
+    border: 1.5px solid var(--cream-dark);
+    border-radius: var(--radius-lg);
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    box-shadow: var(--shadow);
+    text-align: left;
+  }
+
+  .agent-hook-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--hue-purple), var(--hue-purple-l));
+    display: grid;
+    place-items: center;
+    color: var(--paper);
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 24px;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .agent-hook-avatar::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 12px;
+    height: 12px;
+    background: var(--olive);
+    border: 2px solid var(--paper);
+    border-radius: 50%;
+  }
+
+  .agent-hook-text { flex: 1; }
+  .agent-hook-text strong {
+    font-family: 'Playfair Display', serif;
+    color: var(--hue-purple);
+    font-size: 16px;
+  }
+  .agent-hook-text p {
+    margin-top: 2px;
+    color: var(--ink-soft);
+    font-size: 14px;
+  }
+
+  .agent-hook-btn {
+    background: var(--hue-purple);
+    color: var(--paper);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .agent-hook-btn:hover { background: #6d4470; }
+
+  /* =========================================================
+     SECTION GENERIC
+     ========================================================= */
+  .section {
+    padding: 64px 32px;
+  }
+  .section-alt {
+    background: var(--paper);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .section-header h2 .ornament {
+    color: var(--olive);
+    font-weight: 400;
+    margin: 0 12px;
+  }
+  .section-header p {
+    color: var(--ink-soft);
+    font-size: 16px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* =========================================================
+     3 PILLARS CARDS
+     ========================================================= */
+  .pillar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .pillar-card {
+    background: var(--paper);
+    border: 1.5px solid var(--cream-dark);
+    border-radius: var(--radius-lg);
+    padding: 36px 28px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .pillar-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--accent, var(--terracotta));
+  }
+  .pillar-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--accent, var(--terracotta));
+  }
+  .pillar-card[data-color="terracotta"] { --accent: var(--terracotta); }
+  .pillar-card[data-color="olive"]      { --accent: var(--olive); }
+  .pillar-card[data-color="purple"]     { --accent: var(--hue-purple); }
+
+  .pillar-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius);
+    background: var(--accent);
+    display: grid;
+    place-items: center;
+    color: var(--paper);
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+
+  .pillar-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .pillar-tagline {
+    font-style: italic;
+    color: var(--accent);
+    font-size: 13px;
+    margin-bottom: 14px;
+    font-family: 'Playfair Display', serif;
+  }
+  .pillar-desc {
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  .pillar-features {
+    list-style: none;
+    margin-bottom: 20px;
+  }
+  .pillar-features li {
+    font-size: 13px;
+    color: var(--ink-soft);
+    padding: 4px 0;
+    display: flex;
+    gap: 8px;
+  }
+  .pillar-features li::before {
+    content: '◆';
+    color: var(--accent);
+    font-size: 8px;
+    margin-top: 8px;
+  }
+  .pillar-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+  }
+
+  /* =========================================================
+     CONTENT CARDS GRID
+     ========================================================= */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .content-card {
+    background: var(--paper);
+    border: 1px solid var(--cream-dark);
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .content-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+  .content-card-image {
+    height: 160px;
+    background: linear-gradient(135deg, var(--cream-dark), var(--cream));
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    color: var(--terracotta);
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-style: italic;
+    font-weight: 600;
+  }
+  .content-card-image[data-color="olive"] { background: linear-gradient(135deg, #B5C175, var(--olive-l)); color: var(--olive-d); }
+  .content-card-image[data-color="purple"] { background: linear-gradient(135deg, var(--hue-purple-l), #DCB8DD); color: var(--hue-purple); }
+  .content-card-image[data-color="terracotta"] { background: linear-gradient(135deg, var(--terracotta-l), #F5B898); color: var(--terracotta-d); }
+
+  .content-card-body {
+    padding: 16px 18px 20px;
+  }
+  .content-card-tag {
+    font-size: 10px;
+    color: var(--terracotta);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .content-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .content-card-meta {
+    font-size: 12px;
+    color: var(--ink-mute);
+  }
+
+  /* Heritage product card */
+  .product-card .content-card-image {
+    background: linear-gradient(135deg, #E8DFC9, #D4C49B);
+    color: var(--terracotta-d);
+    font-size: 22px;
+    text-align: center;
+    padding: 20px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.2;
+  }
+  .product-card .content-card-tag { color: var(--olive); }
+  .product-badge {
+    display: inline-block;
+    background: var(--olive-l);
+    color: var(--olive-d);
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 600;
+    margin-top: 8px;
+  }
+
+  /* =========================================================
+     KHÁM PHÁ HUB
+     ========================================================= */
+  .page-hero {
+    padding: 56px 32px 32px;
+    text-align: center;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(124,138,61,0.08) 0%, transparent 50%);
+  }
+  .page-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 44px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .page-hero p {
+    color: var(--ink-soft);
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+  }
+
+  .tab-bar {
+    display: flex;
+    gap: 4px;
+    background: var(--paper);
+    border: 1px solid var(--cream-dark);
+    padding: 4px;
+    border-radius: 30px;
+    width: fit-content;
+    margin: 24px auto 32px;
+  }
+  .tab-btn {
+    padding: 8px 18px;
+    border: none;
+    background: transparent;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    transition: all 0.2s;
+  }
+  .tab-btn.active {
+    background: var(--terracotta);
+    color: var(--paper);
+  }
+
+  /* Persona grid - bigger */
+  .persona-big-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .persona-big-card {
+    background: var(--paper);
+    border: 1px solid var(--cream-dark);
+    border-radius: var(--radius-lg);
+    padding: 28px 24px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    position: relative;
+  }
+  .persona-big-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+    border-color: var(--terracotta);
+  }
+  .persona-big-avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    margin: 0 auto 16px;
+    display: grid;
+    place-items: center;
+    color: var(--paper);
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 38px;
+  }
+  .persona-big-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .persona-big-card .role {
+    font-style: italic;
+    color: var(--terracotta);
+    font-size: 13px;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 12px;
+  }
+  .persona-big-card .desc {
+    color: var(--ink-soft);
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+  .persona-tags {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .persona-tag {
+    font-size: 10px;
+    background: var(--cream);
+    color: var(--ink-soft);
+    padding: 3px 10px;
+    border-radius: 10px;
+  }
+  .auth-mini {
+    color: var(--gold);
+    font-size: 12px;
+  }
+  .auth-mini-num {
+    color: var(--ink-mute);
+    font-size: 11px;
+    margin-left: 4px;
+  }
+
+  /* =========================================================
+     CHAT VIEW
+     ========================================================= */
+  .chat-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr 280px;
+    height: calc(100vh - 70px);
+    overflow: hidden;
+  }
+  .chat-side {
+    background: var(--paper);
+    border-right: 1px solid var(--cream-dark);
+    padding: 24px 16px;
+    overflow-y: auto;
+  }
+  .chat-side-right {
+    border-right: none;
+    border-left: 1px solid var(--cream-dark);
+  }
+  .chat-side-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--ink-mute);
+    font-weight: 700;
+    margin: 16px 0 10px;
+  }
+  .chat-side-item {
+    padding: 10px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s;
+    margin-bottom: 4px;
+  }
+  .chat-side-item:hover { background: var(--cream); }
+  .chat-side-item.active { background: var(--cream-dark); }
+  .chat-side-item-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--paper);
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .chat-side-item-info { line-height: 1.2; }
+  .chat-side-item-info strong { font-size: 13px; color: var(--ink); }
+  .chat-side-item-info span { font-size: 11px; color: var(--ink-mute); }
+
+  .chat-main {
+    display: flex;
+    flex-direction: column;
+    background: var(--cream);
+  }
+  .chat-header2 {
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--cream-dark);
+    background: var(--paper);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .chat-window2 {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px;
+  }
+  .chat-msg {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+    align-items: flex-end;
+  }
+  .chat-msg.user { flex-direction: row-reverse; }
+  .chat-msg-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--paper);
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .chat-msg-bubble {
+    max-width: 70%;
+    padding: 12px 16px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.6;
+    background: var(--paper);
+    border: 1px solid var(--cream-dark);
+  }
+  .chat-msg.user .chat-msg-bubble {
+    background: linear-gradient(135deg, var(--terracotta-l), #F5B898);
+    color: var(--ink);
+    border: none;
+  }
+  .chat-msg-bubble em { color: var(--terracotta); font-family: 'Playfair Display', serif; }
+  .chat-cite-chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .chat-cite-chip {
+    font-size: 10px;
+    background: var(--olive-l);
+    color: var(--olive-d);
+    padding: 3px 8px;
+    border-radius: 10px;
+  }
+
+  .chat-input2 {
+    padding: 16px 24px;
+    border-top: 1px solid var(--cream-dark);
+    background: var(--paper);
+    display: flex;
+    gap: 10px;
+  }
+  .chat-input2 input {
+    flex: 1;
+    padding: 12px 18px;
+    border: 1.5px solid var(--cream-dark);
+    border-radius: 24px;
+    background: var(--cream);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+  }
+  .chat-input2 input:focus { border-color: var(--terracotta); background: var(--paper); }
+  .chat-send {
+    background: var(--terracotta);
+    color: var(--paper);
+    border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 22px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+
+  /* =========================================================
+     CĂN TÍNH TEST — Conversational
+     ========================================================= */
+  .test-layout {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+
+  .test-progress {
+    margin-bottom: 28px;
+    text-align: center;
+  }
+  .test-progress-bar {
+    height: 6px;
+    background: var(--cream-dark);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+  .test-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--terracotta), var(--hue-purple));
+    transition: width 0.4s;
+  }
+  .test-progress-text {
+    font-size: 12px;
+    color: var(--ink-mute);
+    letter-spacing: 1px;
+  }
+
+  .test-conversation {
+    background: var(--paper);
+    border: 1px solid var(--cream-dark);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    box-shadow: var(--shadow);
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .test-agent-msg {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .test-agent-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--hue-purple), var(--hue-purple-l));
+    display: grid;
+    place-items: center;
+    color: var(--paper);
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .test-agent-question {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--ink);
+    flex: 1;
+  }
+  .test-agent-question .lead {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--hue-purple);
+    font-family: 'Be Vietnam Pro';
+    font-weight: 600;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .test-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .test-option {
+    background: var(--cream);
+    border: 1.5px solid transparent;
+    padding: 14px 18px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    font-size: 14.5px;
+    color: var(--ink);
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .test-option:hover {
+    background: var(--paper);
+    border-color: var(--hue-purple);
+  }
+  .test-option.selected {
+    background: var(--hue-purple-l);
+    border-color: var(--hue-purple);
+  }
+  .test-option-marker {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--ink-mute);
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+  }
+  .test-option.selected .test-option-marker {
+    border-color: var(--hue-purple);
+    background: var(--hue-purple);
+  }
+  .test-option.selected .test-option-marker::after {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--paper);
+    border-radius: 50%;
+  }
+
+  .test-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--cream-dark);
+  }
+
+  .test-methodology {
+    margin-top: 24px;
+    padding: 16px 20px;
+    background: var(--cream-dark);
+    border-radius: var(--radius);
+    font-size: 12px;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  .test-methodology strong { color: var(--terracotta-d); }
+
+  /* =========================================================
+     KẾT QUẢ CĂN TÍNH
+     ========================================================= */
+  .result-layout {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+
+  .result-card {
+    background: linear-gradient(135deg, var(--paper) 0%, var(--cream) 100%);
+    border: 2px solid var(--cream-dark);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+  }
+  .result-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--terracotta), var(--hue-purple), var(--olive));
+  }
+
+  .result-header {
+    text-align: center;
+    padding: 48px 32px 32px;
+    border-bottom: 1px dashed var(--cream-dark);
+  }
+  .result-eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .result-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 44px;
+    font-weight: 800;
+    color: var(--terracotta);
+    line-height: 1.1;
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+  .result-subtitle {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .result-avatar-big {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--terracotta), var(--hue-purple));
+    margin: 24px auto 16px;
+    display: grid;
+    place-items: center;
+    color: var(--paper);
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    font-weight: 700;
+    box-shadow: 0 8px 32px rgba(200,99,60,0.25);
+  }
+  .result-match {
+    display: inline-block;
+    background: var(--olive-l);
+    color: var(--olive-d);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 10px;
+  }
+
+  .result-traits {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 32px;
+    border-bottom: 1px dashed var(--cream-dark);
+  }
+  .trait-box {
+    text-align: center;
+    padding: 16px;
+  }
+  .trait-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--ink-mute);
+    margin-bottom: 6px;
+  }
+  .trait-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .result-explain {
+    padding: 28px 32px;
+  }
+  .result-explain h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  .result-explain p {
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+  }
+
+  .result-recommend {
+    padding: 24px 32px;
+    background: var(--cream);
+  }
+  .result-recommend h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+  .recommend-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .recommend-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--paper);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+  }
+
+  .result-actions {
+    padding: 24px 32px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* =========================================================
+     DI SẢN SỐ — B2B Landing
+     ========================================================= */
+  .b2b-hero {
+    background: linear-gradient(135deg, var(--olive-d) 0%, var(--olive) 100%);
+    color: var(--paper);
+    padding: 80px 32px;
+    text-align: center;
+  }
+  .b2b-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .b2b-hero h1 .accent {
+    color: var(--gold);
+    font-style: italic;
+  }
+  .b2b-hero p {
+    font-size: 18px;
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto 28px;
+  }
+  .b2b-hero .btn-primary {
+    background: var(--paper);
+    color: var(--olive-d);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+  .b2b-hero .btn-secondary {
+    background: transparent;
+    border: 1.5px solid rgba(255,255,255,0.3);
+    color: var(--paper);
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .feature-card {
+    padding: 24px;
+    background: var(--paper);
+    border-radius: var(--radius);
+    border: 1px solid var(--cream-dark);
+  }
+  .feature-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    background: var(--olive-l);
+    color: var(--olive-d);
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    margin-bottom: 14px;
+  }
+  .feature-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    margin-bottom: 6px;
+  }
+  .feature-card p {
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .price-card {
+    background: var(--paper);
+    border: 1.5px solid var(--cream-dark);
+    border-radius: var(--radius-lg);
+    padding: 32px 24px;
+    text-align: center;
+    position: relative;
+  }
+  .price-card.featured {
+    border-color: var(--olive);
+    transform: scale(1.05);
+    box-shadow: var(--shadow);
+  }
+  .price-card.featured::before {
+    content: 'KHUYẾN NGHỊ';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--olive);
+    color: var(--paper);
+    padding: 4px 14px;
+    border-radius: 12px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+  }
+  .price-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .price-tag {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: var(--olive-d);
+    font-weight: 700;
+    margin: 16px 0 4px;
+  }
+  .price-tag .unit { font-size: 14px; color: var(--ink-mute); font-weight: 400; }
+  .price-suit {
+    font-size: 12px;
+    color: var(--ink-mute);
+    margin-bottom: 20px;
+  }
+  .price-features {
+    list-style: none;
+    text-align: left;
+    margin-bottom: 24px;
+  }
+  .price-features li {
+    padding: 6px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+    display: flex;
+    gap: 8px;
+  }
+  .price-features li::before {
+    content: '✓';
+    color: var(--olive);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* B2B agent CTA box */
+  .b2b-agent-cta {
+    background: linear-gradient(135deg, var(--paper), var(--cream));
+    border: 1.5px solid var(--olive-l);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    max-width: 800px;
+    margin: 40px auto 0;
+  }
+  .b2b-agent-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--olive), var(--olive-d));
+    display: grid;
+    place-items: center;
+    color: var(--paper);
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .b2b-agent-text { flex: 1; }
+  .b2b-agent-text h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--olive-d);
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+  .b2b-agent-text p {
+    color: var(--ink-soft);
+    font-size: 14px;
+  }
+
+  /* =========================================================
+     LINH AGENT — Floating
+     ========================================================= */
+  .linh-fab {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--hue-purple), var(--hue-purple-l));
+    color: var(--paper);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-lg);
+    z-index: 100;
+    transition: transform 0.2s;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 26px;
+    border: 3px solid var(--paper);
+  }
+  .linh-fab:hover { transform: scale(1.05); }
+  .linh-fab-dot {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 14px;
+    height: 14px;
+    background: var(--terracotta);
+    border-radius: 50%;
+    border: 2px solid var(--paper);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .linh-panel {
+    position: fixed;
+    bottom: 100px;
+    right: 24px;
+    width: 380px;
+    height: 540px;
+    background: var(--paper);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    z-index: 99;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--cream-dark);
+    animation: slideUp 0.3s ease;
+  }
+  .linh-panel.open { display: flex; }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  .linh-panel-header {
+    padding: 18px 20px;
+    background: linear-gradient(135deg, var(--hue-purple), var(--hue-purple-l));
+    color: var(--paper);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .linh-panel-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    display: grid;
+    place-items: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 20px;
+    border: 2px solid rgba(255,255,255,0.4);
+  }
+  .linh-panel-info { flex: 1; }
+  .linh-panel-info strong { display: block; font-family: 'Playfair Display', serif; }
+  .linh-panel-info span { font-size: 11px; opacity: 0.85; font-style: italic; }
+  .linh-panel-close {
+    background: transparent;
+    border: none;
+    color: var(--paper);
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+  }
+  .linh-panel-close:hover { background: rgba(255,255,255,0.15); }
+
+  .linh-panel-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+  }
+  .linh-msg {
+    background: var(--cream);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .linh-suggest {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .linh-suggest-btn {
+    background: var(--paper);
+    border: 1px solid var(--hue-purple-l);
+    color: var(--hue-purple);
+    padding: 8px 12px;
+    border-radius: 14px;
+    font-size: 12px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+  .linh-suggest-btn:hover { background: var(--hue-purple); color: var(--paper); }
+
+  .linh-panel-input {
+    padding: 12px 16px;
+    border-top: 1px solid var(--cream-dark);
+    display: flex;
+    gap: 8px;
+  }
+  .linh-panel-input input {
+    flex: 1;
+    border: 1px solid var(--cream-dark);
+    background: var(--cream);
+    padding: 8px 14px;
+    border-radius: 18px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+  }
+  .linh-panel-input button {
+    background: var(--hue-purple);
+    color: var(--paper);
+    border: none;
+    width: 36px; height: 36px; border-radius: 18px;
+    cursor: pointer;
+    display: grid; place-items: center;
+  }
+
+  /* =========================================================
+     FOOTER
+     ========================================================= */
+  .footer {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 48px 32px 24px;
+    margin-top: 64px;
+  }
+  .footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 32px;
+  }
+  .footer-col h5 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 14px;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li {
+    padding: 4px 0;
+    font-size: 13px;
+    opacity: 0.8;
+    cursor: pointer;
+  }
+  .footer-col ul li:hover { color: var(--gold); }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .footer-brand-mark {
+    width: 36px;
+    height: 36px;
+    background: var(--terracotta);
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    color: var(--cream);
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+  }
+  .footer-tagline {
+    font-style: italic;
+    opacity: 0.7;
+    font-size: 13px;
+    max-width: 280px;
+  }
+  .footer-bottom {
+    text-align: center;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 11px;
+    opacity: 0.6;
+    letter-spacing: 1px;
+  }
+
+  /* =========================================================
+     RESPONSIVE
+     ========================================================= */
+  @media (max-width: 960px) {
+    .pillar-grid, .card-grid, .features-grid, .pricing-grid, .persona-big-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .chat-layout { grid-template-columns: 1fr; }
+    .chat-side, .chat-side-right { display: none; }
+    .nav-search { display: none; }
+    .result-traits { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============== TOP NAV ============== -->
+<nav class="topnav">
+  <a href="#/" class="nav-brand">
+    <div class="nav-brand-mark">L</div>
+    <div class="nav-brand-text">
+      <h1>LEGA IA</h1>
+      <p>BẢO TÀNG SỐNG VĂN HOÁ VIỆT</p>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#/" class="nav-link" data-route="/">Trang chủ</a></li>
+    <li><a href="#/kham-pha" class="nav-link" data-route="/kham-pha">🏛️ Khám Phá</a></li>
+    <li><a href="#/can-tinh" class="nav-link" data-route="/can-tinh">🎭 Căn Tính</a></li>
+    <li><a href="#/di-san-so" class="nav-link" data-route="/di-san-so">🏪 Di Sản Số</a></li>
+  </ul>
+  <div class="nav-spacer"></div>
+  <input class="nav-search" type="search" placeholder="Hỏi Linh tìm gì hôm nay...">
+  <button class="btn btn-ghost">Đăng nhập</button>
+  <button class="btn btn-pro">⭐ Pro</button>
+</nav>
+
+<!-- ============== PAGE: HOMEPAGE ============== -->
+<div id="page-home" class="page active">
+
+  <section class="hero">
+    <span class="hero-eyebrow">v2.0 · MVP DEMO</span>
+    <h1>
+      Bảo Tàng <span class="accent">Sống</span><br>
+      <span class="ornament">— của —</span><br>
+      Văn Hoá Việt
+    </h1>
+    <p class="hero-tagline">
+      Khám phá hồn Việt sâu sắc. Định danh căn tính cá nhân.<br>
+      Giúp doanh nghiệp di sản kể chuyện qua AI Agent — đúng văn hoá, có trích nguồn, được nghệ nhân kiểm duyệt.
+    </p>
+    <div class="hero-cta">
+      <button class="btn btn-primary btn-lg" onclick="navigate('/kham-pha')">Bắt đầu khám phá ▸</button>
+      <button class="btn btn-secondary btn-lg" onclick="navigate('/can-tinh')">Làm test căn tính ▸</button>
+    </div>
+
+    <div class="agent-hook">
+      <div class="agent-hook-avatar">L</div>
+      <div class="agent-hook-text">
+        <strong>Linh — AI Companion của bạn</strong>
+        <p>"Mời người vào chơi với chúng em. Hôm nay người muốn khám phá điều gì về văn hoá Việt?"</p>
+      </div>
+      <button class="agent-hook-btn" onclick="openLinh()">Trò chuyện ▸</button>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">3</div>
+        <div class="hero-stat-label">Persona văn hoá</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">147</div>
+        <div class="hero-stat-label">Nguồn tham khảo</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">100%</div>
+        <div class="hero-stat-label">Câu trả lời có nguồn</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">4.6/5</div>
+        <div class="hero-stat-label">Authenticity Score</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Pillars -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>Ba <span class="ornament">·</span> Cánh Cửa <span class="ornament">·</span> Vào Hồn Việt</h2>
+        <p>Khám phá để hiểu — Định danh để thuộc về — Số hoá để di sản tiếp tục sống</p>
+      </div>
+
+      <div class="pillar-grid">
+        <div class="pillar-card" data-color="terracotta" onclick="navigate('/kham-pha')">
+          <div class="pillar-icon">🏛️</div>
+          <h3>Khám Phá Hồn Việt</h3>
+          <div class="pillar-tagline">"Mỗi câu chuyện là mảnh tâm hồn"</div>
+          <div class="pillar-desc">Trò chuyện với nhân vật văn hoá Việt được tái hiện bằng AI. Đọc, nghe, xem những câu chuyện sâu sắc về di sản — đúng nguồn, có hồn.</div>
+          <ul class="pillar-features">
+            <li>3 Persona AI: Liền Anh Quan Họ, Cụ Đồ Hội An, Bà Ba Cao Lầu</li>
+            <li>Thư viện 147+ nguồn tham khảo</li>
+            <li>Sản phẩm di sản (Thăng Long Chè Việt...)</li>
+          </ul>
+          <a href="#/kham-pha" class="pillar-cta">Khám phá ngay →</a>
+        </div>
+
+        <div class="pillar-card" data-color="purple" onclick="navigate('/can-tinh')">
+          <div class="pillar-icon">🎭</div>
+          <h3>Căn Tính Việt</h3>
+          <div class="pillar-tagline">"Bạn là người Việt kiểu nào?"</div>
+          <div class="pillar-desc">Bộ câu hỏi tâm lý-văn hoá giúp bạn nhận diện vùng văn hoá hợp tâm hồn mình. Dựa trên Big Five × MBTI × Khung Văn hoá Việt.</div>
+          <ul class="pillar-features">
+            <li>Test cơ bản miễn phí (10 câu, ~7 phút)</li>
+            <li>Test sâu Premium: 30 câu + báo cáo PDF</li>
+            <li>Căn Tính Card chia sẻ được</li>
+          </ul>
+          <a href="#/can-tinh" class="pillar-cta">Làm test →</a>
+        </div>
+
+        <div class="pillar-card" data-color="olive" onclick="navigate('/di-san-so')">
+          <div class="pillar-icon">🏪</div>
+          <h3>Số Hoá Di Sản</h3>
+          <div class="pillar-tagline">"Bạn có hồn — chúng tôi giúp kể"</div>
+          <div class="pillar-desc">SaaS dành cho doanh nghiệp di sản, làng nghề, brand văn hoá. Tự động tạo content storytelling, custom persona thương hiệu, đa ngôn ngữ.</div>
+          <ul class="pillar-features">
+            <li>Brand Storytelling AI Engine</li>
+            <li>Origin Story Wizard</li>
+            <li>Cultural Resonance Dashboard</li>
+          </ul>
+          <a href="#/di-san-so" class="pillar-cta">Tư vấn →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Stories -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Câu Chuyện <span class="ornament">·</span> Văn Hoá Nổi Bật</h2>
+        <p>Những bài viết sâu được nghệ nhân kiểm duyệt</p>
+      </div>
+
+      <div class="card-grid">
+        <div class="content-card" onclick="navigate('/kham-pha')">
+          <div class="content-card-image" data-color="terracotta">Q</div>
+          <div class="content-card-body">
+            <div class="content-card-tag">Quan Họ Bắc Ninh</div>
+            <div class="content-card-title">213 làn điệu Quan họ và triết lý đối đáp Kinh Bắc</div>
+            <div class="content-card-meta">8 phút đọc · ✓ Hội đồng nghệ nhân duyệt</div>
+          </div>
+        </div>
+        <div class="content-card" onclick="navigate('/kham-pha')">
+          <div class="content-card-image" data-color="olive">H</div>
+          <div class="content-card-body">
+            <div class="content-card-tag">Hội An</div>
+            <div class="content-card-title">Faifo — thương cảng quốc tế thế kỷ XVI mà ít người biết</div>
+            <div class="content-card-meta">12 phút đọc · ✓ Hội đồng nghệ nhân duyệt</div>
+          </div>
+        </div>
+        <div class="content-card" onclick="navigate('/kham-pha')">
+          <div class="content-card-image" data-color="purple">C</div>
+          <div class="content-card-body">
+            <div class="content-card-tag">Ẩm Thực</div>
+            <div class="content-card-title">Cao Lầu Hội An — vì sao nước giếng Bá Lễ là linh hồn?</div>
+            <div class="content-card-meta">6 phút đọc · ✓ Hội đồng nghệ nhân duyệt</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Heritage Products -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>Sản Phẩm <span class="ornament">·</span> Mang Hồn Cốt Việt</h2>
+        <p>Những thương hiệu di sản đã chọn LEGA IA để kể chuyện</p>
+      </div>
+
+      <div class="card-grid">
+        <div class="content-card product-card">
+          <div class="content-card-image">THĂNG LONG<br>CHÈ VIỆT</div>
+          <div class="content-card-body">
+            <div class="content-card-tag">Brand di sản · Hà Nội</div>
+            <div class="content-card-title">Thăng Long Chè Việt — Hương vị nghìn năm</div>
+            <div class="content-card-meta">3 đời gia truyền · ⭐ Featured Partner</div>
+            <span class="product-badge">CASE STUDY</span>
+          </div>
+        </div>
+        <div class="content-card product-card">
+          <div class="content-card-image">MAROU<br>CHOCOLATE</div>
+          <div class="content-card-body">
+            <div class="content-card-tag">Cacao Việt · Mekong</div>
+            <div class="content-card-title">Marou — chocolate đơn vùng từ ca cao Việt</div>
+            <div class="content-card-meta">Brand mới · giá trị xưa</div>
+            <span class="product-badge">PARTNER</span>
+          </div>
+        </div>
+        <div class="content-card product-card">
+          <div class="content-card-image">LỤA<br>MÃ CHÂU</div>
+          <div class="content-card-body">
+            <div class="content-card-tag">Làng nghề · Quảng Nam</div>
+            <div class="content-card-title">Lụa Mã Châu — di sản 300 năm dệt tay</div>
+            <div class="content-card-meta">OCOP 4 sao · Đối tác mới</div>
+            <span class="product-badge">SẮP RA MẮT</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Email signup -->
+  <section class="section" style="text-align: center; padding: 64px 32px;">
+    <div class="container" style="max-width: 600px;">
+      <h2 style="font-family: 'Playfair Display', serif; font-size: 32px; color: var(--ink); margin-bottom: 12px;">
+        Mỗi sáng <span style="color: var(--terracotta); font-style: italic;">một câu chuyện</span> văn hoá Việt
+      </h2>
+      <p style="color: var(--ink-soft); margin-bottom: 24px;">Đăng ký nhận newsletter — không spam, không quảng cáo, chỉ những câu chuyện đáng đọc</p>
+      <div style="display: flex; gap: 8px; max-width: 480px; margin: 0 auto;">
+        <input type="email" placeholder="email của bạn..." style="flex: 1; padding: 14px 20px; border: 1.5px solid var(--cream-dark); border-radius: 26px; font-family: inherit; font-size: 14px; background: var(--paper); outline: none;">
+        <button class="btn btn-primary btn-lg">Đăng ký</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============== PAGE: KHÁM PHÁ ============== -->
+<div id="page-kham-pha" class="page">
+  <section class="page-hero">
+    <h1>Khám Phá <span style="color: var(--terracotta); font-style: italic;">Hồn Việt</span></h1>
+    <p>"Mỗi câu chuyện là một mảnh tâm hồn dân tộc"</p>
+
+    <div class="tab-bar">
+      <button class="tab-btn active">💬 Trò chuyện</button>
+      <button class="tab-btn">📚 Thư viện</button>
+      <button class="tab-btn">🏪 Sản phẩm</button>
+      <button class="tab-btn">🎯 Theo chủ đề</button>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 16px;">
+    <div class="container">
+      <div class="section-header">
+        <h2>Trò Chuyện <span class="ornament">·</span> Với Nhân Vật Văn Hoá</h2>
+        <p>Click vào persona để bắt đầu hội thoại</p>
+      </div>
+
+      <div class="persona-big-grid">
+        <div class="persona-big-card" onclick="navigate('/tro-chuyen')">
+          <div class="persona-big-avatar" style="background: linear-gradient(135deg, var(--terracotta), var(--terracotta-d));">L</div>
+          <h3>Liền Anh Tư</h3>
+          <div class="role">Quan Họ Bắc Ninh</div>
+          <div class="desc">"Mời người vào chơi với chúng em..." Đại diện thế hệ Liền Anh đầu thế kỷ XX vùng Kinh Bắc.</div>
+          <div class="persona-tags">
+            <span class="persona-tag">Quan Họ</span>
+            <span class="persona-tag">UNESCO</span>
+            <span class="persona-tag">Kinh Bắc</span>
+          </div>
+          <div class="auth-mini">★★★★★ <span class="auth-mini-num">4.6/5 · 5 nghệ nhân duyệt</span></div>
+        </div>
+
+        <div class="persona-big-card" onclick="navigate('/tro-chuyen')">
+          <div class="persona-big-avatar" style="background: linear-gradient(135deg, var(--olive), var(--olive-d));">Đ</div>
+          <h3>Cụ Đồ Nguyễn</h3>
+          <div class="role">Phố Cổ Hội An</div>
+          <div class="desc">"Phố Cổ thay áo nhiều phen, lòng người vẫn vậy..." Trí thức cuối thời Nguyễn ở Hội An.</div>
+          <div class="persona-tags">
+            <span class="persona-tag">Hội An</span>
+            <span class="persona-tag">Phố Cổ</span>
+            <span class="persona-tag">UNESCO 1999</span>
+          </div>
+          <div class="auth-mini">★★★★☆ <span class="auth-mini-num">4.4/5 · 3 nhà nghiên cứu</span></div>
+        </div>
+
+        <div class="persona-big-card" onclick="navigate('/tro-chuyen')">
+          <div class="persona-big-avatar" style="background: linear-gradient(135deg, var(--gold), #B8924F);">B</div>
+          <h3>Bà Ba Cao Lầu</h3>
+          <div class="role">Ẩm thực Hội An</div>
+          <div class="desc">"Cao Lầu phải có nước giếng Bá Lễ mới đúng vị..." 3 đời bán Cao Lầu, kể chuyện ẩm thực qua góc làm nghề.</div>
+          <div class="persona-tags">
+            <span class="persona-tag">Ẩm thực</span>
+            <span class="persona-tag">Gia truyền</span>
+            <span class="persona-tag">Hội An</span>
+          </div>
+          <div class="auth-mini">★★★★★ <span class="auth-mini-num">4.7/5 · 4 nghệ nhân ẩm thực</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Topic library section -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>Thư Viện <span class="ornament">·</span> Theo Chủ Đề</h2>
+      </div>
+      <div class="card-grid">
+        <div class="content-card">
+          <div class="content-card-image" data-color="terracotta">QH</div>
+          <div class="content-card-body">
+            <div class="content-card-tag">12 BÀI VIẾT</div>
+            <div class="content-card-title">Quan họ Bắc Ninh</div>
+            <div class="content-card-meta">Lịch sử · Làn điệu · Trang phục · Hội Lim</div>
+          </div>
+        </div>
+        <div class="content-card">
+          <div class="content-card-image" data-color="olive">HA</div>
+          <div class="content-card-body">
+            <div class="content-card-tag">8 BÀI VIẾT</div>
+            <div class="content-card-title">Phố Cổ Hội An</div>
+            <div class="content-card-meta">Faifo · Chùa Cầu · Hội quán · Đèn lồng</div>
+          </div>
+        </div>
+        <div class="content-card">
+          <div class="content-card-image" data-color="purple">AT</div>
+          <div class="content-card-body">
+            <div class="content-card-tag">15 BÀI VIẾT</div>
+            <div class="content-card-title">Ẩm thực vùng miền</div>
+            <div class="content-card-meta">Cao Lầu · Phở · Bún Bò · Chè Bắc</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============== PAGE: TRÒ CHUYỆN (Chat with persona) ============== -->
+<div id="page-tro-chuyen" class="page">
+  <div class="chat-layout">
+
+    <!-- Left side: persona list -->
+    <aside class="chat-side">
+      <div class="chat-side-label">Hồn Persona</div>
+      <div class="chat-side-item active">
+        <div class="chat-side-item-avatar" style="background: var(--terracotta);">L</div>
+        <div class="chat-side-item-info">
+          <strong>Liền Anh Tư</strong><br>
+          <span>Quan Họ Bắc Ninh</span>
+        </div>
+      </div>
+      <div class="chat-side-item">
+        <div class="chat-side-item-avatar" style="background: var(--olive);">Đ</div>
+        <div class="chat-side-item-info">
+          <strong>Cụ Đồ Nguyễn</strong><br>
+          <span>Hội An</span>
+        </div>
+      </div>
+      <div class="chat-side-item">
+        <div class="chat-side-item-avatar" style="background: var(--gold);">B</div>
+        <div class="chat-side-item-info">
+          <strong>Bà Ba Cao Lầu</strong><br>
+          <span>Ẩm thực HA</span>
+        </div>
+      </div>
+
+      <div class="chat-side-label" style="margin-top: 24px;">Sắp ra mắt</div>
+      <div class="chat-side-item" style="opacity: 0.5;">
+        <div class="chat-side-item-avatar" style="background: var(--ink-mute);">N</div>
+        <div class="chat-side-item-info">
+          <strong>NN Nhã nhạc</strong><br>
+          <span>Cung đình Huế</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center: chat -->
+    <main class="chat-main">
+      <div class="chat-header2">
+        <div class="chat-side-item-avatar" style="background: var(--terracotta); width: 40px; height: 40px;">L</div>
+        <div>
+          <strong style="font-family: 'Playfair Display', serif; font-size: 18px;">Liền Anh Tư Quan Họ</strong>
+          <div style="font-size: 12px; color: var(--ink-mute); font-style: italic;">Mời người vào chơi với chúng em...</div>
+        </div>
+      </div>
+
+      <div class="chat-window2">
+        <div class="chat-msg">
+          <div class="chat-msg-avatar" style="background: var(--terracotta);">L</div>
+          <div class="chat-msg-bubble">
+            Mời người vào chơi với chúng em ạ. <em>"Người ơi người ở đừng về..."</em><br>
+            Em là Liền Anh Tư, dân làng Diềm xứ Kinh Bắc. Người muốn nghe chuyện gì hôm nay ạ?
+          </div>
+        </div>
+
+        <div class="chat-msg user">
+          <div class="chat-msg-avatar" style="background: var(--jade);">B</div>
+          <div class="chat-msg-bubble">Quan họ có bao nhiêu làn điệu ạ?</div>
+        </div>
+
+        <div class="chat-msg">
+          <div class="chat-msg-avatar" style="background: var(--terracotta);">L</div>
+          <div class="chat-msg-bubble">
+            Mời người, Quan họ chúng em có <strong>213 làn điệu chính</strong>, theo cụ Trần Linh Quý ghi lại năm 2006.<br><br>
+            <em>"Người về em vẫn trông theo<br>
+            Trông nước nước chảy, trông bèo bèo trôi..."</em>
+            <div class="chat-cite-chips">
+              <span class="chat-cite-chip">📖 Trần Linh Quý, 2006</span>
+              <span class="chat-cite-chip">🎵 Hồng Thao, 1997</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-input2">
+        <input type="text" placeholder="Hỏi Liền Anh điều người muốn biết...">
+        <button class="chat-send">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+    </main>
+
+    <!-- Right: persona info -->
+    <aside class="chat-side chat-side-right">
+      <div class="chat-side-label">Về Persona</div>
+      <p style="font-size: 12px; color: var(--ink-soft);">
+        <strong>Liền Anh Tư</strong> đại diện thế hệ Liền Anh đầu TK.XX vùng Kinh Bắc.
+      </p>
+
+      <div class="chat-side-label" style="margin-top: 20px;">Trạng thái</div>
+      <div style="font-size: 12px; color: var(--ink-soft); padding: 6px 0;">
+        ★★★★★ <strong style="color: var(--terracotta);">4.6/5</strong>
+      </div>
+      <div style="font-size: 11px; color: var(--ink-mute);">147 nguồn · 100% citation · 5 nghệ nhân duyệt</div>
+
+      <div class="chat-side-label" style="margin-top: 20px;">Cộng đồng</div>
+      <div style="font-size: 12px; color: var(--ink-soft);">
+        ◆ CLB Quan họ làng Diềm<br>
+        ◆ Sở VHTT Bắc Ninh<br>
+        ◆ NSƯT Nguyễn Thị Sang<br>
+        ◆ Bảo tàng Bắc Ninh
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<!-- ============== PAGE: CĂN TÍNH TEST ============== -->
+<div id="page-can-tinh" class="page">
+  <section class="page-hero">
+    <h1>Căn Tính <span style="color: var(--hue-purple); font-style: italic;">Việt</span></h1>
+    <p>"Bạn là người Việt kiểu nào?"</p>
+  </section>
+
+  <div class="test-layout">
+    <div class="test-progress">
+      <div class="test-progress-bar"><div class="test-progress-fill" style="width: 30%;"></div></div>
+      <div class="test-progress-text">CÂU 3/10 · ~5 PHÚT CÒN LẠI</div>
+    </div>
+
+    <div class="test-conversation">
+      <div class="test-agent-msg">
+        <div class="test-agent-avatar">L</div>
+        <div class="test-agent-question">
+          <span class="lead">Linh hỏi bạn</span>
+          Khi nghe một bài <em>nhạc dân ca</em>, bạn cảm thấy gần gũi nhất với loại nào?
+        </div>
+      </div>
+
+      <div class="test-options">
+        <button class="test-option selected">
+          <span class="test-option-marker"></span>
+          <span><strong>Quan họ Bắc Ninh</strong> — đối đáp, lễ nghi, trữ tình</span>
+        </button>
+        <button class="test-option">
+          <span class="test-option-marker"></span>
+          <span><strong>Ca trù</strong> — sâu lắng, trí tuệ, cô đúc</span>
+        </button>
+        <button class="test-option">
+          <span class="test-option-marker"></span>
+          <span><strong>Hò Huế</strong> — trầm buồn, da diết, suy tư</span>
+        </button>
+        <button class="test-option">
+          <span class="test-option-marker"></span>
+          <span><strong>Đờn ca tài tử Nam Bộ</strong> — phóng khoáng, tự do, chất sông nước</span>
+        </button>
+        <button class="test-option">
+          <span class="test-option-marker"></span>
+          <span><strong>Nhạc dân tộc thiểu số</strong> — núi rừng, hoang sơ, nguyên thuỷ</span>
+        </button>
+      </div>
+
+      <div class="test-actions">
+        <button class="btn btn-secondary">◀ Quay lại</button>
+        <button class="btn btn-primary" onclick="navigate('/can-tinh-ket-qua')">Tiếp ▶</button>
+      </div>
+    </div>
+
+    <div class="test-methodology">
+      📊 Test này dựa trên: <strong>MBTI</strong> × <strong>Big Five (OCEAN)</strong> × <strong>Khung Văn hoá Việt (Trần Ngọc Thêm 2001)</strong> × <strong>Hofstede VN</strong>
+    </div>
+  </div>
+</div>
+
+<!-- ============== PAGE: KẾT QUẢ CĂN TÍNH ============== -->
+<div id="page-can-tinh-ket-qua" class="page">
+  <div class="result-layout">
+    <div class="result-card">
+
+      <div class="result-header">
+        <div class="result-eyebrow">CĂN TÍNH CỦA BẠN</div>
+        <h1 class="result-title">"Người Kinh Bắc<br>Lãng Tử"</h1>
+        <p class="result-subtitle">Tâm hồn của vùng Quan họ — nội tâm, trữ tình, giữ lễ</p>
+        <div class="result-avatar-big">L</div>
+        <div class="result-match">87% match · MBTI: INFP · Vùng: Đồng bằng Bắc Bộ</div>
+      </div>
+
+      <div class="result-traits">
+        <div class="trait-box">
+          <div class="trait-label">Cội Nguồn</div>
+          <div class="trait-value">Đồng bằng<br>Bắc Bộ</div>
+        </div>
+        <div class="trait-box">
+          <div class="trait-label">Đặc Tính</div>
+          <div class="trait-value">Nội tâm +<br>Trữ tình</div>
+        </div>
+        <div class="trait-box">
+          <div class="trait-label">Giá Trị</div>
+          <div class="trait-value">Tình nghĩa +<br>Lễ giáo</div>
+        </div>
+      </div>
+
+      <div class="result-explain">
+        <h3>📜 Giải Thích</h3>
+        <p>Bạn có xu hướng <strong>INFP</strong> trên MBTI + nội tâm cao trên Big Five (Openness 78, Agreeableness 82) + giá trị tập thể-gia đình mạnh trên Hofstede VN.</p>
+        <p>Đặc tính này cộng hưởng với <strong>vùng văn hoá Kinh Bắc</strong> — nơi Quan họ ra đời như một nghệ thuật giao tiếp giữ lễ và tình. Bạn dễ kết nối với những giá trị tinh tế, đối đáp có chiều sâu.</p>
+      </div>
+
+      <div class="result-recommend">
+        <h3>🎯 Đề Xuất Khám Phá Cá Nhân Hoá</h3>
+        <ul class="recommend-list">
+          <li>📚 <span>Series "Quan họ và triết lý đối đáp" (5 bài)</span></li>
+          <li>💬 <span>Trò chuyện với Liền Anh Tư — đã được matched 87%</span></li>
+          <li>🍵 <span>Sản phẩm gợi ý: Trà sen Hồ Tây · Lụa Vạn Phúc · Thăng Long Chè Việt</span></li>
+          <li>🎵 <span>Playlist: Top 10 bài Quan họ kinh điển có lời giải</span></li>
+        </ul>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn btn-primary">📤 Chia sẻ căn tính card</button>
+        <button class="btn btn-secondary">⬇️ Tải PDF report</button>
+        <button class="btn btn-pro">🌟 Mở Test Sâu (299k)</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============== PAGE: DI SẢN SỐ (B2B) ============== -->
+<div id="page-di-san-so" class="page">
+
+  <section class="b2b-hero">
+    <h1>Số Hoá <span class="accent">Di Sản</span> Việt</h1>
+    <p>Cho doanh nghiệp di sản, làng nghề, brand văn hoá — bạn có hồn, chúng tôi giúp bạn kể</p>
+    <div class="hero-cta">
+      <button class="btn btn-primary btn-lg">📅 Đặt lịch demo</button>
+      <button class="btn btn-secondary btn-lg">📖 Xem case study</button>
+    </div>
+  </section>
+
+  <!-- B2B Agent CTA -->
+  <div class="b2b-agent-cta">
+    <div class="b2b-agent-avatar">D</div>
+    <div class="b2b-agent-text">
+      <h4>Linh Doanh — Tư vấn viên AI cho doanh nghiệp di sản</h4>
+      <p>"Chào anh chị, để Linh Doanh giúp tìm gói phù hợp với thương hiệu di sản của anh chị nhé?"</p>
+    </div>
+    <button class="btn btn-primary">Trò chuyện ▸</button>
+  </div>
+
+  <!-- Features -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Công Cụ <span class="ornament">·</span> Cho Brand Di Sản</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">✍️</div>
+          <h4>Brand Storytelling AI</h4>
+          <p>Tự động tạo content social media với giọng văn đúng thương hiệu di sản. Từ post FB, caption IG, đến script TikTok.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌱</div>
+          <h4>Origin Story Wizard</h4>
+          <p>AI phỏng vấn anh chị 30 phút, đào câu chuyện gốc của thương hiệu, rồi viết thành brand story 5 phiên bản (web/pitch/sản phẩm/PR/khách Tây).</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎭</div>
+          <h4>Custom Persona</h4>
+          <p>Tạo một persona AI riêng cho thương hiệu — như "Liền Anh Tư" của Quan họ. Đại diện thương hiệu trò chuyện với khách 24/7.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌐</div>
+          <h4>Multi-language</h4>
+          <p>Vi · En · Jp · Kr · Cn cho xuất khẩu. Không phải dịch máy — mà là <em>cultural adaptation</em>.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h4>Cultural Resonance Index</h4>
+          <p>Đo độ "thấm văn hoá" của thương hiệu với khách. Dashboard insight cho chiến dịch.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🤝</div>
+          <h4>Featured trên Pillar 1</h4>
+          <p>Sản phẩm được đăng vào "Sản phẩm mang hồn cốt Việt" trên homepage LEGA — tiếp cận 50K+ user/tháng.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>Gói <span class="ornament">·</span> Phù Hợp</h2>
+        <p>Linh hoạt từ hộ kinh doanh đến brand lớn</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-name">Origin</div>
+          <div class="price-tag">2M<span class="unit">/tháng</span></div>
+          <div class="price-suit">Hộ kinh doanh · Nghệ nhân solo</div>
+          <ul class="price-features">
+            <li>Brand Storytelling AI (10 post/tháng)</li>
+            <li>Origin Story Wizard (1 lần)</li>
+            <li>Featured product slot (1 sản phẩm)</li>
+            <li>Email support</li>
+          </ul>
+          <button class="btn btn-secondary" style="width: 100%;">Bắt đầu</button>
+        </div>
+
+        <div class="price-card featured">
+          <div class="price-name">Heritage</div>
+          <div class="price-tag">7M<span class="unit">/tháng</span></div>
+          <div class="price-suit">SMB 5-50 nhân sự</div>
+          <ul class="price-features">
+            <li>Tất cả của gói Origin</li>
+            <li>Brand Storytelling AI (50 post/tháng)</li>
+            <li>Multi-language (Vi/En)</li>
+            <li>Cultural Resonance Dashboard</li>
+            <li>Featured slot (3 sản phẩm)</li>
+            <li>Account manager</li>
+          </ul>
+          <button class="btn btn-primary" style="width: 100%; background: var(--olive);">Đặt lịch demo</button>
+        </div>
+
+        <div class="price-card">
+          <div class="price-name">Legacy</div>
+          <div class="price-tag">15M<span class="unit">/tháng</span></div>
+          <div class="price-suit">Brand lớn · Tập đoàn</div>
+          <ul class="price-features">
+            <li>Tất cả của gói Heritage</li>
+            <li>Custom Persona riêng (1 persona)</li>
+            <li>Multi-language full (Vi/En/Jp/Kr/Cn)</li>
+            <li>Unlimited content generation</li>
+            <li>Featured campaign trên homepage</li>
+            <li>Priority support · SLA 99.5%</li>
+          </ul>
+          <button class="btn btn-secondary" style="width: 100%;">Liên hệ</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Case study -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Case Study <span class="ornament">·</span> Thăng Long Chè Việt</h2>
+      </div>
+      <div style="max-width: 800px; margin: 0 auto; background: var(--paper); border: 1px solid var(--cream-dark); border-radius: var(--radius-lg); padding: 36px; box-shadow: var(--shadow);">
+        <div style="display: flex; gap: 24px; align-items: center; margin-bottom: 24px;">
+          <div style="width: 100px; height: 100px; background: linear-gradient(135deg, #E8DFC9, #D4C49B); border-radius: 16px; display: grid; place-items: center; color: var(--terracotta-d); font-weight: 700; text-align: center; font-size: 13px; line-height: 1.2;">THĂNG LONG<br>CHÈ VIỆT</div>
+          <div>
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 24px; color: var(--ink); margin-bottom: 4px;">Thăng Long Chè Việt</h3>
+            <p style="color: var(--ink-soft); font-size: 14px;">3 đời gia truyền · Hà Nội · Trà sen Tây Hồ truyền thống</p>
+            <p style="color: var(--olive); font-size: 13px; margin-top: 4px; font-weight: 600;">⭐ Featured Partner · Khách hàng đầu tiên</p>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px;">
+          <div style="text-align: center;">
+            <div style="font-family: 'Playfair Display', serif; font-size: 32px; color: var(--olive); font-weight: 700;">+340%</div>
+            <div style="font-size: 11px; color: var(--ink-mute); letter-spacing: 1px; margin-top: 4px;">ENGAGEMENT FB</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="font-family: 'Playfair Display', serif; font-size: 32px; color: var(--olive); font-weight: 700;">5.2x</div>
+            <div style="font-size: 11px; color: var(--ink-mute); letter-spacing: 1px; margin-top: 4px;">DOANH THU ONLINE</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="font-family: 'Playfair Display', serif; font-size: 32px; color: var(--olive); font-weight: 700;">12 nước</div>
+            <div style="font-size: 11px; color: var(--ink-mute); letter-spacing: 1px; margin-top: 4px;">XUẤT KHẨU MỚI</div>
+          </div>
+        </div>
+        <p style="color: var(--ink-soft); font-style: italic; border-left: 3px solid var(--terracotta); padding-left: 16px;">
+          "Trước đây tôi không biết kể câu chuyện trà Thăng Long sao cho khách Tây hiểu. LEGA IA giúp tôi đào lại từ ký ức cha tôi, ông tôi — và biến nó thành brand story bán được. Đầu tư xứng đáng nhất 3 năm qua."
+        </p>
+        <p style="text-align: right; margin-top: 12px; color: var(--ink-mute); font-size: 13px;">— Bà Nguyễn Thị H., CEO Thăng Long Chè Việt</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============== LINH AGENT (Floating, Persistent) ============== -->
+<div class="linh-fab" onclick="toggleLinh()">
+  L
+  <div class="linh-fab-dot"></div>
+</div>
+
+<div class="linh-panel" id="linhPanel">
+  <div class="linh-panel-header">
+    <div class="linh-panel-avatar">L</div>
+    <div class="linh-panel-info">
+      <strong>Linh</strong>
+      <span>AI Companion · luôn ở bên bạn</span>
+    </div>
+    <button class="linh-panel-close" onclick="toggleLinh()">✕</button>
+  </div>
+  <div class="linh-panel-body" id="linhBody">
+    <div class="linh-msg">
+      Mời người vào chơi. Em là <strong>Linh</strong> — AI companion của LEGA IA, luôn ở bên người trong mọi trang.
+    </div>
+    <div class="linh-msg">
+      Em có thể giúp người:
+      <div class="linh-suggest">
+        <button class="linh-suggest-btn" onclick="navigate('/kham-pha'); closeLinh();">🏛️ Khám phá văn hoá Việt</button>
+        <button class="linh-suggest-btn" onclick="navigate('/can-tinh'); closeLinh();">🎭 Làm test căn tính (~7 phút)</button>
+        <button class="linh-suggest-btn" onclick="navigate('/di-san-so'); closeLinh();">🏪 Tư vấn cho doanh nghiệp di sản</button>
+        <button class="linh-suggest-btn" onclick="alert('Linh: Hôm nay em gợi ý người đọc về Quan họ - 213 làn điệu chính.');">📖 Hôm nay nên đọc gì?</button>
+      </div>
+    </div>
+  </div>
+  <div class="linh-panel-input">
+    <input type="text" placeholder="Hỏi Linh..." id="linhInput">
+    <button onclick="sendToLinh()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- ============== FOOTER ============== -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">
+        <div class="footer-brand-mark">L</div>
+        <div>
+          <strong style="font-family: 'Playfair Display', serif; color: var(--gold);">LEGA IA</strong>
+          <div style="font-size: 10px; opacity: 0.6; letter-spacing: 1.5px;">BẢO TÀNG SỐNG VĂN HOÁ VIỆT</div>
+        </div>
+      </div>
+      <p class="footer-tagline">"Văn hoá là Hồn — AI là Xác — Cộng đồng là Người Giữ Gìn."</p>
+    </div>
+    <div class="footer-col">
+      <h5>SẢN PHẨM</h5>
+      <ul>
+        <li>Khám Phá</li>
+        <li>Căn Tính</li>
+        <li>Di Sản Số</li>
+        <li>Pro Subscription</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>CỘNG ĐỒNG</h5>
+      <ul>
+        <li>Hội đồng nghệ nhân</li>
+        <li>Đối tác văn hoá</li>
+        <li>Đạo đức & Cam kết</li>
+        <li>Bản quyền</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>LIÊN HỆ</h5>
+      <ul>
+        <li>legacyvn.info@gmail.com</li>
+        <li>Hà Nội · Việt Nam</li>
+        <li>Hợp tác B2B</li>
+        <li>Đầu tư</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 LEGA IA · Phù Sa Việt design system · v2.0 MVP
+  </div>
+</footer>
+
+<script>
+// ============================================================
+// SIMPLE HASH ROUTER
+// ============================================================
+const routes = {
+  '/':                'page-home',
+  '/kham-pha':       'page-kham-pha',
+  '/tro-chuyen':     'page-tro-chuyen',
+  '/can-tinh':       'page-can-tinh',
+  '/can-tinh-ket-qua':'page-can-tinh-ket-qua',
+  '/di-san-so':      'page-di-san-so',
+};
+
+function navigate(path) {
+  window.location.hash = path;
+}
+
+function renderRoute() {
+  const path = window.location.hash.replace('#', '') || '/';
+  const pageId = routes[path] || routes['/'];
+
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const page = document.getElementById(pageId);
+  if (page) page.classList.add('active');
+
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.classList.toggle('active', link.dataset.route === path);
+  });
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+window.addEventListener('hashchange', renderRoute);
+window.addEventListener('DOMContentLoaded', renderRoute);
+
+// ============================================================
+// LINH AGENT
+// ============================================================
+function toggleLinh() {
+  document.getElementById('linhPanel').classList.toggle('open');
+}
+function openLinh() {
+  document.getElementById('linhPanel').classList.add('open');
+}
+function closeLinh() {
+  document.getElementById('linhPanel').classList.remove('open');
+}
+function sendToLinh() {
+  const input = document.getElementById('linhInput');
+  const text = input.value.trim();
+  if (!text) return;
+  const body = document.getElementById('linhBody');
+  body.innerHTML += `
+    <div class="linh-msg" style="background: var(--terracotta-l); color: var(--ink); margin-left: 30px;">${text}</div>
+    <div class="linh-msg">Mời người, đây chỉ là demo. Khi wire vào Anthropic API thật, em sẽ trả lời cụ thể câu hỏi của người ạ. <em>"Đường về quê chỉ một dặm xa..."</em></div>
+  `;
+  input.value = '';
+  body.scrollTop = body.scrollHeight;
+}
+
+// ============================================================
+// TEST OPTIONS
+// ============================================================
+document.addEventListener('click', e => {
+  if (e.target.closest('.test-option')) {
+    const opt = e.target.closest('.test-option');
+    opt.parentElement.querySelectorAll('.test-option').forEach(o => o.classList.remove('selected'));
+    opt.classList.add('selected');
+  }
+  if (e.target.closest('.tab-btn')) {
+    const btn = e.target.closest('.tab-btn');
+    btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+});
+</script>
+
+</body>
+</html>

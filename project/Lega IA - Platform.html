@@ -1,0 +1,4521 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEGA IA Platform — Bảo Tàng Sống Văn Hoá Việt</title>
+<meta name="description" content="Khám phá hồn Việt · Định danh căn tính · Số hoá di sản — Nền tảng AI Agent-first cho văn hoá Việt Nam">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23C8633C'/%3E%3Ctext x='50' y='68' font-family='Georgia' font-size='60' font-weight='700' fill='%23F5EFE0' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+<style>
+  /* =========================================================
+     PHÙ SA VIỆT — Design Tokens
+     ========================================================= */
+  :root {
+    /* Primary palette */
+    --terracotta:   #C8633C;        /* đất nung */
+    --terracotta-d: #9F4A2A;
+    --terracotta-l: #E89472;
+    --olive:        #7C8A3D;        /* lúa non */
+    --olive-d:      #5A6428;
+    --olive-l:      #B5C175;
+    --hue-purple:   #8B5A8C;        /* tím Huế */
+    --hue-purple-l: #C19BC2;
+
+    /* Neutrals */
+    --cream:        #F5EFE0;        /* kem giấy dó */
+    --cream-dark:   #E8DFC9;
+    --paper:        #FFFCF5;
+    --ink:          #2D2418;        /* mực tàu */
+    --ink-soft:     #5C4E40;
+    --ink-mute:     #8B7E6E;
+
+    /* System */
+    --gold:         #D4A574;
+    --jade:         #4A6B5C;
+    --shadow-sm:    0 2px 8px rgba(45,36,24,0.06);
+    --shadow:       0 4px 24px rgba(45,36,24,0.10);
+    --shadow-lg:    0 12px 48px rgba(45,36,24,0.16);
+    --radius:       16px;
+    --radius-sm:    10px;
+    --radius-lg:    24px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: var(--cream-dark); border-radius: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+
+  /* =========================================================
+     TOP NAVIGATION
+     ========================================================= */
+  .topnav {
+    position: sticky;
+    top: 0;
+    background: var(--paper);
+    border-bottom: 1px solid var(--cream-dark);
+    padding: 14px 32px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    z-index: 50;
+    backdrop-filter: blur(12px);
+    background: rgba(255,252,245,0.92);
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .nav-brand-mark {
+    width: 38px;
+    height: 38px;
+    background: linear-gradient(135deg, var(--terracotta), var(--terracotta-d));
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    color: var(--cream);
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 18px;
+    box-shadow: 0 2px 8px rgba(200,99,60,0.3);
+  }
+
+  .nav-brand-text {
+    line-height: 1;
+  }
+  .nav-brand-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--terracotta);
+  }
+  .nav-brand-text p {
+    font-size: 9px;
+    color: var(--ink-mute);
+    letter-spacing: 1.5px;
+    margin-top: 2px;
+    font-weight: 600;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 4px;
+    list-style: none;
+    margin-left: 24px;
+  }
+
+  .nav-link {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+  }
+
+  .nav-link:hover {
+    background: var(--cream);
+    color: var(--terracotta);
+  }
+
+  .nav-link.active {
+    background: var(--cream-dark);
+    color: var(--terracotta-d);
+    font-weight: 600;
+  }
+
+  .nav-spacer { flex: 1; }
+
+  .nav-search {
+    background: var(--cream);
+    border: 1px solid transparent;
+    padding: 8px 14px 8px 36px;
+    border-radius: 20px;
+    width: 220px;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--ink);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238B7E6E' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 12px center;
+    transition: all 0.2s;
+  }
+  .nav-search:focus {
+    outline: none;
+    border-color: var(--terracotta);
+    background-color: var(--paper);
+    width: 260px;
+  }
+
+  .btn {
+    padding: 9px 20px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-ghost { background: transparent; color: var(--ink-soft); }
+  .btn-ghost:hover { background: var(--cream); color: var(--terracotta); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--terracotta), var(--terracotta-d));
+    color: var(--paper);
+    box-shadow: 0 2px 8px rgba(200,99,60,0.25);
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(200,99,60,0.35); }
+  .btn-secondary {
+    background: var(--cream);
+    color: var(--ink);
+    border: 1px solid var(--cream-dark);
+  }
+  .btn-secondary:hover { background: var(--cream-dark); }
+  .btn-pro {
+    background: linear-gradient(135deg, var(--gold), #B8924F);
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  /* =========================================================
+     PAGE CONTAINERS
+     ========================================================= */
+  .page {
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* =========================================================
+     HOMEPAGE — HERO
+     ========================================================= */
+  .hero {
+    padding: 80px 32px 60px;
+    text-align: center;
+    position: relative;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(200,99,60,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(139,90,140,0.06) 0%, transparent 50%);
+  }
+
+  .hero-eyebrow {
+    display: inline-block;
+    padding: 6px 16px;
+    background: var(--cream-dark);
+    color: var(--terracotta-d);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 6vw, 64px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    color: var(--ink);
+  }
+  .hero h1 .accent {
+    color: var(--terracotta);
+    font-style: italic;
+  }
+  .hero h1 .ornament {
+    color: var(--olive);
+    font-weight: 400;
+  }
+
+  .hero-tagline {
+    font-size: 18px;
+    color: var(--ink-soft);
+    max-width: 640px;
+    margin: 0 auto 36px;
+    line-height: 1.6;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn-lg { padding: 14px 28px; font-size: 15px; border-radius: 26px; }
+
+  .hero-stats {
+    margin-top: 56px;
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--terracotta);
+  }
+  .hero-stat-label {
+    font-size: 12px;
+    color: var(--ink-mute);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* =========================================================
+     AGENT FIRST HOOK — Trên Hero
+     ========================================================= */
+  .agent-hook {
+    max-width: 720px;
+    margin: 48px auto 0;
+    background: var(--paper);
+    border: 1.5px solid var(--cream-dark);
+    border-radius: var(--radius-lg);
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    box-shadow: var(--shadow);
+    text-align: left;
+  }
+
+  .agent-hook-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--hue-purple), var(--hue-purple-l));
+    display: grid;
+    place-items: center;
+    color: var(--paper);
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 24px;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .agent-hook-avatar::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 12px;
+    height: 12px;
+    background: var(--olive);
+    border: 2px solid var(--paper);
+    border-radius: 50%;
+  }
+
+  .agent-hook-text { flex: 1; }
+  .agent-hook-text strong {
+    font-family: 'Playfair Display', serif;
+    color: var(--hue-purple);
+    font-size: 16px;
+  }
+  .agent-hook-text p {
+    margin-top: 2px;
+    color: var(--ink-soft);
+    font-size: 14px;
+  }
+
+  .agent-hook-btn {
+    background: var(--hue-purple);
+    color: var(--paper);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .agent-hook-btn:hover { background: #6d4470; }
+
+  /* =========================================================
+     SECTION GENERIC
+     ========================================================= */
+  .section {
+    padding: 64px 32px;
+  }
+  .section-alt {
+    background: var(--paper);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .section-header h2 .ornament {
+    color: var(--olive);
+    font-weight: 400;
+    margin: 0 12px;
+  }
+  .section-header p {
+    color: var(--ink-soft);
+    font-size: 16px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* =========================================================
+     3 PILLARS CARDS
+     ========================================================= */
+  .pillar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .pillar-card {
+    background: var(--paper);
+    border: 1.5px solid var(--cream-dark);
+    border-radius: var(--radius-lg);
+    padding: 36px 28px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .pillar-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--accent, var(--terracotta));
+  }
+  .pillar-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--accent, var(--terracotta));
+  }
+  .pillar-card[data-color="terracotta"] { --accent: var(--terracotta); }
+  .pillar-card[data-color="olive"]      { --accent: var(--olive); }
+  .pillar-card[data-color="purple"]     { --accent: var(--hue-purple); }
+
+  .pillar-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius);
+    background: var(--accent);
+    display: grid;
+    place-items: center;
+    color: var(--paper);
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+
+  .pillar-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .pillar-tagline {
+    font-style: italic;
+    color: var(--accent);
+    font-size: 13px;
+    margin-bottom: 14px;
+    font-family: 'Playfair Display', serif;
+  }
+  .pillar-desc {
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  .pillar-features {
+    list-style: none;
+    margin-bottom: 20px;
+  }
+  .pillar-features li {
+    font-size: 13px;
+    color: var(--ink-soft);
+    padding: 4px 0;
+    display: flex;
+    gap: 8px;
+  }
+  .pillar-features li::before {
+    content: '◆';
+    color: var(--accent);
+    font-size: 8px;
+    margin-top: 8px;
+  }
+  .pillar-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+  }
+
+  /* =========================================================
+     CONTENT CARDS GRID
+     ========================================================= */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .content-card {
+    background: var(--paper);
+    border: 1px solid var(--cream-dark);
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .content-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+  .content-card-image {
+    height: 160px;
+    background: linear-gradient(135deg, var(--cream-dark), var(--cream));
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    color: var(--terracotta);
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-style: italic;
+    font-weight: 600;
+  }
+  .content-card-image[data-color="olive"] { background: linear-gradient(135deg, #B5C175, var(--olive-l)); color: var(--olive-d); }
+  .content-card-image[data-color="purple"] { background: linear-gradient(135deg, var(--hue-purple-l), #DCB8DD); color: var(--hue-purple); }
+  .content-card-image[data-color="terracotta"] { background: linear-gradient(135deg, var(--terracotta-l), #F5B898); color: var(--terracotta-d); }
+
+  .content-card-body {
+    padding: 16px 18px 20px;
+  }
+  .content-card-tag {
+    font-size: 10px;
+    color: var(--terracotta);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .content-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .content-card-meta {
+    font-size: 12px;
+    color: var(--ink-mute);
+  }
+
+  /* Heritage product card */
+  .product-card .content-card-image {
+    background: linear-gradient(135deg, #E8DFC9, #D4C49B);
+    color: var(--terracotta-d);    font-size: 22px;
+    text-align: center;
+    padding: 20px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.2;
+  }
+  .product-card .content-card-tag { color: var(--olive); }
+  .product-badge {
+    display: inline-block;
+    background: var(--olive-l);
+    color: var(--olive-d);
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 600;
+    margin-top: 8px;
+  }
+
+  /* =========================================================
+     BRAND SOCIAL HERO — Instagram-style mock for product cards
+     ========================================================= */
+  .brand-social {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+    isolation: isolate;
+    color: #FFFCF5;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-weight: 400;
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+  .brand-social svg.brand-social-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+  /* paper grain over photo to feel filmic */
+  .brand-social::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 22% 30%, rgba(255,255,255,0.10) 0 1px, transparent 1.4px),
+      radial-gradient(circle at 70% 60%, rgba(0,0,0,0.10) 0 1px, transparent 1.4px);
+    background-size: 7px 7px, 9px 9px;
+    mix-blend-mode: overlay;
+    z-index: 2;
+    pointer-events: none;
+  }
+  /* darken bottom for legibility */
+  .brand-social::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 64%;
+    background: linear-gradient(0deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.18) 50%, transparent 100%);
+    z-index: 3;
+    pointer-events: none;
+  }
+  .brand-social-handle {
+    position: absolute;
+    top: 14px; left: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 10px 5px 7px;
+    background: rgba(255,252,245,0.18);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,252,245,0.32);
+    border-radius: 100px;
+    font-size: 11.5px;
+    font-weight: 500;
+    z-index: 5;
+  }
+  .brand-social-handle svg { width: 14px; height: 14px; flex: none; }
+  .brand-social-handle b { font-weight: 600; }
+
+  .brand-social-watermark {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .brand-social-watermark span {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 36px;
+    text-align: center;
+    line-height: 1;
+    color: rgba(255,252,245,0.95);
+    text-shadow: 0 2px 14px rgba(0,0,0,0.35);
+    letter-spacing: 0.5px;
+  }
+  .brand-social-watermark small {
+    display: block;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-style: normal;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-top: 6px;
+    color: rgba(255,252,245,0.75);
+  }
+
+  .brand-social-caption {
+    position: absolute;
+    left: 14px;
+    bottom: 12px;
+    z-index: 5;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: #FFFCF5;
+    line-height: 1.3;
+    max-width: 70%;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+  }
+  .brand-social-engage {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    color: rgba(255,252,245,0.95);
+    text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  }
+  .brand-social-engage span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .brand-social-engage svg { width: 12px; height: 12px; }
+
+  .product-card .content-card-image.brand-social {
+    /* override base text-only style */
+    padding: 0;
+    font-size: 12px;
+    text-align: left;
+    letter-spacing: 0;
+    background: none;
+  }
+  body[data-hon="son-mai"] .brand-social { filter: none; }
+
+  /* =========================================================
+     KHÁM PHÁ HUB
+     ========================================================= */
+  .page-hero {
+    padding: 56px 32px 32px;
+    text-align: center;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(124,138,61,0.08) 0%, transparent 50%);
+  }
+  .page-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 44px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .page-hero p {
+    color: var(--ink-soft);
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+  }
+
+  .tab-bar {
+    display: flex;
+    gap: 4px;
+    background: var(--paper);
+    border: 1px solid var(--cream-dark);
+    padding: 4px;
+    border-radius: 30px;
+    width: fit-content;
+    margin: 24px auto 32px;
+  }
+  .tab-btn {
+    padding: 8px 18px;
+    border: none;
+    background: transparent;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    transition: all 0.2s;
+  }
+  .tab-btn.active {
+    background: var(--terracotta);
+    color: var(--paper);
+  }
+
+  /* Persona grid - bigger */
+  .persona-big-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .persona-big-card {
+    background: var(--paper);
+    border: 1px solid var(--cream-dark);
+    border-radius: var(--radius-lg);
+    padding: 28px 24px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    position: relative;
+  }
+  .persona-big-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+    border-color: var(--terracotta);
+  }
+  .persona-big-avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    margin: 0 auto 16px;
+    display: grid;
+    place-items: center;
+    color: var(--paper);
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 38px;
+  }
+  .persona-big-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .persona-big-card .role {
+    font-style: italic;
+    color: var(--terracotta);
+    font-size: 13px;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 12px;
+  }
+  .persona-big-card .desc {
+    color: var(--ink-soft);
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+  .persona-tags {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .persona-tag {
+    font-size: 10px;
+    background: var(--cream);
+    color: var(--ink-soft);
+    padding: 3px 10px;
+    border-radius: 10px;
+  }
+  .auth-mini {
+    color: var(--gold);
+    font-size: 12px;
+  }
+  .auth-mini-num {
+    color: var(--ink-mute);
+    font-size: 11px;
+    margin-left: 4px;
+  }
+
+  /* =========================================================
+     CHAT VIEW
+     ========================================================= */
+  .chat-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr 280px;
+    height: calc(100vh - 70px);
+    overflow: hidden;
+  }
+  .chat-side {
+    background: var(--paper);
+    border-right: 1px solid var(--cream-dark);
+    padding: 24px 16px;
+    overflow-y: auto;
+  }
+  .chat-side-right {
+    border-right: none;
+    border-left: 1px solid var(--cream-dark);
+  }
+  .chat-side-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--ink-mute);
+    font-weight: 700;
+    margin: 16px 0 10px;
+  }
+  .chat-side-item {
+    padding: 10px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s;
+    margin-bottom: 4px;
+  }
+  .chat-side-item:hover { background: var(--cream); }
+  .chat-side-item.active { background: var(--cream-dark); }
+  .chat-side-item-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--paper);
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .chat-side-item-info { line-height: 1.2; }
+  .chat-side-item-info strong { font-size: 13px; color: var(--ink); }
+  .chat-side-item-info span { font-size: 11px; color: var(--ink-mute); }
+
+  .chat-main {
+    display: flex;
+    flex-direction: column;
+    background: var(--cream);
+  }
+  .chat-header2 {
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--cream-dark);
+    background: var(--paper);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .chat-window2 {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px;
+  }
+  .chat-msg {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+    align-items: flex-end;
+  }
+  .chat-msg.user { flex-direction: row-reverse; }
+  .chat-msg-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--paper);
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .chat-msg-bubble {
+    max-width: 70%;
+    padding: 12px 16px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.6;
+    background: var(--paper);
+    border: 1px solid var(--cream-dark);
+  }
+  .chat-msg.user .chat-msg-bubble {
+    background: linear-gradient(135deg, var(--terracotta-l), #F5B898);
+    color: var(--ink);
+    border: none;
+  }
+  .chat-msg-bubble em { color: var(--terracotta); font-family: 'Playfair Display', serif; }
+  .chat-cite-chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .chat-cite-chip {
+    font-size: 10px;
+    background: var(--olive-l);
+    color: var(--olive-d);
+    padding: 3px 8px;
+    border-radius: 10px;
+  }
+
+  .chat-input2 {
+    padding: 16px 24px;
+    border-top: 1px solid var(--cream-dark);
+    background: var(--paper);
+    display: flex;
+    gap: 10px;
+  }
+  .chat-input2 input {
+    flex: 1;
+    padding: 12px 18px;
+    border: 1.5px solid var(--cream-dark);
+    border-radius: 24px;
+    background: var(--cream);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+  }
+  .chat-input2 input:focus { border-color: var(--terracotta); background: var(--paper); }
+  .chat-send {
+    background: var(--terracotta);
+    color: var(--paper);
+    border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 22px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+
+  /* =========================================================
+     CĂN TÍNH TEST — Conversational
+     ========================================================= */
+  .test-layout {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+
+  .test-progress {
+    margin-bottom: 28px;
+    text-align: center;
+  }
+  .test-progress-bar {
+    height: 6px;
+    background: var(--cream-dark);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+  .test-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--terracotta), var(--hue-purple));
+    transition: width 0.4s;
+  }
+  .test-progress-text {
+    font-size: 12px;
+    color: var(--ink-mute);
+    letter-spacing: 1px;
+  }
+
+  .test-conversation {
+    background: var(--paper);
+    border: 1px solid var(--cream-dark);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    box-shadow: var(--shadow);
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .test-agent-msg {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .test-agent-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--hue-purple), var(--hue-purple-l));
+    display: grid;
+    place-items: center;
+    color: var(--paper);
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .test-agent-question {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--ink);
+    flex: 1;
+  }
+  .test-agent-question .lead {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--hue-purple);
+    font-family: 'Be Vietnam Pro';
+    font-weight: 600;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .test-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .test-option {
+    background: var(--cream);
+    border: 1.5px solid transparent;
+    padding: 14px 18px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    font-size: 14.5px;
+    color: var(--ink);
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .test-option:hover {
+    background: var(--paper);
+    border-color: var(--hue-purple);
+  }
+  .test-option.selected {
+    background: var(--hue-purple-l);
+    border-color: var(--hue-purple);
+  }
+  .test-option-marker {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--ink-mute);
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+  }
+  .test-option.selected .test-option-marker {
+    border-color: var(--hue-purple);
+    background: var(--hue-purple);
+  }
+  .test-option.selected .test-option-marker::after {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--paper);
+    border-radius: 50%;
+  }
+
+  .test-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--cream-dark);
+  }
+
+  .test-methodology {
+    margin-top: 24px;
+    padding: 16px 20px;
+    background: var(--cream-dark);
+    border-radius: var(--radius);
+    font-size: 12px;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  .test-methodology strong { color: var(--terracotta-d); }
+
+  /* =========================================================
+     KẾT QUẢ CĂN TÍNH
+     ========================================================= */
+  .result-layout {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+
+  .result-card {
+    background: linear-gradient(135deg, var(--paper) 0%, var(--cream) 100%);
+    border: 2px solid var(--cream-dark);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+  }
+  .result-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--terracotta), var(--hue-purple), var(--olive));
+  }
+
+  .result-header {
+    text-align: center;
+    padding: 48px 32px 32px;
+    border-bottom: 1px dashed var(--cream-dark);
+  }
+  .result-eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .result-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 44px;
+    font-weight: 800;
+    color: var(--terracotta);
+    line-height: 1.1;
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+  .result-subtitle {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .result-avatar-big {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--terracotta), var(--hue-purple));
+    margin: 24px auto 16px;
+    display: grid;
+    place-items: center;
+    color: var(--paper);
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    font-weight: 700;
+    box-shadow: 0 8px 32px rgba(200,99,60,0.25);
+  }
+  .result-match {
+    display: inline-block;
+    background: var(--olive-l);
+    color: var(--olive-d);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 10px;
+  }
+
+  .result-traits {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 32px;
+    border-bottom: 1px dashed var(--cream-dark);
+  }
+  .trait-box {
+    text-align: center;
+    padding: 16px;
+  }
+  .trait-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--ink-mute);
+    margin-bottom: 6px;
+  }
+  .trait-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .result-explain {
+    padding: 28px 32px;
+  }
+  .result-explain h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  .result-explain p {
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+  }
+
+  .result-recommend {
+    padding: 24px 32px;
+    background: var(--cream);
+  }
+  .result-recommend h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+  .recommend-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .recommend-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--paper);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+  }
+
+  .result-actions {
+    padding: 24px 32px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* =========================================================
+     DI SẢN SỐ — B2B Landing
+     ========================================================= */
+  .b2b-hero {
+    background: linear-gradient(135deg, var(--olive-d) 0%, var(--olive) 100%);
+    color: var(--paper);
+    padding: 80px 32px;
+    text-align: center;
+  }
+  .b2b-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .b2b-hero h1 .accent {
+    color: var(--gold);
+    font-style: italic;
+  }
+  .b2b-hero p {
+    font-size: 18px;
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto 28px;
+  }
+  .b2b-hero .btn-primary {
+    background: var(--paper);
+    color: var(--olive-d);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+  .b2b-hero .btn-secondary {
+    background: transparent;
+    border: 1.5px solid rgba(255,255,255,0.3);
+    color: var(--paper);
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .feature-card {
+    padding: 24px;
+    background: var(--paper);
+    border-radius: var(--radius);
+    border: 1px solid var(--cream-dark);
+  }
+  .feature-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    background: var(--olive-l);
+    color: var(--olive-d);
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    margin-bottom: 14px;
+  }
+  .feature-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    margin-bottom: 6px;
+  }
+  .feature-card p {
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .price-card {
+    background: var(--paper);
+    border: 1.5px solid var(--cream-dark);
+    border-radius: var(--radius-lg);
+    padding: 32px 24px;
+    text-align: center;
+    position: relative;
+  }
+  .price-card.featured {
+    border-color: var(--olive);
+    transform: scale(1.05);
+    box-shadow: var(--shadow);
+  }
+  .price-card.featured::before {
+    content: 'KHUYẾN NGHỊ';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--olive);
+    color: var(--paper);
+    padding: 4px 14px;
+    border-radius: 12px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+  }
+  .price-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .price-tag {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: var(--olive-d);
+    font-weight: 700;
+    margin: 16px 0 4px;
+  }
+  .price-tag .unit { font-size: 14px; color: var(--ink-mute); font-weight: 400; }
+  .price-suit {
+    font-size: 12px;
+    color: var(--ink-mute);
+    margin-bottom: 20px;
+  }
+  .price-features {
+    list-style: none;
+    text-align: left;
+    margin-bottom: 24px;
+  }
+  .price-features li {
+    padding: 6px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+    display: flex;
+    gap: 8px;
+  }
+  .price-features li::before {
+    content: '✓';
+    color: var(--olive);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* B2B agent CTA box */
+  .b2b-agent-cta {
+    background: linear-gradient(135deg, var(--paper), var(--cream));
+    border: 1.5px solid var(--olive-l);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    max-width: 800px;
+    margin: 40px auto 0;
+  }
+  .b2b-agent-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--olive), var(--olive-d));
+    display: grid;
+    place-items: center;
+    color: var(--paper);
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .b2b-agent-text { flex: 1; }
+  .b2b-agent-text h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--olive-d);
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+  .b2b-agent-text p {
+    color: var(--ink-soft);
+    font-size: 14px;
+  }
+
+  /* =========================================================
+     LINH AGENT — Floating
+     ========================================================= */
+  .linh-fab {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--hue-purple), var(--hue-purple-l));
+    color: var(--paper);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-lg);
+    z-index: 100;
+    transition: transform 0.2s;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 26px;
+    border: 3px solid var(--paper);
+  }
+  .linh-fab:hover { transform: scale(1.05); }
+  .linh-fab-dot {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 14px;
+    height: 14px;
+    background: var(--terracotta);
+    border-radius: 50%;
+    border: 2px solid var(--paper);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .linh-panel {
+    position: fixed;
+    bottom: 100px;
+    right: 24px;
+    width: 380px;
+    height: 540px;
+    background: var(--paper);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    z-index: 99;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--cream-dark);
+    animation: slideUp 0.3s ease;
+  }
+  .linh-panel.open { display: flex; }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  .linh-panel-header {
+    padding: 18px 20px;
+    background: linear-gradient(135deg, var(--hue-purple), var(--hue-purple-l));
+    color: var(--paper);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .linh-panel-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    display: grid;
+    place-items: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 20px;
+    border: 2px solid rgba(255,255,255,0.4);
+  }
+  .linh-panel-info { flex: 1; }
+  .linh-panel-info strong { display: block; font-family: 'Playfair Display', serif; }
+  .linh-panel-info span { font-size: 11px; opacity: 0.85; font-style: italic; }
+  .linh-panel-close {
+    background: transparent;
+    border: none;
+    color: var(--paper);
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+  }
+  .linh-panel-close:hover { background: rgba(255,255,255,0.15); }
+
+  .linh-panel-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+  }
+  .linh-msg {
+    background: var(--cream);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .linh-suggest {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .linh-suggest-btn {
+    background: var(--paper);
+    border: 1px solid var(--hue-purple-l);
+    color: var(--hue-purple);
+    padding: 8px 12px;
+    border-radius: 14px;
+    font-size: 12px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+  .linh-suggest-btn:hover { background: var(--hue-purple); color: var(--paper); }
+
+  .linh-panel-input {
+    padding: 12px 16px;
+    border-top: 1px solid var(--cream-dark);
+    display: flex;
+    gap: 8px;
+  }
+  .linh-panel-input input {
+    flex: 1;
+    border: 1px solid var(--cream-dark);
+    background: var(--cream);
+    padding: 8px 14px;
+    border-radius: 18px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+  }
+  .linh-panel-input button {
+    background: var(--hue-purple);
+    color: var(--paper);
+    border: none;
+    width: 36px; height: 36px; border-radius: 18px;
+    cursor: pointer;
+    display: grid; place-items: center;
+  }
+
+  /* =========================================================
+     FOOTER
+     ========================================================= */
+  .footer {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 48px 32px 24px;
+    margin-top: 64px;
+  }
+  .footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 32px;
+  }
+  .footer-col h5 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 14px;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li {
+    padding: 4px 0;
+    font-size: 13px;
+    opacity: 0.8;
+    cursor: pointer;
+  }
+  .footer-col ul li:hover { color: var(--gold); }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .footer-brand-mark {
+    width: 36px;
+    height: 36px;
+    background: var(--terracotta);
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    color: var(--cream);
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+  }
+  .footer-tagline {
+    font-style: italic;
+    opacity: 0.7;
+    font-size: 13px;
+    max-width: 280px;
+  }
+  .footer-bottom {
+    text-align: center;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 11px;
+    opacity: 0.6;
+    letter-spacing: 1px;
+  }
+
+  /* =========================================================
+     RESPONSIVE
+     ========================================================= */
+  @media (max-width: 960px) {
+    .pillar-grid, .card-grid, .features-grid, .pricing-grid, .persona-big-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .chat-layout { grid-template-columns: 1fr; }
+    .chat-side, .chat-side-right { display: none; }
+    .nav-search { display: none; }
+    .result-traits { grid-template-columns: 1fr; }
+  }
+
+  /* =========================================================
+     SOCIAL WALL — testimonials styled as X / Twitter posts
+     ========================================================= */
+  .social-wall-section {
+    padding: 64px 32px 56px;
+  }
+  .social-wall-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 14px;
+  }
+  .social-wall-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--terracotta);
+    opacity: 0.55;
+  }
+
+  /* masonry via CSS columns — keeps natural reading order */
+  .social-wall {
+    column-count: 3;
+    column-gap: 22px;
+    margin-top: 28px;
+  }
+  @media (max-width: 960px) {
+    .social-wall { column-count: 2; column-gap: 18px; }
+  }
+  @media (max-width: 600px) {
+    .social-wall { column-count: 1; }
+  }
+
+  .social-card {
+    break-inside: avoid;
+    display: block;
+    background: var(--paper);
+    border: 1.2px solid var(--cream-dark);
+    border-radius: var(--radius);
+    padding: 18px 18px 14px;
+    margin: 0 0 22px;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.02);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s;
+    position: relative;
+  }
+  .social-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px color-mix(in oklab, var(--ink) 8%, transparent);
+    border-color: color-mix(in oklab, var(--terracotta) 28%, var(--cream-dark));
+  }
+
+  .social-card-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .social-avatar {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--paper);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 20px;
+    box-shadow: 0 0 0 1.5px var(--paper), 0 0 0 2.5px color-mix(in oklab, var(--ink) 10%, transparent);
+  }
+  .social-avatar[data-tone="terracotta"]   { background: linear-gradient(135deg, var(--terracotta-l), var(--terracotta-d)); }
+  .social-avatar[data-tone="terracotta-d"] { background: linear-gradient(135deg, var(--terracotta), #7B3A2E); }
+  .social-avatar[data-tone="olive"]        { background: linear-gradient(135deg, var(--olive-l), var(--olive-d)); }
+  .social-avatar[data-tone="olive-d"]      { background: linear-gradient(135deg, var(--olive), var(--olive-d)); }
+  .social-avatar[data-tone="purple"]       { background: linear-gradient(135deg, var(--hue-purple-l), var(--hue-purple)); }
+  .social-avatar[data-tone="gold"]         { background: linear-gradient(135deg, #E0C586, var(--gold)); }
+
+  .social-id {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    line-height: 1.2;
+    padding-top: 1px;
+  }
+  .social-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .social-verified {
+    width: 14px; height: 14px;
+    color: var(--terracotta);
+    flex: none;
+  }
+  .social-handle {
+    font-size: 12.5px;
+    color: var(--ink-mute);
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+  }
+  .social-platform {
+    flex: none;
+    width: 22px; height: 22px;
+    color: var(--ink-mute);
+    opacity: 0.65;
+    transition: opacity 0.2s, color 0.2s;
+  }
+  .social-platform svg { width: 100%; height: 100%; display: block; }
+  .social-card:hover .social-platform { opacity: 1; color: var(--ink); }
+
+  .social-quote {
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--ink);
+    margin: 0 0 4px;
+    text-wrap: pretty;
+  }
+  .social-quote em {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--terracotta);
+  }
+  .social-quote-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    line-height: 1.4;
+    font-weight: 500;
+  }
+
+  /* embedded media-like blocks */
+  .social-media {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--cream-dark);
+    border-radius: 12px;
+    background: color-mix(in oklab, var(--cream) 40%, var(--paper));
+  }
+  .social-media-quote {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-left: 3px solid var(--terracotta);
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+  }
+  .social-media-mark {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 32px;
+    color: var(--terracotta);
+    line-height: 0.6;
+    margin-top: 6px;
+  }
+  .social-media-cap {
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+  }
+  .social-media-tags {
+    padding: 8px 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .social-media-tag {
+    font-size: 11.5px;
+    color: var(--olive-d);
+    font-weight: 600;
+    background: color-mix(in oklab, var(--olive) 16%, transparent);
+    padding: 2px 9px;
+    border-radius: 100px;
+  }
+
+  /* footer: time + stats */
+  .social-card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--cream-dark);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 12px;
+    color: var(--ink-mute);
+  }
+  .social-stats {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .social-stats span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-style: normal;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 12px;
+    color: var(--ink-mute);
+    cursor: pointer;
+    transition: color 0.18s;
+  }
+  .social-stats span:hover { color: var(--terracotta); }
+  .social-stats svg {
+    width: 14px; height: 14px;
+    flex: none;
+    fill: none;
+  }
+
+  /* Featured card variant — slight emphasis */
+  .social-card-feat {
+    background: linear-gradient(180deg, var(--paper) 0%, color-mix(in oklab, var(--terracotta) 6%, var(--paper)) 100%);
+    border-color: color-mix(in oklab, var(--terracotta) 30%, var(--cream-dark));
+  }
+  .social-card-feat::before {
+    content: '✦ Featured';
+    position: absolute;
+    top: -10px;
+    left: 18px;
+    background: var(--terracotta);
+    color: var(--paper);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+  .social-card-feat .social-quote { font-size: 15px; }
+
+  .social-card-short .social-quote-big {
+    font-size: 22px;
+    line-height: 1.32;
+  }
+
+  /* footer of section */
+  .social-wall-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 12px;
+    padding: 16px 22px;
+    background: color-mix(in oklab, var(--terracotta) 6%, var(--paper));
+    border: 1px dashed color-mix(in oklab, var(--terracotta) 35%, var(--cream-dark));
+    border-radius: var(--radius);
+    flex-wrap: wrap;
+  }
+  .social-wall-stat {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+  .social-wall-stat b {
+    font-style: normal;
+    font-weight: 700;
+    color: var(--terracotta);
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 18px;
+    margin-right: 4px;
+  }
+  .social-wall-stat code {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    color: var(--olive-d);
+    background: color-mix(in oklab, var(--olive) 12%, transparent);
+    padding: 1px 7px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .social-wall-link {
+    color: var(--terracotta);
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: gap 0.2s;
+  }
+  .social-wall-link:hover { gap: 10px; }
+
+  /* Hồn = Sơn Mài tweaks */
+  body[data-hon="son-mai"] .social-card { background: color-mix(in oklab, var(--paper) 92%, var(--ink)); }
+  body[data-hon="son-mai"] .social-media { background: color-mix(in oklab, var(--paper) 80%, var(--ink)); }
+  body[data-hon="son-mai"] .social-card-feat::before { color: var(--ink); }
+
+  /* =========================================================
+     STORY TABS — featured stories tabbed interface
+     ========================================================= */
+  .story-tabs {
+    display: grid;
+    grid-template-columns: minmax(280px, 360px) 1fr;
+    gap: 28px;
+    background: var(--paper);
+    border: 1.5px solid var(--cream-dark);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: var(--shadow);
+    align-items: stretch;
+  }
+
+  .story-tablist {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-right: 1px solid var(--cream-dark);
+    padding-right: 24px;
+  }
+
+  .story-tab {
+    appearance: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    color: var(--ink);
+    padding: 18px 6px 18px 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 14px;
+    row-gap: 0;
+    align-items: start;
+    border-bottom: 1px solid var(--cream-dark);
+    position: relative;
+    transition: padding-left 0.25s ease;
+  }
+  .story-tab:last-of-type { border-bottom: none; }
+  .story-tab:hover { padding-left: 6px; }
+
+  .story-tab[data-color="terracotta"] { --accent: var(--terracotta); --accent-d: var(--terracotta-d); --accent-l: var(--terracotta-l); }
+  .story-tab[data-color="olive"]      { --accent: var(--olive);      --accent-d: var(--olive-d);      --accent-l: var(--olive-l); }
+  .story-tab[data-color="purple"]     { --accent: var(--hue-purple); --accent-d: var(--hue-purple);   --accent-l: var(--hue-purple-l); }
+
+  .story-tab-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-mute);
+    letter-spacing: 1px;
+    padding-top: 4px;
+    transition: color 0.2s;
+  }
+  .story-tab-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .story-tab-tag {
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--ink-mute);
+    transition: color 0.2s;
+  }
+  .story-tab-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink);
+    transition: color 0.25s;
+  }
+  .story-tab-read {
+    font-size: 11px;
+    font-style: italic;
+    color: var(--ink-mute);
+    font-family: 'Playfair Display', serif;
+    margin-top: 2px;
+  }
+  .story-tab-rule {
+    position: absolute;
+    right: -25px;
+    top: 50%;
+    width: 3px;
+    height: 0;
+    background: var(--accent);
+    border-radius: 2px;
+    transform: translateY(-50%);
+    transition: height 0.32s cubic-bezier(.45,.05,.25,1.1);
+  }
+
+  .story-tab[aria-selected="true"] .story-tab-num { color: var(--accent); }
+  .story-tab[aria-selected="true"] .story-tab-tag { color: var(--accent); }
+  .story-tab[aria-selected="true"] .story-tab-title { color: var(--ink); }
+  .story-tab[aria-selected="true"] .story-tab-rule { height: 64%; }
+  .story-tab[aria-selected="true"]::before {
+    content: '';
+    position: absolute;
+    left: -28px;
+    top: 0; bottom: 0;
+    width: 28px;
+    background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--accent) 6%, transparent));
+    pointer-events: none;
+  }
+
+  /* ----- Panels ----- */
+  .story-panels { position: relative; min-height: 380px; }
+
+  .story-panel {
+    display: none;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 28px;
+    align-items: stretch;
+    animation: storyFade 0.42s ease both;
+  }
+  .story-panel.active { display: grid; }
+  @keyframes storyFade {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .story-panel[data-color="terracotta"] { --accent: var(--terracotta); --accent-d: var(--terracotta-d); --accent-l: var(--terracotta-l); }
+  .story-panel[data-color="olive"]      { --accent: var(--olive);      --accent-d: var(--olive-d);      --accent-l: var(--olive-l); }
+  .story-panel[data-color="purple"]     { --accent: var(--hue-purple); --accent-d: var(--hue-purple);   --accent-l: var(--hue-purple-l); }
+
+  .story-visual {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background:
+      linear-gradient(140deg, var(--accent-l) 0%, var(--accent) 60%, var(--accent-d) 100%);
+    color: var(--paper);
+    width: 100%;
+    height: 100%;
+    min-height: 420px;
+    margin: 0;
+    display: block;
+    box-shadow: 0 14px 32px color-mix(in oklab, var(--accent) 28%, transparent);
+    isolation: isolate;
+  }
+  /* subtle paper grain overlay on visual */
+  .story-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 18% 28%, rgba(255,255,255,0.18) 0 1.4px, transparent 1.6px),
+      radial-gradient(circle at 72% 56%, rgba(0,0,0,0.10) 0 1.4px, transparent 1.6px),
+      radial-gradient(circle at 36% 84%, rgba(255,255,255,0.14) 0 1.2px, transparent 1.4px);
+    background-size: 8px 8px, 11px 11px, 9px 9px;
+    mix-blend-mode: overlay;
+    opacity: 0.7;
+    z-index: 2;
+    pointer-events: none;
+  }
+  /* hand-drawn vignette frame */
+  .story-visual::after {
+    content: '';
+    position: absolute;
+    inset: 14px;
+    border: 1px solid rgba(255,252,245,0.45);
+    border-radius: calc(var(--radius) - 6px);
+    pointer-events: none;
+    z-index: 3;
+  }
+  .story-visual-illustration {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .story-visual-illustration svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .story-visual-mark {
+    position: absolute;
+    right: 22px;
+    bottom: 56px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: clamp(120px, 18vw, 180px);
+    line-height: 0.85;
+    letter-spacing: -0.02em;
+    color: var(--paper);
+    opacity: 0.18;
+    text-shadow: 0 4px 16px color-mix(in oklab, var(--accent-d) 60%, transparent);
+    z-index: 1;
+    pointer-events: none;
+  }
+  .story-visual-corner {
+    position: absolute;
+    top: 22px; left: 22px;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    font-weight: 700;
+    color: rgba(255,252,245,0.92);
+    z-index: 4;
+  }
+  .story-visual-caption {
+    position: absolute;
+    bottom: 22px; left: 22px; right: 22px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 12px;
+    color: rgba(255,252,245,0.95);
+    z-index: 4;
+    line-height: 1.4;
+  }
+
+  .story-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8px 4px;
+  }
+  .story-body-tag {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .story-body-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 14px;
+    text-wrap: pretty;
+  }
+  .story-body-title em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+  }
+  .story-body-lede {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+    margin-bottom: 16px;
+    border-left: 2px solid var(--accent);
+    padding-left: 14px;
+  }
+  .story-body-points {
+    list-style: none;
+    margin: 0 0 22px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .story-body-points li {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .story-body-points li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    top: 1px;
+    font-size: 8px;
+    color: var(--accent);
+  }
+  .story-body-points em {
+    font-style: italic;
+    color: var(--ink);
+    font-family: 'Playfair Display', serif;
+  }
+  .story-body-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--cream-dark);
+    margin-top: auto;
+    flex-wrap: wrap;
+  }
+  .story-body-meta {
+    font-size: 12px;
+    color: var(--ink-mute);
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+  }
+  .story-body-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: gap 0.2s;
+  }
+  .story-body-cta:hover { gap: 14px; }
+  .story-body-cta span { transition: transform 0.2s; }
+  .story-body-cta:hover span { transform: translateX(2px); }
+
+  /* responsive */
+  @media (max-width: 920px) {
+    .story-tabs { grid-template-columns: 1fr; padding: 20px; }
+    .story-tablist { border-right: none; border-bottom: 1px solid var(--cream-dark); padding-right: 0; padding-bottom: 8px; }
+    .story-tab-rule { display: none; }
+    .story-tab[aria-selected="true"]::before { display: none; }
+    .story-panel { grid-template-columns: 1fr; }
+    .story-visual { aspect-ratio: 16/9; min-height: 240px; }
+    .story-visual-mark { font-size: 160px; }
+  }
+
+  /* Hồn = Sơn Mài (dark) — adjust visual & body for dark surface */
+  body[data-hon="son-mai"] .story-tabs {
+    background: var(--paper);
+  }
+  body[data-hon="son-mai"] .story-visual::after { border-color: rgba(240,229,200,0.30); }
+
+  /* =========================================================
+     TWEAKS — HỒN (palette / vùng văn hoá)
+     ========================================================= */
+  /* Default = Phù Sa (already defined above) */
+
+  /* Sơn Mài — son đỏ + đen + vàng kim, lacquer */
+  body[data-hon="son-mai"] {
+    --terracotta:   #C72A1F;
+    --terracotta-d: #8E1A12;
+    --terracotta-l: #E8645A;
+    --olive:        #C9A24A;
+    --olive-d:      #8C6E25;
+    --olive-l:      #E5C98A;
+    --hue-purple:   #2A211C;
+    --hue-purple-l: #6B5C50;
+    --cream:        #1B1612;
+    --cream-dark:   #2C2520;
+    --paper:        #221C18;
+    --ink:          #F0E5C8;
+    --ink-soft:     #C9BCA0;
+    --ink-mute:     #8E8270;
+    --gold:         #D4A040;
+    --shadow:       0 4px 24px rgba(0,0,0,0.45);
+    --shadow-lg:    0 12px 48px rgba(0,0,0,0.55);
+    --shadow-sm:    0 2px 8px rgba(0,0,0,0.35);
+  }
+
+  /* Lụa Tằm — silk pastel: hồng cánh sen, tím, kem ấm */
+  body[data-hon="lua-tam"] {
+    --terracotta:   #C97796;
+    --terracotta-d: #9F5273;
+    --terracotta-l: #E8A8BD;
+    --olive:        #B8A0C4;
+    --olive-d:      #8B7197;
+    --olive-l:      #DCC9E5;
+    --hue-purple:   #8C6FA8;
+    --hue-purple-l: #C7B0DA;
+    --cream:        #FAF1ED;
+    --cream-dark:   #F0DFD9;
+    --paper:        #FFF8F4;
+    --gold:         #E0B8A0;
+  }
+
+  /* Mực Nho — đơn sắc giấy dó, mực tàu */
+  body[data-hon="muc-nho"] {
+    --terracotta:   #2D2418;
+    --terracotta-d: #1A1410;
+    --terracotta-l: #6B5A48;
+    --olive:        #5C4E40;
+    --olive-d:      #3A3025;
+    --olive-l:      #8B7E6E;
+    --hue-purple:   #44382C;
+    --hue-purple-l: #8B7E6E;
+    --cream:        #F2EBDB;
+    --cream-dark:   #DFD4BC;
+    --paper:        #FBF6E8;
+    --gold:         #8B7E6E;
+  }
+
+  /* =========================================================
+     TWEAKS — KHÍ CHẤT (temperament: type, density, contrast)
+     ========================================================= */
+  body[data-khi="tram-tinh"] {
+    /* lighter, airier, smaller scale, thinner type */
+    font-size: 14px;
+    --radius:       12px;
+    --radius-lg:    18px;
+    --shadow:       0 2px 14px rgba(45,36,24,0.05);
+    --shadow-lg:    0 6px 28px rgba(45,36,24,0.08);
+    letter-spacing: 0.005em;
+  }
+  body[data-khi="tram-tinh"] .hero { padding: 110px 32px 80px; }
+  body[data-khi="tram-tinh"] .hero h1 { font-weight: 400; letter-spacing: -0.01em; }
+  body[data-khi="tram-tinh"] .hero h1 .accent { font-weight: 400; }
+  body[data-khi="tram-tinh"] .section { padding: 96px 32px; }
+  body[data-khi="tram-tinh"] .section-header { margin-bottom: 56px; }
+  body[data-khi="tram-tinh"] .section-header h2 { font-weight: 400; }
+  body[data-khi="tram-tinh"] .pillar-card,
+  body[data-khi="tram-tinh"] .content-card,
+  body[data-khi="tram-tinh"] .persona-big-card { border-width: 1px; }
+  body[data-khi="tram-tinh"] .pillar-card { padding: 44px 32px; }
+  body[data-khi="tram-tinh"] .btn-primary {
+    background: transparent;
+    color: var(--terracotta);
+    border: 1px solid var(--terracotta);
+    box-shadow: none;
+  }
+  body[data-khi="tram-tinh"] .pillar-card::before { height: 2px; opacity: 0.6; }
+
+  body[data-khi="hao-sang"] {
+    /* punchy, large, high-contrast, gradient-forward */
+    font-size: 16px;
+    --radius:       20px;
+    --radius-lg:    32px;
+    --shadow:       0 8px 32px rgba(45,36,24,0.18);
+    --shadow-lg:    0 24px 64px rgba(45,36,24,0.28);
+  }
+  body[data-khi="hao-sang"] .hero h1 {
+    font-size: clamp(56px, 8vw, 92px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  body[data-khi="hao-sang"] .hero h1 .accent {
+    background: linear-gradient(120deg, var(--terracotta), var(--hue-purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  body[data-khi="hao-sang"] .section-header h2 {
+    font-size: 52px;
+    font-weight: 800;
+  }
+  body[data-khi="hao-sang"] .pillar-card {
+    padding: 44px 32px;
+    border-width: 2.5px;
+  }
+  body[data-khi="hao-sang"] .pillar-card::before { height: 8px; }
+  body[data-khi="hao-sang"] .pillar-icon {
+    box-shadow: 0 8px 24px color-mix(in oklab, var(--accent, var(--terracotta)) 50%, transparent);
+  }
+  body[data-khi="hao-sang"] .btn-primary {
+    background: linear-gradient(135deg, var(--terracotta), var(--hue-purple));
+    box-shadow: 0 6px 20px rgba(200,99,60,0.45);
+    transform: translateY(0);
+  }
+  body[data-khi="hao-sang"] .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(200,99,60,0.55); }
+  body[data-khi="hao-sang"] .hero-stat-num { font-size: 44px; }
+  body[data-khi="hao-sang"] .agent-hook { border-width: 2.5px; }
+
+  /* =========================================================
+     TWEAKS — HOA VĂN (background pattern)
+     ========================================================= */
+  body[data-hoa]::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    mix-blend-mode: multiply;
+  }
+  /* Lift all content above the pattern layer */
+  body > * { position: relative; z-index: 1; }
+  .topnav { z-index: 50; }
+  .linh-fab, .linh-panel { z-index: 100; }
+  .tweaks-panel { z-index: 9999; }
+  .tweaks-fab { z-index: 9998; }
+  body[data-hoa="giay-do"]::before {
+    opacity: 0.55;
+    background-image:
+      radial-gradient(circle at 13% 27%, rgba(139,126,110,0.18) 0, transparent 1.2px),
+      radial-gradient(circle at 67% 41%, rgba(139,126,110,0.14) 0, transparent 1.5px),
+      radial-gradient(circle at 31% 73%, rgba(139,126,110,0.16) 0, transparent 1.1px),
+      radial-gradient(circle at 83% 89%, rgba(139,126,110,0.12) 0, transparent 1.3px),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.49 0 0 0 0 0.43 0 0 0 0.6 0'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='0.28'/></svg>");
+    background-size: 6px 6px, 9px 9px, 7px 7px, 11px 11px, 180px 180px;
+  }
+  body[data-hoa="trong-dong"]::before {
+    opacity: 0.18;
+    background-image:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'><g fill='none' stroke='%23C8633C' stroke-width='1'><circle cx='80' cy='80' r='6'/><circle cx='80' cy='80' r='18'/><circle cx='80' cy='80' r='30'/><circle cx='80' cy='80' r='44'/><circle cx='80' cy='80' r='60'/><g stroke-width='0.8'><path d='M80 28 L84 38 L80 36 L76 38 Z'/><path d='M80 132 L84 122 L80 124 L76 122 Z'/><path d='M28 80 L38 84 L36 80 L38 76 Z'/><path d='M132 80 L122 84 L124 80 L122 76 Z'/></g></g></svg>");
+    background-size: 160px 160px;
+  }
+  body[data-hoa="van-may"]::before {
+    opacity: 0.22;
+    background-image:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='160' viewBox='0 0 240 160'><g fill='none' stroke='%23C8633C' stroke-width='1.1' stroke-linecap='round'><path d='M10 60 q 14 -22 30 -10 q 12 -16 26 -4 q 12 -10 22 0 q 10 -14 24 -4 q 14 -16 28 -2 q 14 -12 28 0 q 14 -10 26 4'/><path d='M-10 110 q 14 -22 30 -10 q 12 -16 26 -4 q 12 -10 22 0 q 10 -14 24 -4 q 14 -16 28 -2 q 14 -12 28 0 q 14 -10 26 4 q 14 -14 28 -2'/></g></svg>");
+    background-size: 240px 160px;
+  }
+  body[data-hon="son-mai"][data-hoa="trong-dong"]::before,
+  body[data-hon="son-mai"][data-hoa="van-may"]::before {
+    /* on dark, switch to gold strokes via blend */
+    mix-blend-mode: screen;
+    opacity: 0.35;
+  }
+  body[data-hon="son-mai"][data-hoa="giay-do"]::before {
+    mix-blend-mode: screen;
+    opacity: 0.25;
+  }
+
+  /* =========================================================
+     TWEAKS PANEL UI
+     ========================================================= */
+  .tweaks-panel {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 312px;
+    background: var(--paper);
+    border: 1.5px solid var(--cream-dark);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    z-index: 9999;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    color: var(--ink);
+    display: none;
+    overflow: hidden;
+    backdrop-filter: blur(8px);
+  }
+  .tweaks-panel.open { display: block; }
+  .tweaks-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 18px 14px;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .tweaks-head-mark {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--terracotta), var(--hue-purple));
+    display: grid; place-items: center;
+    color: var(--paper);
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .tweaks-head h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    flex: 1;
+    line-height: 1.1;
+  }
+  .tweaks-head h4 small {
+    display: block;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--ink-mute);
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+  .tweaks-close {
+    background: transparent;
+    border: none;
+    color: var(--ink-mute);
+    cursor: pointer;
+    width: 26px; height: 26px;
+    border-radius: 6px;
+    display: grid; place-items: center;
+    font-size: 16px;
+  }
+  .tweaks-close:hover { background: var(--cream); color: var(--ink); }
+
+  .tweaks-body { padding: 14px 18px 18px; max-height: 70vh; overflow-y: auto; }
+
+  .tweaks-section { margin-bottom: 18px; }
+  .tweaks-section:last-child { margin-bottom: 0; }
+  .tweaks-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 2px;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .tweaks-label em {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+  .tweaks-hint {
+    font-size: 11px;
+    color: var(--ink-mute);
+    margin-bottom: 10px;
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+  }
+  .tweaks-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+  .tweaks-options.col3 { grid-template-columns: repeat(3, 1fr); }
+  .tweaks-opt {
+    cursor: pointer;
+    border: 1.5px solid var(--cream-dark);
+    background: var(--cream);
+    border-radius: 10px;
+    padding: 8px 6px 7px;
+    text-align: center;
+    transition: all 0.18s ease;
+    font-family: inherit;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-height: 56px;
+    justify-content: center;
+  }
+  .tweaks-opt:hover {
+    border-color: var(--terracotta);
+  }
+  .tweaks-opt[aria-checked="true"] {
+    background: var(--paper);
+    border-color: var(--terracotta);
+    box-shadow: 0 0 0 3px rgba(200,99,60,0.12), inset 0 0 0 1px var(--terracotta);
+  }
+  .tweaks-opt-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+  .tweaks-opt-sub {
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    font-weight: 600;
+  }
+
+  /* color swatches inside Hồn options */
+  .tweaks-swatch {
+    display: flex;
+    gap: 3px;
+  }
+  .tweaks-swatch span {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.08);
+  }
+
+  /* glyph for Khí Chất */
+  .tweaks-glyph {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    line-height: 1;
+    color: var(--terracotta);
+  }
+
+  /* glyph for Hoa Văn */
+  .tweaks-pat {
+    width: 28px; height: 18px;
+    border-radius: 4px;
+    background: var(--cream-dark);
+    position: relative;
+    overflow: hidden;
+  }
+  .tweaks-pat[data-p="tron"] { background: linear-gradient(180deg, var(--paper), var(--cream-dark)); }
+  .tweaks-pat[data-p="giay-do"] {
+    background:
+      radial-gradient(circle at 20% 30%, var(--ink-mute) 0.5px, transparent 1px),
+      radial-gradient(circle at 70% 60%, var(--ink-mute) 0.5px, transparent 1px),
+      radial-gradient(circle at 40% 80%, var(--ink-mute) 0.5px, transparent 1px),
+      var(--cream);
+    background-size: 6px 6px, 8px 8px, 7px 7px, 100%;
+  }
+  .tweaks-pat[data-p="trong-dong"] {
+    background:
+      radial-gradient(circle at center, transparent 2px, var(--terracotta) 2.5px, transparent 3.5px, var(--terracotta) 4px, transparent 5px),
+      var(--cream);
+  }
+  .tweaks-pat[data-p="van-may"] {
+    background:
+      repeating-linear-gradient(105deg, transparent 0 4px, var(--terracotta-l) 4px 4.6px, transparent 4.6px 9px),
+      var(--cream);
+    opacity: 0.85;
+  }
+
+  .tweaks-fab {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--terracotta), var(--hue-purple));
+    color: var(--paper);
+    border: none;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    box-shadow: var(--shadow-lg);
+    z-index: 9998;
+    transition: transform 0.2s;
+  }
+  .tweaks-fab.show { display: flex; }
+  .tweaks-fab:hover { transform: scale(1.06); }
+
+  /* hide content card placeholder italic letters get tinted via --terracotta naturally */
+  /* Make sure agent panel still readable on dark */
+  body[data-hon="son-mai"] .nav-search { color: var(--ink); background-color: var(--cream-dark); }
+  body[data-hon="son-mai"] .nav-search::placeholder { color: var(--ink-mute); }
+  body[data-hon="son-mai"] .agent-hook-avatar,
+  body[data-hon="son-mai"] .pillar-icon { color: var(--cream); }
+  body[data-hon="son-mai"] .content-card-image { filter: brightness(0.85); }
+</style>
+</head>
+<body>
+
+<!-- ============== TOP NAV ============== -->
+<nav class="topnav">
+  <a href="#/" class="nav-brand">
+    <div class="nav-brand-mark">L</div>
+    <div class="nav-brand-text">
+      <h1>LEGA IA</h1>
+      <p>BẢO TÀNG SỐNG VĂN HOÁ VIỆT</p>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#/" class="nav-link" data-route="/">Trang chủ</a></li>
+    <li><a href="#/kham-pha" class="nav-link" data-route="/kham-pha">🏛️ Khám Phá</a></li>
+    <li><a href="#/can-tinh" class="nav-link" data-route="/can-tinh">🎭 Căn Tính</a></li>
+    <li><a href="#/di-san-so" class="nav-link" data-route="/di-san-so">🏪 Di Sản Số</a></li>
+  </ul>
+  <div class="nav-spacer"></div>
+  <input class="nav-search" type="search" placeholder="Hỏi Linh tìm gì hôm nay...">
+  <button class="btn btn-ghost">Đăng nhập</button>
+  <button class="btn btn-pro">⭐ Pro</button>
+</nav>
+
+<!-- ============== PAGE: HOMEPAGE ============== -->
+<div id="page-home" class="page active">
+
+  <section class="hero">
+    <span class="hero-eyebrow">v2.0 · MVP DEMO</span>
+    <h1>
+      Bảo Tàng <span class="accent">Sống</span><br>
+      <span class="ornament">— của —</span><br>
+      Văn Hoá Việt
+    </h1>
+    <p class="hero-tagline">
+      Khám phá hồn Việt sâu sắc. Định danh căn tính cá nhân.<br>
+      Giúp doanh nghiệp di sản kể chuyện qua AI Agent — đúng văn hoá, có trích nguồn, được nghệ nhân kiểm duyệt.
+    </p>
+    <div class="hero-cta">
+      <button class="btn btn-primary btn-lg" onclick="navigate('/kham-pha')">Bắt đầu khám phá ▸</button>
+      <button class="btn btn-secondary btn-lg" onclick="navigate('/can-tinh')">Làm test căn tính ▸</button>
+    </div>
+
+    <div class="agent-hook">
+      <div class="agent-hook-avatar">L</div>
+      <div class="agent-hook-text">
+        <strong>Linh — AI Companion của bạn</strong>
+        <p>"Mời người vào chơi với chúng em. Hôm nay người muốn khám phá điều gì về văn hoá Việt?"</p>
+      </div>
+      <button class="agent-hook-btn" onclick="openLinh()">Trò chuyện ▸</button>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">3</div>
+        <div class="hero-stat-label">Persona văn hoá</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">147</div>
+        <div class="hero-stat-label">Nguồn tham khảo</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">100%</div>
+        <div class="hero-stat-label">Câu trả lời có nguồn</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">4.6/5</div>
+        <div class="hero-stat-label">Authenticity Score</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Pillars -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>Ba <span class="ornament">·</span> Cánh Cửa <span class="ornament">·</span> Vào Hồn Việt</h2>
+        <p>Khám phá để hiểu — Định danh để thuộc về — Số hoá để di sản tiếp tục sống</p>
+      </div>
+
+      <div class="pillar-grid">
+        <div class="pillar-card" data-color="terracotta" onclick="navigate('/kham-pha')">
+          <div class="pillar-icon">🏛️</div>
+          <h3>Khám Phá Hồn Việt</h3>
+          <div class="pillar-tagline">"Mỗi câu chuyện là mảnh tâm hồn"</div>
+          <div class="pillar-desc">Trò chuyện với nhân vật văn hoá Việt được tái hiện bằng AI. Đọc, nghe, xem những câu chuyện sâu sắc về di sản — đúng nguồn, có hồn.</div>
+          <ul class="pillar-features">
+            <li>3 Persona AI: Liền Anh Quan Họ, Cụ Đồ Hội An, Bà Ba Cao Lầu</li>
+            <li>Thư viện 147+ nguồn tham khảo</li>
+            <li>Sản phẩm di sản (Thăng Long Chè Việt...)</li>
+          </ul>
+          <a href="#/kham-pha" class="pillar-cta">Khám phá ngay →</a>
+        </div>
+
+        <div class="pillar-card" data-color="purple" onclick="navigate('/can-tinh')">
+          <div class="pillar-icon">🎭</div>
+          <h3>Căn Tính Việt</h3>
+          <div class="pillar-tagline">"Bạn là người Việt kiểu nào?"</div>
+          <div class="pillar-desc">Bộ câu hỏi tâm lý-văn hoá giúp bạn nhận diện vùng văn hoá hợp tâm hồn mình. Dựa trên Big Five × MBTI × Khung Văn hoá Việt.</div>
+          <ul class="pillar-features">
+            <li>Test cơ bản miễn phí (10 câu, ~7 phút)</li>
+            <li>Test sâu Premium: 30 câu + báo cáo PDF</li>
+            <li>Căn Tính Card chia sẻ được</li>
+          </ul>
+          <a href="#/can-tinh" class="pillar-cta">Làm test →</a>
+        </div>
+
+        <div class="pillar-card" data-color="olive" onclick="navigate('/di-san-so')">
+          <div class="pillar-icon">🏪</div>
+          <h3>Số Hoá Di Sản</h3>
+          <div class="pillar-tagline">"Bạn có hồn — chúng tôi giúp kể"</div>
+          <div class="pillar-desc">SaaS dành cho doanh nghiệp di sản, làng nghề, brand văn hoá. Tự động tạo content storytelling, custom persona thương hiệu, đa ngôn ngữ.</div>
+          <ul class="pillar-features">
+            <li>Brand Storytelling AI Engine</li>
+            <li>Origin Story Wizard</li>
+            <li>Cultural Resonance Dashboard</li>
+          </ul>
+          <a href="#/di-san-so" class="pillar-cta">Tư vấn →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Stories -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Câu Chuyện <span class="ornament">·</span> Văn Hoá Nổi Bật</h2>
+        <p>Những bài viết sâu được nghệ nhân kiểm duyệt</p>
+      </div>
+
+      <div class="story-tabs" data-active="0">
+        <!-- Tab list (rail) -->
+        <div class="story-tablist" role="tablist" aria-label="Câu chuyện văn hoá">
+
+          <button class="story-tab" role="tab" aria-selected="true" data-idx="0" data-color="terracotta">
+            <span class="story-tab-num">01</span>
+            <span class="story-tab-meta">
+              <span class="story-tab-tag">Quan Họ Bắc Ninh</span>
+              <span class="story-tab-title">213 làn điệu &amp; triết lý đối đáp Kinh Bắc</span>
+              <span class="story-tab-read">8 phút đọc</span>
+            </span>
+            <span class="story-tab-rule" aria-hidden="true"></span>
+          </button>
+
+          <button class="story-tab" role="tab" aria-selected="false" data-idx="1" data-color="olive">
+            <span class="story-tab-num">02</span>
+            <span class="story-tab-meta">
+              <span class="story-tab-tag">Hội An</span>
+              <span class="story-tab-title">Faifo — thương cảng quốc tế thế kỷ XVI</span>
+              <span class="story-tab-read">12 phút đọc</span>
+            </span>
+            <span class="story-tab-rule" aria-hidden="true"></span>
+          </button>
+
+          <button class="story-tab" role="tab" aria-selected="false" data-idx="2" data-color="purple">
+            <span class="story-tab-num">03</span>
+            <span class="story-tab-meta">
+              <span class="story-tab-tag">Ẩm Thực</span>
+              <span class="story-tab-title">Cao Lầu Hội An — linh hồn nước giếng Bá Lễ</span>
+              <span class="story-tab-read">6 phút đọc</span>
+            </span>
+            <span class="story-tab-rule" aria-hidden="true"></span>
+          </button>
+
+        </div>
+
+        <!-- Tab panels (visual + body) -->
+        <div class="story-panels">
+
+          <article class="story-panel active" role="tabpanel" data-idx="0" data-color="terracotta">
+            <figure class="story-visual">
+              <div class="story-visual-illustration" aria-hidden="true">
+                <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+                  <defs>
+                    <linearGradient id="quanho-sky" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#FFFCF5" stop-opacity="0.16"/>
+                      <stop offset="1" stop-color="#FFFCF5" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <!-- soft sky wash -->
+                  <rect x="0" y="0" width="400" height="220" fill="url(#quanho-sky)"/>
+                  <!-- distant hills -->
+                  <path d="M0,310 Q60,278 120,295 T240,290 T400,300 L400,360 L0,360 Z" fill="#FFFCF5" fill-opacity="0.10"/>
+                  <path d="M0,330 Q80,308 160,322 T320,320 T400,330 L400,360 L0,360 Z" fill="#FFFCF5" fill-opacity="0.14"/>
+                  <!-- water reflection lines -->
+                  <g stroke="#FFFCF5" stroke-width="1" stroke-linecap="round" opacity="0.35">
+                    <path d="M40,395 Q90,392 140,395" fill="none"/>
+                    <path d="M180,402 Q230,399 280,402" fill="none"/>
+                    <path d="M70,420 Q120,417 170,420" fill="none"/>
+                    <path d="M210,432 Q260,429 310,432" fill="none"/>
+                    <path d="M50,455 Q120,451 200,455 T350,455" fill="none"/>
+                  </g>
+                  <!-- bamboo / trúc cluster left -->
+                  <g stroke="#FFFCF5" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="0.85">
+                    <path d="M58,360 L52,140"/>
+                    <path d="M68,360 L72,170"/>
+                    <path d="M78,360 L82,200"/>
+                    <!-- nodes -->
+                    <line x1="50" y1="240" x2="54" y2="240" stroke-width="3.4"/>
+                    <line x1="50" y1="200" x2="54" y2="200" stroke-width="3.4"/>
+                    <line x1="50" y1="160" x2="54" y2="160" stroke-width="3.4"/>
+                    <line x1="70" y1="260" x2="74" y2="260" stroke-width="3.4"/>
+                    <line x1="71" y1="220" x2="75" y2="220" stroke-width="3.4"/>
+                    <line x1="80" y1="280" x2="84" y2="280" stroke-width="3.4"/>
+                    <!-- leaves -->
+                    <path d="M52,140 Q35,128 22,135"/>
+                    <path d="M52,140 Q70,130 82,138"/>
+                    <path d="M72,170 Q90,160 102,168"/>
+                    <path d="M72,170 Q60,160 48,168"/>
+                    <path d="M82,200 Q100,192 112,200"/>
+                  </g>
+                  <!-- nón quai thao (flat hat silhouette) center -->
+                  <g transform="translate(200,235)">
+                    <!-- hat brim -->
+                    <ellipse cx="0" cy="0" rx="115" ry="20" fill="#FFFCF5" fill-opacity="0.92"/>
+                    <ellipse cx="0" cy="-3" rx="115" ry="18" fill="none" stroke="#FFFCF5" stroke-width="1" opacity="0.6"/>
+                    <!-- hat dome -->
+                    <path d="M-58,-2 Q-50,-46 0,-52 Q50,-46 58,-2 Z" fill="#FFFCF5" fill-opacity="0.96"/>
+                    <!-- weaving rings -->
+                    <path d="M-50,-10 Q0,-22 50,-10" stroke="#C8654E" stroke-opacity="0.45" stroke-width="0.8" fill="none"/>
+                    <path d="M-44,-22 Q0,-34 44,-22" stroke="#C8654E" stroke-opacity="0.45" stroke-width="0.8" fill="none"/>
+                    <path d="M-34,-36 Q0,-44 34,-36" stroke="#C8654E" stroke-opacity="0.45" stroke-width="0.8" fill="none"/>
+                    <!-- chin straps (quai thao) flowing -->
+                    <path d="M-90,8 Q-110,80 -118,150" stroke="#FFFCF5" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.85"/>
+                    <path d="M-80,12 Q-95,80 -100,150" stroke="#FFFCF5" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.65"/>
+                    <path d="M90,8 Q110,80 118,150" stroke="#FFFCF5" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.85"/>
+                    <path d="M80,12 Q95,80 100,150" stroke="#FFFCF5" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.65"/>
+                    <!-- tassels -->
+                    <circle cx="-118" cy="155" r="3" fill="#FFFCF5" opacity="0.85"/>
+                    <circle cx="118" cy="155" r="3" fill="#FFFCF5" opacity="0.85"/>
+                  </g>
+                  <!-- floating melody / sound waves -->
+                  <g stroke="#FFFCF5" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="0.7">
+                    <path d="M310,150 Q322,140 318,128 Q310,122 314,108"/>
+                    <circle cx="320" cy="100" r="3.5" fill="#FFFCF5"/>
+                    <path d="M338,180 Q350,170 346,158"/>
+                    <circle cx="348" cy="152" r="2.8" fill="#FFFCF5"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="story-visual-mark">Q</div>
+              <span class="story-visual-corner">CH · 01</span>
+              <span class="story-visual-caption">Liền Anh Liền Chị · Hội Lim 1936 · ảnh tư liệu</span>
+            </figure>
+            <div class="story-body">
+              <div class="story-body-tag">Quan Họ Bắc Ninh · UNESCO 2009</div>
+              <h3 class="story-body-title">213 làn điệu Quan họ <em>&amp;</em> triết lý đối đáp Kinh Bắc</h3>
+              <p class="story-body-lede">"Người về em vẫn trông theo — trông nước, nước chảy; trông bèo, bèo trôi…" Mỗi làn điệu là một thế đối, mỗi thế đối là một nếp sống.</p>
+              <ul class="story-body-points">
+                <li>213 làn điệu chính, ghi lại theo cụ Trần Linh Quý (2006)</li>
+                <li>Hệ thống đối đáp: <em>chào · mời · giã bạn</em></li>
+                <li>49 làng Quan họ gốc thuộc Bắc Ninh – Bắc Giang</li>
+              </ul>
+              <div class="story-body-footer">
+                <span class="story-body-meta">8 phút đọc · ✓ Hội đồng nghệ nhân duyệt</span>
+                <a class="story-body-cta" onclick="navigate('/kham-pha')">Đọc câu chuyện <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="story-panel" role="tabpanel" data-idx="1" data-color="olive">
+            <figure class="story-visual">
+              <div class="story-visual-illustration" aria-hidden="true">
+                <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+                  <defs>
+                    <linearGradient id="faifo-sky" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#FFFCF5" stop-opacity="0.20"/>
+                      <stop offset="1" stop-color="#FFFCF5" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <rect x="0" y="0" width="400" height="240" fill="url(#faifo-sky)"/>
+                  <!-- moon -->
+                  <circle cx="320" cy="95" r="26" fill="#FFFCF5" fill-opacity="0.18"/>
+                  <circle cx="320" cy="95" r="18" fill="#FFFCF5" fill-opacity="0.55"/>
+                  <!-- distant rooftops (phố cổ silhouette) -->
+                  <g fill="#FFFCF5" fill-opacity="0.20">
+                    <path d="M0,250 L40,220 L80,250 Z"/>
+                    <path d="M70,250 L110,215 L150,250 Z"/>
+                    <path d="M260,250 L300,222 L340,250 Z"/>
+                    <path d="M330,250 L370,218 L400,240 L400,250 Z"/>
+                  </g>
+                  <g stroke="#FFFCF5" stroke-width="1" stroke-opacity="0.35" fill="none">
+                    <line x1="0" y1="250" x2="400" y2="250"/>
+                  </g>
+                  <!-- Chùa Cầu (Japanese Bridge) — central icon -->
+                  <g transform="translate(200,290)">
+                    <!-- water reflection -->
+                    <ellipse cx="0" cy="68" rx="135" ry="6" fill="#FFFCF5" fill-opacity="0.10"/>
+                    <!-- pylons / cọc -->
+                    <rect x="-95" y="20" width="6" height="55" fill="#FFFCF5" fill-opacity="0.78"/>
+                    <rect x="-50" y="20" width="6" height="55" fill="#FFFCF5" fill-opacity="0.78"/>
+                    <rect x="-3" y="20" width="6" height="55" fill="#FFFCF5" fill-opacity="0.78"/>
+                    <rect x="44" y="20" width="6" height="55" fill="#FFFCF5" fill-opacity="0.78"/>
+                    <rect x="89" y="20" width="6" height="55" fill="#FFFCF5" fill-opacity="0.78"/>
+                    <!-- arched deck -->
+                    <path d="M-105,22 Q0,-4 105,22" stroke="#FFFCF5" stroke-width="3" fill="none" opacity="0.95"/>
+                    <path d="M-105,30 Q0,4 105,30" stroke="#FFFCF5" stroke-width="2" fill="none" opacity="0.85"/>
+                    <!-- covered roof structure -->
+                    <path d="M-110,8 Q0,-22 110,8 L100,-2 Q0,-30 -100,-2 Z" fill="#FFFCF5" fill-opacity="0.96"/>
+                    <!-- swooping curved roof (Japanese style) -->
+                    <path d="M-118,-8 Q-90,-44 -50,-46 L50,-46 Q90,-44 118,-8 Q90,-26 50,-32 L-50,-32 Q-90,-26 -118,-8 Z" fill="#FFFCF5" fill-opacity="1"/>
+                    <!-- roof ridge -->
+                    <path d="M-50,-46 L50,-46" stroke="#6B7A35" stroke-width="1.2" opacity="0.55"/>
+                    <!-- ornamental finials at curved tips -->
+                    <circle cx="-118" cy="-8" r="2.5" fill="#FFFCF5"/>
+                    <circle cx="118" cy="-8" r="2.5" fill="#FFFCF5"/>
+                    <!-- railings inside -->
+                    <g stroke="#6B7A35" stroke-width="0.8" stroke-opacity="0.4">
+                      <line x1="-90" y1="-2" x2="-90" y2="-22"/>
+                      <line x1="-60" y1="-6" x2="-60" y2="-26"/>
+                      <line x1="-30" y1="-9" x2="-30" y2="-29"/>
+                      <line x1="0" y1="-10" x2="0" y2="-30"/>
+                      <line x1="30" y1="-9" x2="30" y2="-29"/>
+                      <line x1="60" y1="-6" x2="60" y2="-26"/>
+                      <line x1="90" y1="-2" x2="90" y2="-22"/>
+                    </g>
+                  </g>
+                  <!-- water ripples below bridge -->
+                  <g stroke="#FFFCF5" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.45">
+                    <path d="M30,395 Q80,392 130,395"/>
+                    <path d="M160,408 Q210,405 260,408"/>
+                    <path d="M280,395 Q330,392 380,395"/>
+                    <path d="M50,425 Q140,421 230,425 T380,425"/>
+                    <path d="M20,448 Q120,444 220,448 T380,448"/>
+                  </g>
+                  <!-- floating đèn lồng (lanterns) -->
+                  <g>
+                    <!-- lantern 1 -->
+                    <g transform="translate(70,150)">
+                      <line x1="0" y1="-22" x2="0" y2="-12" stroke="#FFFCF5" stroke-width="1" opacity="0.5"/>
+                      <ellipse cx="0" cy="0" rx="11" ry="14" fill="#FFFCF5" fill-opacity="0.85"/>
+                      <line x1="-11" y1="0" x2="11" y2="0" stroke="#6B7A35" stroke-width="0.6" opacity="0.5"/>
+                      <line x1="-9" y1="-7" x2="9" y2="-7" stroke="#6B7A35" stroke-width="0.5" opacity="0.4"/>
+                      <line x1="-9" y1="7" x2="9" y2="7" stroke="#6B7A35" stroke-width="0.5" opacity="0.4"/>
+                      <!-- tassel -->
+                      <line x1="0" y1="14" x2="0" y2="22" stroke="#FFFCF5" stroke-width="1" opacity="0.65"/>
+                    </g>
+                    <!-- lantern 2 -->
+                    <g transform="translate(135,115)">
+                      <line x1="0" y1="-18" x2="0" y2="-9" stroke="#FFFCF5" stroke-width="1" opacity="0.5"/>
+                      <ellipse cx="0" cy="0" rx="8" ry="10" fill="#FFFCF5" fill-opacity="0.78"/>
+                      <line x1="-8" y1="0" x2="8" y2="0" stroke="#6B7A35" stroke-width="0.5" opacity="0.45"/>
+                      <line x1="0" y1="10" x2="0" y2="16" stroke="#FFFCF5" stroke-width="1" opacity="0.6"/>
+                    </g>
+                    <!-- lantern 3 -->
+                    <g transform="translate(265,135)">
+                      <line x1="0" y1="-20" x2="0" y2="-11" stroke="#FFFCF5" stroke-width="1" opacity="0.5"/>
+                      <ellipse cx="0" cy="0" rx="9" ry="12" fill="#FFFCF5" fill-opacity="0.82"/>
+                      <line x1="-9" y1="0" x2="9" y2="0" stroke="#6B7A35" stroke-width="0.6" opacity="0.5"/>
+                      <line x1="-7" y1="-6" x2="7" y2="-6" stroke="#6B7A35" stroke-width="0.5" opacity="0.4"/>
+                      <line x1="0" y1="12" x2="0" y2="19" stroke="#FFFCF5" stroke-width="1" opacity="0.6"/>
+                    </g>
+                  </g>
+                  <!-- distant boat (thuyền buồm) -->
+                  <g transform="translate(345,395)" opacity="0.78">
+                    <path d="M-15,0 L15,0 L11,5 L-11,5 Z" fill="#FFFCF5"/>
+                    <line x1="0" y1="0" x2="0" y2="-22" stroke="#FFFCF5" stroke-width="1.2"/>
+                    <path d="M0,-20 L11,-4 L0,-2 Z" fill="#FFFCF5" fill-opacity="0.88"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="story-visual-mark">H</div>
+              <span class="story-visual-corner">CH · 02</span>
+              <span class="story-visual-caption">Phố Faifo · bản đồ thương cảng thế kỷ XVII</span>
+            </figure>
+            <div class="story-body">
+              <div class="story-body-tag">Phố Cổ Hội An · Di sản UNESCO</div>
+              <h3 class="story-body-title">Faifo <em>—</em> thương cảng quốc tế ít người biết</h3>
+              <p class="story-body-lede">Trước khi mang tên Hội An, "Faifo" đã là điểm hẹn của thương nhân Nhật, Hoa, Hà Lan và Bồ — một bản giao hưởng văn hoá khắc lên từng mái ngói âm dương.</p>
+              <ul class="story-body-points">
+                <li>Cảng thị quốc tế thế kỷ XVI – XVIII</li>
+                <li>Khu phố Nhật, phố Hoa, hội quán Phúc Kiến · Quảng Đông</li>
+                <li>Chùa Cầu (Lai Viễn Kiều) — biểu tượng giao thoa Việt – Nhật</li>
+              </ul>
+              <div class="story-body-footer">
+                <span class="story-body-meta">12 phút đọc · ✓ Hội đồng nghệ nhân duyệt</span>
+                <a class="story-body-cta" onclick="navigate('/kham-pha')">Đọc câu chuyện <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="story-panel" role="tabpanel" data-idx="2" data-color="purple">
+            <figure class="story-visual">
+              <div class="story-visual-illustration" aria-hidden="true">
+                <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+                  <defs>
+                    <linearGradient id="caolau-sky" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#FFFCF5" stop-opacity="0.18"/>
+                      <stop offset="1" stop-color="#FFFCF5" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <rect x="0" y="0" width="400" height="220" fill="url(#caolau-sky)"/>
+                  <!-- steam swirls rising -->
+                  <g stroke="#FFFCF5" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.55">
+                    <path d="M155,200 Q140,180 155,160 Q170,140 155,118"/>
+                    <path d="M200,210 Q188,188 200,168 Q212,148 200,128 Q190,108 200,90"/>
+                    <path d="M245,200 Q260,180 245,160 Q230,142 245,124"/>
+                  </g>
+                  <g stroke="#FFFCF5" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.35">
+                    <path d="M175,205 Q165,190 175,175"/>
+                    <path d="M225,205 Q235,190 225,175"/>
+                  </g>
+                  <!-- Giếng Bá Lễ (well) — left side -->
+                  <g transform="translate(78,335)">
+                    <!-- well body -->
+                    <ellipse cx="0" cy="0" rx="42" ry="10" fill="#FFFCF5" fill-opacity="0.95"/>
+                    <path d="M-42,0 L-42,55 Q-42,62 0,62 Q42,62 42,55 L42,0" fill="#FFFCF5" fill-opacity="0.88"/>
+                    <ellipse cx="0" cy="0" rx="35" ry="7" fill="#7A4886" fill-opacity="0.55"/>
+                    <!-- water ripple in well -->
+                    <ellipse cx="0" cy="-1" rx="22" ry="4" fill="none" stroke="#FFFCF5" stroke-width="0.8" opacity="0.7"/>
+                    <ellipse cx="0" cy="0" rx="14" ry="2.5" fill="none" stroke="#FFFCF5" stroke-width="0.6" opacity="0.6"/>
+                    <!-- brick lines -->
+                    <g stroke="#7A4886" stroke-opacity="0.35" stroke-width="0.6">
+                      <line x1="-42" y1="18" x2="42" y2="18"/>
+                      <line x1="-42" y1="36" x2="42" y2="36"/>
+                      <line x1="-21" y1="9" x2="-21" y2="18"/>
+                      <line x1="0" y1="18" x2="0" y2="36"/>
+                      <line x1="21" y1="9" x2="21" y2="18"/>
+                      <line x1="-21" y1="36" x2="-21" y2="55"/>
+                      <line x1="21" y1="36" x2="21" y2="55"/>
+                    </g>
+                    <!-- pulley arch above well -->
+                    <path d="M-30,-2 Q-30,-50 0,-52 Q30,-50 30,-2" fill="none" stroke="#FFFCF5" stroke-width="2" opacity="0.85"/>
+                    <line x1="0" y1="-50" x2="0" y2="-22" stroke="#FFFCF5" stroke-width="1" opacity="0.7"/>
+                    <!-- bucket -->
+                    <path d="M-7,-22 L-5,-12 L5,-12 L7,-22 Z" fill="#FFFCF5" fill-opacity="0.88"/>
+                    <ellipse cx="0" cy="-22" rx="7" ry="1.5" fill="#7A4886" fill-opacity="0.4"/>
+                  </g>
+                  <!-- Bowl of Cao Lầu — center -->
+                  <g transform="translate(220,330)">
+                    <!-- bowl shadow -->
+                    <ellipse cx="0" cy="68" rx="115" ry="9" fill="#000" fill-opacity="0.18"/>
+                    <!-- bowl exterior -->
+                    <path d="M-105,0 Q-100,68 0,72 Q100,68 105,0 Z" fill="#FFFCF5" fill-opacity="0.96"/>
+                    <!-- bowl rim ellipse -->
+                    <ellipse cx="0" cy="0" rx="105" ry="18" fill="#7A4886" fill-opacity="0.65"/>
+                    <ellipse cx="0" cy="-1" rx="105" ry="18" fill="none" stroke="#FFFCF5" stroke-width="1.2" opacity="0.85"/>
+                    <!-- decorative band -->
+                    <path d="M-95,40 Q0,46 95,40" fill="none" stroke="#7A4886" stroke-width="1" opacity="0.4"/>
+                    <g fill="#7A4886" fill-opacity="0.35">
+                      <circle cx="-60" cy="50" r="1.6"/>
+                      <circle cx="-30" cy="54" r="1.6"/>
+                      <circle cx="0" cy="55" r="1.6"/>
+                      <circle cx="30" cy="54" r="1.6"/>
+                      <circle cx="60" cy="50" r="1.6"/>
+                    </g>
+                    <!-- noodles inside (sợi cao lầu) -->
+                    <g stroke="#FFFCF5" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.95">
+                      <path d="M-78,-4 Q-40,-12 0,-6 Q40,0 78,-8"/>
+                      <path d="M-72,4 Q-30,-2 10,2 Q50,8 76,2"/>
+                      <path d="M-65,12 Q-20,6 20,10 Q60,16 70,10"/>
+                    </g>
+                    <!-- toppings: greens & shrimp suggestion -->
+                    <g>
+                      <ellipse cx="-30" cy="-8" rx="8" ry="3" fill="#A8B85A" fill-opacity="0.85" transform="rotate(-12 -30 -8)"/>
+                      <ellipse cx="20" cy="-10" rx="9" ry="3" fill="#A8B85A" fill-opacity="0.85" transform="rotate(8 20 -10)"/>
+                      <ellipse cx="48" cy="-2" rx="6" ry="2.5" fill="#A8B85A" fill-opacity="0.78" transform="rotate(20 48 -2)"/>
+                      <!-- chili red dot -->
+                      <circle cx="-8" cy="-12" r="3" fill="#E47B65" fill-opacity="0.92"/>
+                      <circle cx="35" cy="-6" r="2.4" fill="#E47B65" fill-opacity="0.85"/>
+                    </g>
+                  </g>
+                  <!-- chopsticks crossing -->
+                  <g stroke="#FFFCF5" stroke-width="2.4" stroke-linecap="round" opacity="0.85">
+                    <line x1="285" y1="265" x2="360" y2="218"/>
+                    <line x1="298" y1="278" x2="372" y2="232"/>
+                  </g>
+                  <!-- water drops near well -->
+                  <g fill="#FFFCF5" opacity="0.5">
+                    <circle cx="60" cy="408" r="1.6"/>
+                    <circle cx="92" cy="412" r="1.2"/>
+                    <circle cx="50" cy="425" r="1"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="story-visual-mark">C</div>
+              <span class="story-visual-corner">CH · 03</span>
+              <span class="story-visual-caption">Giếng Bá Lễ · nguồn nước hơn 1.000 năm</span>
+            </figure>
+            <div class="story-body">
+              <div class="story-body-tag">Ẩm Thực · Hội An</div>
+              <h3 class="story-body-title">Cao Lầu Hội An <em>—</em> vì sao nước giếng Bá Lễ là linh hồn?</h3>
+              <p class="story-body-lede">"Sợi mì cao lầu phải tro, phải nước Bá Lễ — thiếu một thứ là mất nửa hồn món ăn." Bà Ba Cao Lầu kể chuyện qua góc người 3 đời giữ nghề.</p>
+              <ul class="story-body-points">
+                <li>Nước giếng Bá Lễ: phèn nhẹ, khoáng đặc trưng vùng cát Hội An</li>
+                <li>Mì tro củi tràm — kỹ thuật ngâm – giã – cán cổ truyền</li>
+                <li>Khác biệt giữa "Cao Lầu nguyên bản" &amp; bản phổ biến hôm nay</li>
+              </ul>
+              <div class="story-body-footer">
+                <span class="story-body-meta">6 phút đọc · ✓ Hội đồng nghệ nhân duyệt</span>
+                <a class="story-body-cta" onclick="navigate('/kham-pha')">Đọc câu chuyện <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Heritage Products -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>Sản Phẩm <span class="ornament">·</span> Mang Hồn Cốt Việt</h2>
+        <p>Những thương hiệu di sản đã chọn LEGA IA để kể chuyện</p>
+      </div>
+
+      <div class="card-grid">
+        <div class="content-card product-card">
+          <div class="content-card-image brand-social">
+            <!-- Background scene: trà sen Hồ Tây -->
+            <svg class="brand-social-bg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="tea-bg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#7A8A3D"/>
+                  <stop offset="0.55" stop-color="#5C6E2F"/>
+                  <stop offset="1" stop-color="#3F4D1F"/>
+                </linearGradient>
+                <radialGradient id="tea-light" cx="0.7" cy="0.25" r="0.7">
+                  <stop offset="0" stop-color="#F0E5C8" stop-opacity="0.45"/>
+                  <stop offset="1" stop-color="#F0E5C8" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="400" height="200" fill="url(#tea-bg)"/>
+              <rect width="400" height="200" fill="url(#tea-light)"/>
+              <!-- mist haze -->
+              <g opacity="0.25">
+                <ellipse cx="80" cy="120" rx="150" ry="40" fill="#F0E5C8"/>
+                <ellipse cx="320" cy="60" rx="120" ry="30" fill="#F0E5C8"/>
+              </g>
+              <!-- lotus leaves spread -->
+              <g opacity="0.85">
+                <ellipse cx="60" cy="160" rx="58" ry="14" fill="#3F4D1F"/>
+                <ellipse cx="58" cy="158" rx="55" ry="12" fill="#5C6E2F"/>
+                <path d="M58,158 L58,148 M40,158 L36,150 M76,158 L80,150 M28,158 L20,153 M88,158 L96,153" stroke="#3F4D1F" stroke-width="0.6" opacity="0.6" fill="none"/>
+                <ellipse cx="305" cy="170" rx="68" ry="16" fill="#3F4D1F"/>
+                <ellipse cx="303" cy="168" rx="64" ry="14" fill="#5C6E2F"/>
+                <path d="M303,168 L303,156 M278,168 L272,158 M328,168 L334,158 M255,168 L246,162 M348,168 L358,162" stroke="#3F4D1F" stroke-width="0.6" opacity="0.6" fill="none"/>
+              </g>
+              <!-- 2 lotus blossoms (sen Hồ Tây) -->
+              <g transform="translate(132,124)">
+                <path d="M0,0 Q-12,-6 -10,-22 Q0,-30 10,-22 Q12,-6 0,0 Z" fill="#F2C7C0" opacity="0.95"/>
+                <path d="M0,0 Q-22,-2 -22,-16 Q-12,-26 0,-18" fill="#E8A99F" opacity="0.85"/>
+                <path d="M0,0 Q22,-2 22,-16 Q12,-26 0,-18" fill="#E8A99F" opacity="0.85"/>
+                <path d="M0,0 Q-26,4 -26,-8 Q-18,-18 -8,-12" fill="#F2C7C0" opacity="0.7"/>
+                <path d="M0,0 Q26,4 26,-8 Q18,-18 8,-12" fill="#F2C7C0" opacity="0.7"/>
+                <ellipse cx="0" cy="-8" rx="3" ry="6" fill="#F0E5C8" opacity="0.85"/>
+              </g>
+              <g transform="translate(248,140)">
+                <path d="M0,0 Q-9,-4 -8,-17 Q0,-22 8,-17 Q9,-4 0,0 Z" fill="#F2C7C0" opacity="0.9"/>
+                <path d="M0,0 Q-16,-2 -16,-12 Q-8,-19 0,-13" fill="#E8A99F" opacity="0.8"/>
+                <path d="M0,0 Q16,-2 16,-12 Q8,-19 0,-13" fill="#E8A99F" opacity="0.8"/>
+                <ellipse cx="0" cy="-6" rx="2.4" ry="4.5" fill="#F0E5C8" opacity="0.85"/>
+              </g>
+              <!-- floating tea steam wisps top -->
+              <g stroke="#F0E5C8" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.55">
+                <path d="M340,30 Q346,18 340,8"/>
+                <path d="M356,40 Q362,28 356,18"/>
+              </g>
+              <!-- tiny tea-cup silhouette top-right -->
+              <g transform="translate(348,52)" opacity="0.8">
+                <path d="M-10,0 L10,0 L8,10 Q0,14 -8,10 Z" fill="#F0E5C8"/>
+                <ellipse cx="0" cy="0" rx="10" ry="2.5" fill="#3F4D1F" opacity="0.55"/>
+              </g>
+            </svg>
+            <div class="brand-social-handle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg>
+              <span><b>@thanglongcheviet</b> · 12.4k</span>
+            </div>
+            <div class="brand-social-watermark">
+              <span>Thăng Long<br><em>Chè Việt</em><small>SEN TÂY HỒ · 1925</small></span>
+            </div>
+            <div class="brand-social-caption">"Sen sớm Tây Hồ —<br>ướp giữa sương đêm."</div>
+            <div class="brand-social-engage">
+              <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>2.1k</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11 7.4L3 21l1.6-7A8 8 0 1 1 21 12z"/></svg>184</span>
+            </div>
+          </div>
+          <div class="content-card-body">
+            <div class="content-card-tag">Brand di sản · Hà Nội</div>
+            <div class="content-card-title">Thăng Long Chè Việt — Hương vị nghìn năm</div>
+            <div class="content-card-meta">3 đời gia truyền · ⭐ Featured Partner</div>
+            <span class="product-badge">CASE STUDY</span>
+          </div>
+        </div>
+
+        <div class="content-card product-card">
+          <div class="content-card-image brand-social">
+            <!-- Marou — cacao Mekong -->
+            <svg class="brand-social-bg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="cacao-bg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#5C3520"/>
+                  <stop offset="0.55" stop-color="#3D2014"/>
+                  <stop offset="1" stop-color="#1F0F08"/>
+                </linearGradient>
+                <radialGradient id="cacao-light" cx="0.25" cy="0.2" r="0.7">
+                  <stop offset="0" stop-color="#E8B07A" stop-opacity="0.45"/>
+                  <stop offset="1" stop-color="#E8B07A" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="400" height="200" fill="url(#cacao-bg)"/>
+              <rect width="400" height="200" fill="url(#cacao-light)"/>
+              <!-- chocolate bar grid (texture) -->
+              <g transform="translate(40,118)" opacity="0.85">
+                <rect x="0" y="0" width="180" height="60" rx="3" fill="#2A1408"/>
+                <rect x="0" y="0" width="180" height="60" rx="3" fill="none" stroke="#7A4A28" stroke-width="0.8" opacity="0.7"/>
+                <g stroke="#5C3520" stroke-width="1.2">
+                  <line x1="45" y1="0" x2="45" y2="60"/>
+                  <line x1="90" y1="0" x2="90" y2="60"/>
+                  <line x1="135" y1="0" x2="135" y2="60"/>
+                  <line x1="0" y1="20" x2="180" y2="20"/>
+                  <line x1="0" y1="40" x2="180" y2="40"/>
+                </g>
+                <!-- subtle Marou-style geometric stamp -->
+                <g stroke="#E8B07A" stroke-width="0.6" opacity="0.55" fill="none">
+                  <circle cx="22" cy="10" r="4"/>
+                  <circle cx="67" cy="10" r="4"/>
+                  <circle cx="112" cy="30" r="4"/>
+                  <circle cx="157" cy="50" r="4"/>
+                </g>
+                <!-- highlight on top edge -->
+                <rect x="0" y="0" width="180" height="3" fill="#7A4A28" opacity="0.55"/>
+              </g>
+              <!-- cacao pods top right -->
+              <g transform="translate(310,80)">
+                <ellipse cx="0" cy="0" rx="34" ry="22" fill="#A85A2C" transform="rotate(-22)"/>
+                <ellipse cx="-2" cy="-2" rx="32" ry="20" fill="#C76B33" transform="rotate(-22)"/>
+                <g stroke="#5C2C12" stroke-width="0.9" opacity="0.7" fill="none">
+                  <path d="M-30,-10 Q-22,-14 -10,-12" transform="rotate(-22)"/>
+                  <path d="M-28,2 Q-18,0 -6,2" transform="rotate(-22)"/>
+                  <path d="M-24,12 Q-12,12 0,12" transform="rotate(-22)"/>
+                  <path d="M-18,-18 Q-8,-22 4,-20" transform="rotate(-22)"/>
+                </g>
+                <!-- stem -->
+                <line x1="-18" y1="-22" x2="-30" y2="-34" stroke="#3F1F10" stroke-width="2" transform="rotate(-22)"/>
+                <ellipse cx="-32" cy="-36" rx="6" ry="3" fill="#7A8A3D" transform="rotate(-50)"/>
+              </g>
+              <!-- small cacao pod bottom right -->
+              <g transform="translate(355,160)" opacity="0.85">
+                <ellipse cx="0" cy="0" rx="20" ry="12" fill="#A85A2C" transform="rotate(15)"/>
+                <ellipse cx="-1" cy="-1" rx="18" ry="11" fill="#C76B33" transform="rotate(15)"/>
+                <g stroke="#5C2C12" stroke-width="0.7" opacity="0.6" fill="none">
+                  <path d="M-15,-4 Q-8,-5 0,-4" transform="rotate(15)"/>
+                  <path d="M-14,3 Q-6,3 2,3" transform="rotate(15)"/>
+                </g>
+              </g>
+              <!-- scattered cocoa beans -->
+              <g fill="#3F1F10" opacity="0.75">
+                <ellipse cx="80" cy="60" rx="6" ry="3.5" transform="rotate(-15 80 60)"/>
+                <ellipse cx="105" cy="50" rx="5.5" ry="3" transform="rotate(20 105 50)"/>
+                <ellipse cx="60" cy="50" rx="5" ry="3" transform="rotate(40 60 50)"/>
+                <ellipse cx="155" cy="55" rx="5.5" ry="3" transform="rotate(-10 155 55)"/>
+              </g>
+              <!-- Marou-like crosshatch pattern accent corners -->
+              <g stroke="#E8B07A" stroke-width="0.5" opacity="0.18">
+                <path d="M0,0 L40,40 M10,0 L40,30 M0,10 L30,40"/>
+                <path d="M400,200 L360,160 M390,200 L360,170 M400,190 L370,160"/>
+              </g>
+            </svg>
+            <div class="brand-social-handle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg>
+              <span><b>@marouchocolate</b> · 287k</span>
+            </div>
+            <div class="brand-social-watermark">
+              <span>Marou<br><em>Faiseurs de Chocolat</em><small>BẾN TRE · 70% DARK</small></span>
+            </div>
+            <div class="brand-social-caption">"From bean to bar —<br>Mekong delta."</div>
+            <div class="brand-social-engage">
+              <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>18.6k</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11 7.4L3 21l1.6-7A8 8 0 1 1 21 12z"/></svg>1.2k</span>
+            </div>
+          </div>
+          <div class="content-card-body">
+            <div class="content-card-tag">Cacao Việt · Mekong</div>
+            <div class="content-card-title">Marou — chocolate đơn vùng từ ca cao Việt</div>
+            <div class="content-card-meta">Brand mới · giá trị xưa</div>
+            <span class="product-badge">PARTNER</span>
+          </div>
+        </div>
+
+        <div class="content-card product-card">
+          <div class="content-card-image brand-social">
+            <!-- Lụa Mã Châu — silk weaving -->
+            <svg class="brand-social-bg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="silk-bg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#C9A263"/>
+                  <stop offset="0.5" stop-color="#A8854A"/>
+                  <stop offset="1" stop-color="#6E5530"/>
+                </linearGradient>
+                <radialGradient id="silk-light" cx="0.5" cy="0.3" r="0.7">
+                  <stop offset="0" stop-color="#F5E5C2" stop-opacity="0.55"/>
+                  <stop offset="1" stop-color="#F5E5C2" stop-opacity="0"/>
+                </radialGradient>
+                <pattern id="silk-weave" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse">
+                  <rect width="6" height="6" fill="transparent"/>
+                  <line x1="0" y1="0" x2="6" y2="0" stroke="#F5E5C2" stroke-width="0.4" opacity="0.18"/>
+                  <line x1="0" y1="3" x2="6" y2="3" stroke="#5C4424" stroke-width="0.3" opacity="0.20"/>
+                  <line x1="0" y1="0" x2="0" y2="6" stroke="#F5E5C2" stroke-width="0.4" opacity="0.14"/>
+                  <line x1="3" y1="0" x2="3" y2="6" stroke="#5C4424" stroke-width="0.3" opacity="0.18"/>
+                </pattern>
+              </defs>
+              <rect width="400" height="200" fill="url(#silk-bg)"/>
+              <rect width="400" height="200" fill="url(#silk-weave)"/>
+              <rect width="400" height="200" fill="url(#silk-light)"/>
+              <!-- flowing silk threads -->
+              <g stroke="#F5E5C2" fill="none" stroke-linecap="round" opacity="0.70">
+                <path d="M-10,40 Q120,20 250,50 T420,40" stroke-width="1.2"/>
+                <path d="M-10,55 Q120,38 250,68 T420,58" stroke-width="0.9"/>
+                <path d="M-10,72 Q140,52 270,82 T420,75" stroke-width="0.7"/>
+              </g>
+              <g stroke="#5C4424" fill="none" stroke-linecap="round" opacity="0.45">
+                <path d="M-10,135 Q120,118 250,148 T420,140" stroke-width="1"/>
+                <path d="M-10,150 Q140,134 270,162 T420,155" stroke-width="0.7"/>
+                <path d="M-10,170 Q120,154 250,182 T420,172" stroke-width="0.6"/>
+              </g>
+              <!-- shuttle (con thoi dệt) center -->
+              <g transform="translate(200,108) rotate(-8)">
+                <path d="M-46,0 Q-40,-9 0,-10 Q40,-9 46,0 Q40,9 0,10 Q-40,9 -46,0 Z" fill="#3F2D14"/>
+                <path d="M-44,0 Q-38,-7 0,-8 Q38,-7 44,0 Q38,7 0,8 Q-38,7 -44,0 Z" fill="#5C4424"/>
+                <ellipse cx="0" cy="0" rx="14" ry="3" fill="#F5E5C2" opacity="0.75"/>
+                <line x1="-52" y1="0" x2="-66" y2="0" stroke="#F5E5C2" stroke-width="1" opacity="0.7"/>
+                <line x1="52" y1="0" x2="66" y2="0" stroke="#F5E5C2" stroke-width="1" opacity="0.7"/>
+                <!-- thread coming off -->
+                <path d="M48,2 Q70,8 92,4" stroke="#F5E5C2" stroke-width="0.7" fill="none" opacity="0.7"/>
+              </g>
+              <!-- silkworm cocoons / mulberry leaves bottom corners -->
+              <g transform="translate(40,170)" opacity="0.85">
+                <ellipse cx="0" cy="0" rx="14" ry="7" fill="#F5E5C2"/>
+                <ellipse cx="-1" cy="-1" rx="12" ry="6" fill="#FFF7DC"/>
+                <ellipse cx="-3" cy="-2" rx="3" ry="1.4" fill="#C9A263" opacity="0.5"/>
+              </g>
+              <g transform="translate(15,182)" opacity="0.78">
+                <ellipse cx="0" cy="0" rx="10" ry="5" fill="#F5E5C2"/>
+                <ellipse cx="-1" cy="-1" rx="8" ry="4" fill="#FFF7DC"/>
+              </g>
+              <!-- mulberry leaf -->
+              <g transform="translate(360,165) rotate(20)" opacity="0.85">
+                <path d="M0,0 Q-12,-4 -16,-12 Q-10,-22 0,-22 Q10,-22 16,-12 Q12,-4 0,0 Z" fill="#5C6E2F"/>
+                <path d="M0,-2 L0,-20" stroke="#3F4D1F" stroke-width="0.6"/>
+                <path d="M-3,-8 Q-8,-12 -10,-16 M3,-8 Q8,-12 10,-16" stroke="#3F4D1F" stroke-width="0.5" fill="none"/>
+              </g>
+            </svg>
+            <div class="brand-social-handle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg>
+              <span><b>@luamachau</b> · 5.2k</span>
+            </div>
+            <div class="brand-social-watermark">
+              <span>Lụa <em>Mã Châu</em><small>DUY XUYÊN · DỆT TAY 300 NĂM</small></span>
+            </div>
+            <div class="brand-social-caption">"Sợi tơ giữ nắng,<br>khung gỗ giữ thời."</div>
+            <div class="brand-social-engage">
+              <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>847</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11 7.4L3 21l1.6-7A8 8 0 1 1 21 12z"/></svg>62</span>
+            </div>
+          </div>
+          <div class="content-card-body">
+            <div class="content-card-tag">Làng nghề · Quảng Nam</div>
+            <div class="content-card-title">Lụa Mã Châu — di sản 300 năm dệt tay</div>
+            <div class="content-card-meta">OCOP 4 sao · Đối tác mới</div>
+            <span class="product-badge">SẮP RA MẮT</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SOCIAL WALL — testimonials styled as X/Twitter posts
+       ============================================================ -->
+  <section class="section section-alt social-wall-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="social-wall-eyebrow">
+          <span class="social-wall-dot" aria-hidden="true"></span>
+          Tiếng vọng cộng đồng
+          <span class="social-wall-dot" aria-hidden="true"></span>
+        </div>
+        <h2>Người đọc <span class="ornament">·</span> Đang Kể Lại</h2>
+        <p>Những dòng chia sẻ về LEGA IA trên mạng xã hội, từ nghệ nhân đến độc giả trẻ</p>
+      </div>
+
+      <div class="social-wall">
+
+        <!-- Card 1 — Featured CEO testimonial -->
+        <article class="social-card social-card-feat">
+          <header class="social-card-head">
+            <div class="social-avatar" data-tone="terracotta" aria-hidden="true">N</div>
+            <div class="social-id">
+              <div class="social-name">Bà Nguyễn Thị H. <svg class="social-verified" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1l2.5 2 3-1 1 3 3 1-1 3 1 3-3 1-1 3-3-1L11 21l-2.5-2-3 1-1-3-3-1 1-3-1-3 3-1 1-3 3 1z" fill="currentColor"/><path d="M6.5 11l3 3 6-6" stroke="#FFFCF5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="social-handle">@thanglongcheviet · CEO</div>
+            </div>
+            <div class="social-platform" aria-label="X / Twitter">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2H21.5l-7.5 8.6L23 22h-6.844l-5.36-7.02L4.6 22H1.34l8.04-9.2L1 2h7.02l4.84 6.4L18.244 2zm-1.2 18h1.88L7.06 4H5.06l11.984 16z" fill="currentColor"/></svg>
+            </div>
+          </header>
+          <div class="social-body">
+            <p class="social-quote">"Trước đây tôi không biết kể câu chuyện trà <em>Thăng Long</em> sao cho khách Tây hiểu. LEGA IA giúp tôi đào lại từ ký ức cha tôi, ông tôi — và biến nó thành 5 phiên bản brand story khác nhau."</p>
+            <div class="social-media social-media-quote">
+              <span class="social-media-mark">"</span>
+              <span class="social-media-cap">Featured Partner · Case Study đầu tiên</span>
+            </div>
+          </div>
+          <footer class="social-card-foot">
+            <time>14 tháng 3, 2025</time>
+            <div class="social-stats">
+              <span><svg viewBox="0 0 24 24"><path d="M3 5h18v14H7l-4 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>248</span>
+              <span><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>1.2k</span>
+              <span><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z" fill="currentColor"/></svg>4.8k</span>
+            </div>
+          </footer>
+        </article>
+
+        <!-- Card 2 — Reader testimonial w/ pull quote -->
+        <article class="social-card">
+          <header class="social-card-head">
+            <div class="social-avatar" data-tone="olive" aria-hidden="true">L</div>
+            <div class="social-id">
+              <div class="social-name">Lê Minh Châu</div>
+              <div class="social-handle">@chau.le · Sinh viên Văn khoa</div>
+            </div>
+            <div class="social-platform"><svg viewBox="0 0 24 24"><path d="M18.244 2H21.5l-7.5 8.6L23 22h-6.844l-5.36-7.02L4.6 22H1.34l8.04-9.2L1 2h7.02l4.84 6.4L18.244 2zm-1.2 18h1.88L7.06 4H5.06l11.984 16z" fill="currentColor"/></svg></div>
+          </header>
+          <div class="social-body">
+            <p class="social-quote">Trò chuyện với <em>Liền Anh Tư</em> 30 phút mà cảm giác như nghe ông nội kể chuyện Quan họ thật. 213 làn điệu — không sách giáo khoa nào dạy được như thế.</p>
+          </div>
+          <footer class="social-card-foot">
+            <time>2 tuần trước</time>
+            <div class="social-stats">
+              <span><svg viewBox="0 0 24 24"><path d="M3 5h18v14H7l-4 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>32</span>
+              <span><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>187</span>
+              <span><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z" fill="currentColor"/></svg>921</span>
+            </div>
+          </footer>
+        </article>
+
+        <!-- Card 3 — Researcher -->
+        <article class="social-card">
+          <header class="social-card-head">
+            <div class="social-avatar" data-tone="purple" aria-hidden="true">T</div>
+            <div class="social-id">
+              <div class="social-name">TS. Trần Văn Sơn <svg class="social-verified" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1l2.5 2 3-1 1 3 3 1-1 3 1 3-3 1-1 3-3-1L11 21l-2.5-2-3 1-1-3-3-1 1-3-1-3 3-1 1-3 3 1z" fill="currentColor"/><path d="M6.5 11l3 3 6-6" stroke="#FFFCF5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="social-handle">@son.tran · Viện VHNT VN</div>
+            </div>
+            <div class="social-platform"><svg viewBox="0 0 24 24"><path d="M18.244 2H21.5l-7.5 8.6L23 22h-6.844l-5.36-7.02L4.6 22H1.34l8.04-9.2L1 2h7.02l4.84 6.4L18.244 2zm-1.2 18h1.88L7.06 4H5.06l11.984 16z" fill="currentColor"/></svg></div>
+          </header>
+          <div class="social-body">
+            <p class="social-quote">147 nguồn tham khảo, mỗi câu trả lời có dẫn chứng cụ thể — đây là cách AI nên đối xử với di sản. Không bịa, không tóm tắt sai. Tôi đã giới thiệu cho học trò đọc.</p>
+            <div class="social-media social-media-tags">
+              <span class="social-media-tag">#dồiNguồnDiSan</span>
+              <span class="social-media-tag">#AIThuần</span>
+              <span class="social-media-tag">#KhôngBịa</span>
+            </div>
+          </div>
+          <footer class="social-card-foot">
+            <time>5 ngày trước</time>
+            <div class="social-stats">
+              <span><svg viewBox="0 0 24 24"><path d="M3 5h18v14H7l-4 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>56</span>
+              <span><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>412</span>
+              <span><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z" fill="currentColor"/></svg>1.7k</span>
+            </div>
+          </footer>
+        </article>
+
+        <!-- Card 4 — short reaction -->
+        <article class="social-card social-card-short">
+          <header class="social-card-head">
+            <div class="social-avatar" data-tone="gold" aria-hidden="true">M</div>
+            <div class="social-id">
+              <div class="social-name">Mai Anh ✦</div>
+              <div class="social-handle">@maianh_hn · 24 tuổi</div>
+            </div>
+            <div class="social-platform"><svg viewBox="0 0 24 24"><path d="M18.244 2H21.5l-7.5 8.6L23 22h-6.844l-5.36-7.02L4.6 22H1.34l8.04-9.2L1 2h7.02l4.84 6.4L18.244 2zm-1.2 18h1.88L7.06 4H5.06l11.984 16z" fill="currentColor"/></svg></div>
+          </header>
+          <div class="social-body">
+            <p class="social-quote social-quote-big">Test căn tính ra <em>"Người Kinh Bắc Lãng Tử"</em> — tự dưng hiểu vì sao mình mê Quan họ từ bé. ✿</p>
+          </div>
+          <footer class="social-card-foot">
+            <time>Hôm nay · 9:24</time>
+            <div class="social-stats">
+              <span><svg viewBox="0 0 24 24"><path d="M3 5h18v14H7l-4 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>14</span>
+              <span><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>89</span>
+              <span><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z" fill="currentColor"/></svg>536</span>
+            </div>
+          </footer>
+        </article>
+
+        <!-- Card 5 — Faifo / Hội An reader -->
+        <article class="social-card">
+          <header class="social-card-head">
+            <div class="social-avatar" data-tone="olive-d" aria-hidden="true">P</div>
+            <div class="social-id">
+              <div class="social-name">Phan Quang Đức</div>
+              <div class="social-handle">@duc.phan · HDV Hội An</div>
+            </div>
+            <div class="social-platform"><svg viewBox="0 0 24 24"><path d="M18.244 2H21.5l-7.5 8.6L23 22h-6.844l-5.36-7.02L4.6 22H1.34l8.04-9.2L1 2h7.02l4.84 6.4L18.244 2zm-1.2 18h1.88L7.06 4H5.06l11.984 16z" fill="currentColor"/></svg></div>
+          </header>
+          <div class="social-body">
+            <p class="social-quote">Bài <em>"Faifo — thương cảng quốc tế thế kỷ XVI"</em> đọc xong tôi sửa lại nguyên kịch bản tour 4 ngày. Khách Nhật khen "có chiều sâu hơn Wikipedia". 🙏</p>
+          </div>
+          <footer class="social-card-foot">
+            <time>3 tuần trước</time>
+            <div class="social-stats">
+              <span><svg viewBox="0 0 24 24"><path d="M3 5h18v14H7l-4 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>24</span>
+              <span><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>156</span>
+              <span><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z" fill="currentColor"/></svg>783</span>
+            </div>
+          </footer>
+        </article>
+
+        <!-- Card 6 — Diaspora -->
+        <article class="social-card">
+          <header class="social-card-head">
+            <div class="social-avatar" data-tone="terracotta-d" aria-hidden="true">V</div>
+            <div class="social-id">
+              <div class="social-name">Vũ Hà Linh</div>
+              <div class="social-handle">@halinh.berlin · Việt kiều Đức</div>
+            </div>
+            <div class="social-platform"><svg viewBox="0 0 24 24"><path d="M18.244 2H21.5l-7.5 8.6L23 22h-6.844l-5.36-7.02L4.6 22H1.34l8.04-9.2L1 2h7.02l4.84 6.4L18.244 2zm-1.2 18h1.88L7.06 4H5.06l11.984 16z" fill="currentColor"/></svg></div>
+          </header>
+          <div class="social-body">
+            <p class="social-quote">Xa nhà 12 năm. Mở LEGA IA, nghe <em>Bà Ba Cao Lầu</em> nói "phải có nước giếng Bá Lễ mới đúng vị" — khóc một trận. Cảm ơn vì giữ những điều này lại.</p>
+          </div>
+          <footer class="social-card-foot">
+            <time>1 tháng trước</time>
+            <div class="social-stats">
+              <span><svg viewBox="0 0 24 24"><path d="M3 5h18v14H7l-4 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>312</span>
+              <span><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>2.4k</span>
+              <span><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z" fill="currentColor"/></svg>9.1k</span>
+            </div>
+          </footer>
+        </article>
+
+      </div>
+
+      <div class="social-wall-foot">
+        <span class="social-wall-stat"><b>4,728</b> bài đăng dùng <code>#LEGAIA</code> trong 30 ngày qua</span>
+        <a class="social-wall-link" onclick="alert('Xem full feed cộng đồng')">Xem tất cả <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Email signup -->
+  <section class="section" style="text-align: center; padding: 64px 32px;">
+    <div class="container" style="max-width: 600px;">
+      <h2 style="font-family: 'Playfair Display', serif; font-size: 32px; color: var(--ink); margin-bottom: 12px;">
+        Mỗi sáng <span style="color: var(--terracotta); font-style: italic;">một câu chuyện</span> văn hoá Việt
+      </h2>
+      <p style="color: var(--ink-soft); margin-bottom: 24px;">Đăng ký nhận newsletter — không spam, không quảng cáo, chỉ những câu chuyện đáng đọc</p>
+      <div style="display: flex; gap: 8px; max-width: 480px; margin: 0 auto;">
+        <input type="email" placeholder="email của bạn..." style="flex: 1; padding: 14px 20px; border: 1.5px solid var(--cream-dark); border-radius: 26px; font-family: inherit; font-size: 14px; background: var(--paper); outline: none;">
+        <button class="btn btn-primary btn-lg">Đăng ký</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============== PAGE: KHÁM PHÁ ============== -->
+<div id="page-kham-pha" class="page">
+  <section class="page-hero">
+    <h1>Khám Phá <span style="color: var(--terracotta); font-style: italic;">Hồn Việt</span></h1>
+    <p>"Mỗi câu chuyện là một mảnh tâm hồn dân tộc"</p>
+
+    <div class="tab-bar">
+      <button class="tab-btn active">💬 Trò chuyện</button>
+      <button class="tab-btn">📚 Thư viện</button>
+      <button class="tab-btn">🏪 Sản phẩm</button>
+      <button class="tab-btn">🎯 Theo chủ đề</button>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 16px;">
+    <div class="container">
+      <div class="section-header">
+        <h2>Trò Chuyện <span class="ornament">·</span> Với Nhân Vật Văn Hoá</h2>
+        <p>Click vào persona để bắt đầu hội thoại</p>
+      </div>
+
+      <div class="persona-big-grid">
+        <div class="persona-big-card" onclick="navigate('/tro-chuyen')">
+          <div class="persona-big-avatar" style="background: linear-gradient(135deg, var(--terracotta), var(--terracotta-d));">L</div>
+          <h3>Liền Anh Tư</h3>
+          <div class="role">Quan Họ Bắc Ninh</div>
+          <div class="desc">"Mời người vào chơi với chúng em..." Đại diện thế hệ Liền Anh đầu thế kỷ XX vùng Kinh Bắc.</div>
+          <div class="persona-tags">
+            <span class="persona-tag">Quan Họ</span>
+            <span class="persona-tag">UNESCO</span>
+            <span class="persona-tag">Kinh Bắc</span>
+          </div>
+          <div class="auth-mini">★★★★★ <span class="auth-mini-num">4.6/5 · 5 nghệ nhân duyệt</span></div>
+        </div>
+
+        <div class="persona-big-card" onclick="navigate('/tro-chuyen')">
+          <div class="persona-big-avatar" style="background: linear-gradient(135deg, var(--olive), var(--olive-d));">Đ</div>
+          <h3>Cụ Đồ Nguyễn</h3>
+          <div class="role">Phố Cổ Hội An</div>
+          <div class="desc">"Phố Cổ thay áo nhiều phen, lòng người vẫn vậy..." Trí thức cuối thời Nguyễn ở Hội An.</div>
+          <div class="persona-tags">
+            <span class="persona-tag">Hội An</span>
+            <span class="persona-tag">Phố Cổ</span>
+            <span class="persona-tag">UNESCO 1999</span>
+          </div>
+          <div class="auth-mini">★★★★☆ <span class="auth-mini-num">4.4/5 · 3 nhà nghiên cứu</span></div>
+        </div>
+
+        <div class="persona-big-card" onclick="navigate('/tro-chuyen')">
+          <div class="persona-big-avatar" style="background: linear-gradient(135deg, var(--gold), #B8924F);">B</div>
+          <h3>Bà Ba Cao Lầu</h3>
+          <div class="role">Ẩm thực Hội An</div>
+          <div class="desc">"Cao Lầu phải có nước giếng Bá Lễ mới đúng vị..." 3 đời bán Cao Lầu, kể chuyện ẩm thực qua góc làm nghề.</div>
+          <div class="persona-tags">
+            <span class="persona-tag">Ẩm thực</span>
+            <span class="persona-tag">Gia truyền</span>
+            <span class="persona-tag">Hội An</span>
+          </div>
+          <div class="auth-mini">★★★★★ <span class="auth-mini-num">4.7/5 · 4 nghệ nhân ẩm thực</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Topic library section -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>Thư Viện <span class="ornament">·</span> Theo Chủ Đề</h2>
+      </div>
+      <div class="card-grid">
+        <div class="content-card">
+          <div class="content-card-image" data-color="terracotta">QH</div>
+          <div class="content-card-body">
+            <div class="content-card-tag">12 BÀI VIẾT</div>
+            <div class="content-card-title">Quan họ Bắc Ninh</div>
+            <div class="content-card-meta">Lịch sử · Làn điệu · Trang phục · Hội Lim</div>
+          </div>
+        </div>
+        <div class="content-card">
+          <div class="content-card-image" data-color="olive">HA</div>
+          <div class="content-card-body">
+            <div class="content-card-tag">8 BÀI VIẾT</div>
+            <div class="content-card-title">Phố Cổ Hội An</div>
+            <div class="content-card-meta">Faifo · Chùa Cầu · Hội quán · Đèn lồng</div>
+          </div>
+        </div>
+        <div class="content-card">
+          <div class="content-card-image" data-color="purple">AT</div>
+          <div class="content-card-body">
+            <div class="content-card-tag">15 BÀI VIẾT</div>
+            <div class="content-card-title">Ẩm thực vùng miền</div>
+            <div class="content-card-meta">Cao Lầu · Phở · Bún Bò · Chè Bắc</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============== PAGE: TRÒ CHUYỆN (Chat with persona) ============== -->
+<div id="page-tro-chuyen" class="page">
+  <div class="chat-layout">
+
+    <!-- Left side: persona list -->
+    <aside class="chat-side">
+      <div class="chat-side-label">Hồn Persona</div>
+      <div class="chat-side-item active">
+        <div class="chat-side-item-avatar" style="background: var(--terracotta);">L</div>
+        <div class="chat-side-item-info">
+          <strong>Liền Anh Tư</strong><br>
+          <span>Quan Họ Bắc Ninh</span>
+        </div>
+      </div>
+      <div class="chat-side-item">
+        <div class="chat-side-item-avatar" style="background: var(--olive);">Đ</div>
+        <div class="chat-side-item-info">
+          <strong>Cụ Đồ Nguyễn</strong><br>
+          <span>Hội An</span>
+        </div>
+      </div>
+      <div class="chat-side-item">
+        <div class="chat-side-item-avatar" style="background: var(--gold);">B</div>
+        <div class="chat-side-item-info">
+          <strong>Bà Ba Cao Lầu</strong><br>
+          <span>Ẩm thực HA</span>
+        </div>
+      </div>
+
+      <div class="chat-side-label" style="margin-top: 24px;">Sắp ra mắt</div>
+      <div class="chat-side-item" style="opacity: 0.5;">
+        <div class="chat-side-item-avatar" style="background: var(--ink-mute);">N</div>
+        <div class="chat-side-item-info">
+          <strong>NN Nhã nhạc</strong><br>
+          <span>Cung đình Huế</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center: chat -->
+    <main class="chat-main">
+      <div class="chat-header2">
+        <div class="chat-side-item-avatar" style="background: var(--terracotta); width: 40px; height: 40px;">L</div>
+        <div>
+          <strong style="font-family: 'Playfair Display', serif; font-size: 18px;">Liền Anh Tư Quan Họ</strong>
+          <div style="font-size: 12px; color: var(--ink-mute); font-style: italic;">Mời người vào chơi với chúng em...</div>
+        </div>
+      </div>
+
+      <div class="chat-window2">
+        <div class="chat-msg">
+          <div class="chat-msg-avatar" style="background: var(--terracotta);">L</div>
+          <div class="chat-msg-bubble">
+            Mời người vào chơi với chúng em ạ. <em>"Người ơi người ở đừng về..."</em><br>
+            Em là Liền Anh Tư, dân làng Diềm xứ Kinh Bắc. Người muốn nghe chuyện gì hôm nay ạ?
+          </div>
+        </div>
+
+        <div class="chat-msg user">
+          <div class="chat-msg-avatar" style="background: var(--jade);">B</div>
+          <div class="chat-msg-bubble">Quan họ có bao nhiêu làn điệu ạ?</div>
+        </div>
+
+        <div class="chat-msg">
+          <div class="chat-msg-avatar" style="background: var(--terracotta);">L</div>
+          <div class="chat-msg-bubble">
+            Mời người, Quan họ chúng em có <strong>213 làn điệu chính</strong>, theo cụ Trần Linh Quý ghi lại năm 2006.<br><br>
+            <em>"Người về em vẫn trông theo<br>
+            Trông nước nước chảy, trông bèo bèo trôi..."</em>
+            <div class="chat-cite-chips">
+              <span class="chat-cite-chip">📖 Trần Linh Quý, 2006</span>
+              <span class="chat-cite-chip">🎵 Hồng Thao, 1997</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-input2">
+        <input type="text" placeholder="Hỏi Liền Anh điều người muốn biết...">
+        <button class="chat-send">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+    </main>
+
+    <!-- Right: persona info -->
+    <aside class="chat-side chat-side-right">
+      <div class="chat-side-label">Về Persona</div>
+      <p style="font-size: 12px; color: var(--ink-soft);">
+        <strong>Liền Anh Tư</strong> đại diện thế hệ Liền Anh đầu TK.XX vùng Kinh Bắc.
+      </p>
+
+      <div class="chat-side-label" style="margin-top: 20px;">Trạng thái</div>
+      <div style="font-size: 12px; color: var(--ink-soft); padding: 6px 0;">
+        ★★★★★ <strong style="color: var(--terracotta);">4.6/5</strong>
+      </div>
+      <div style="font-size: 11px; color: var(--ink-mute);">147 nguồn · 100% citation · 5 nghệ nhân duyệt</div>
+
+      <div class="chat-side-label" style="margin-top: 20px;">Cộng đồng</div>
+      <div style="font-size: 12px; color: var(--ink-soft);">
+        ◆ CLB Quan họ làng Diềm<br>
+        ◆ Sở VHTT Bắc Ninh<br>
+        ◆ NSƯT Nguyễn Thị Sang<br>
+        ◆ Bảo tàng Bắc Ninh
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<!-- ============== PAGE: CĂN TÍNH TEST ============== -->
+<div id="page-can-tinh" class="page">
+  <section class="page-hero">
+    <h1>Căn Tính <span style="color: var(--hue-purple); font-style: italic;">Việt</span></h1>
+    <p>"Bạn là người Việt kiểu nào?"</p>
+  </section>
+
+  <div class="test-layout">
+    <div class="test-progress">
+      <div class="test-progress-bar"><div class="test-progress-fill" style="width: 30%;"></div></div>
+      <div class="test-progress-text">CÂU 3/10 · ~5 PHÚT CÒN LẠI</div>
+    </div>
+
+    <div class="test-conversation">
+      <div class="test-agent-msg">
+        <div class="test-agent-avatar">L</div>
+        <div class="test-agent-question">
+          <span class="lead">Linh hỏi bạn</span>
+          Khi nghe một bài <em>nhạc dân ca</em>, bạn cảm thấy gần gũi nhất với loại nào?
+        </div>
+      </div>
+
+      <div class="test-options">
+        <button class="test-option selected">
+          <span class="test-option-marker"></span>
+          <span><strong>Quan họ Bắc Ninh</strong> — đối đáp, lễ nghi, trữ tình</span>
+        </button>
+        <button class="test-option">
+          <span class="test-option-marker"></span>
+          <span><strong>Ca trù</strong> — sâu lắng, trí tuệ, cô đúc</span>
+        </button>
+        <button class="test-option">
+          <span class="test-option-marker"></span>
+          <span><strong>Hò Huế</strong> — trầm buồn, da diết, suy tư</span>
+        </button>
+        <button class="test-option">
+          <span class="test-option-marker"></span>
+          <span><strong>Đờn ca tài tử Nam Bộ</strong> — phóng khoáng, tự do, chất sông nước</span>
+        </button>
+        <button class="test-option">
+          <span class="test-option-marker"></span>
+          <span><strong>Nhạc dân tộc thiểu số</strong> — núi rừng, hoang sơ, nguyên thuỷ</span>
+        </button>
+      </div>
+
+      <div class="test-actions">
+        <button class="btn btn-secondary">◀ Quay lại</button>
+        <button class="btn btn-primary" onclick="navigate('/can-tinh-ket-qua')">Tiếp ▶</button>
+      </div>
+    </div>
+
+    <div class="test-methodology">
+      📊 Test này dựa trên: <strong>MBTI</strong> × <strong>Big Five (OCEAN)</strong> × <strong>Khung Văn hoá Việt (Trần Ngọc Thêm 2001)</strong> × <strong>Hofstede VN</strong>
+    </div>
+  </div>
+</div>
+
+<!-- ============== PAGE: KẾT QUẢ CĂN TÍNH ============== -->
+<div id="page-can-tinh-ket-qua" class="page">
+  <div class="result-layout">
+    <div class="result-card">
+
+      <div class="result-header">
+        <div class="result-eyebrow">CĂN TÍNH CỦA BẠN</div>
+        <h1 class="result-title">"Người Kinh Bắc<br>Lãng Tử"</h1>
+        <p class="result-subtitle">Tâm hồn của vùng Quan họ — nội tâm, trữ tình, giữ lễ</p>
+        <div class="result-avatar-big">L</div>
+        <div class="result-match">87% match · MBTI: INFP · Vùng: Đồng bằng Bắc Bộ</div>
+      </div>
+
+      <div class="result-traits">
+        <div class="trait-box">
+          <div class="trait-label">Cội Nguồn</div>
+          <div class="trait-value">Đồng bằng<br>Bắc Bộ</div>
+        </div>
+        <div class="trait-box">
+          <div class="trait-label">Đặc Tính</div>
+          <div class="trait-value">Nội tâm +<br>Trữ tình</div>
+        </div>
+        <div class="trait-box">
+          <div class="trait-label">Giá Trị</div>
+          <div class="trait-value">Tình nghĩa +<br>Lễ giáo</div>
+        </div>
+      </div>
+
+      <div class="result-explain">
+        <h3>📜 Giải Thích</h3>
+        <p>Bạn có xu hướng <strong>INFP</strong> trên MBTI + nội tâm cao trên Big Five (Openness 78, Agreeableness 82) + giá trị tập thể-gia đình mạnh trên Hofstede VN.</p>
+        <p>Đặc tính này cộng hưởng với <strong>vùng văn hoá Kinh Bắc</strong> — nơi Quan họ ra đời như một nghệ thuật giao tiếp giữ lễ và tình. Bạn dễ kết nối với những giá trị tinh tế, đối đáp có chiều sâu.</p>
+      </div>
+
+      <div class="result-recommend">
+        <h3>🎯 Đề Xuất Khám Phá Cá Nhân Hoá</h3>
+        <ul class="recommend-list">
+          <li>📚 <span>Series "Quan họ và triết lý đối đáp" (5 bài)</span></li>
+          <li>💬 <span>Trò chuyện với Liền Anh Tư — đã được matched 87%</span></li>
+          <li>🍵 <span>Sản phẩm gợi ý: Trà sen Hồ Tây · Lụa Vạn Phúc · Thăng Long Chè Việt</span></li>
+          <li>🎵 <span>Playlist: Top 10 bài Quan họ kinh điển có lời giải</span></li>
+        </ul>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn btn-primary">📤 Chia sẻ căn tính card</button>
+        <button class="btn btn-secondary">⬇️ Tải PDF report</button>
+        <button class="btn btn-pro">🌟 Mở Test Sâu (299k)</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============== PAGE: DI SẢN SỐ (B2B) ============== -->
+<div id="page-di-san-so" class="page">
+
+  <section class="b2b-hero">
+    <h1>Số Hoá <span class="accent">Di Sản</span> Việt</h1>
+    <p>Cho doanh nghiệp di sản, làng nghề, brand văn hoá — bạn có hồn, chúng tôi giúp bạn kể</p>
+    <div class="hero-cta">
+      <button class="btn btn-primary btn-lg">📅 Đặt lịch demo</button>
+      <button class="btn btn-secondary btn-lg">📖 Xem case study</button>
+    </div>
+  </section>
+
+  <!-- B2B Agent CTA -->
+  <div class="b2b-agent-cta">
+    <div class="b2b-agent-avatar">D</div>
+    <div class="b2b-agent-text">
+      <h4>Linh Doanh — Tư vấn viên AI cho doanh nghiệp di sản</h4>
+      <p>"Chào anh chị, để Linh Doanh giúp tìm gói phù hợp với thương hiệu di sản của anh chị nhé?"</p>
+    </div>
+    <button class="btn btn-primary">Trò chuyện ▸</button>
+  </div>
+
+  <!-- Features -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Công Cụ <span class="ornament">·</span> Cho Brand Di Sản</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">✍️</div>
+          <h4>Brand Storytelling AI</h4>
+          <p>Tự động tạo content social media với giọng văn đúng thương hiệu di sản. Từ post FB, caption IG, đến script TikTok.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌱</div>
+          <h4>Origin Story Wizard</h4>
+          <p>AI phỏng vấn anh chị 30 phút, đào câu chuyện gốc của thương hiệu, rồi viết thành brand story 5 phiên bản (web/pitch/sản phẩm/PR/khách Tây).</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎭</div>
+          <h4>Custom Persona</h4>
+          <p>Tạo một persona AI riêng cho thương hiệu — như "Liền Anh Tư" của Quan họ. Đại diện thương hiệu trò chuyện với khách 24/7.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌐</div>
+          <h4>Multi-language</h4>
+          <p>Vi · En · Jp · Kr · Cn cho xuất khẩu. Không phải dịch máy — mà là <em>cultural adaptation</em>.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h4>Cultural Resonance Index</h4>
+          <p>Đo độ "thấm văn hoá" của thương hiệu với khách. Dashboard insight cho chiến dịch.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🤝</div>
+          <h4>Featured trên Pillar 1</h4>
+          <p>Sản phẩm được đăng vào "Sản phẩm mang hồn cốt Việt" trên homepage LEGA — tiếp cận 50K+ user/tháng.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>Gói <span class="ornament">·</span> Phù Hợp</h2>
+        <p>Linh hoạt từ hộ kinh doanh đến brand lớn</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-name">Origin</div>
+          <div class="price-tag">2M<span class="unit">/tháng</span></div>
+          <div class="price-suit">Hộ kinh doanh · Nghệ nhân solo</div>
+          <ul class="price-features">
+            <li>Brand Storytelling AI (10 post/tháng)</li>
+            <li>Origin Story Wizard (1 lần)</li>
+            <li>Featured product slot (1 sản phẩm)</li>
+            <li>Email support</li>
+          </ul>
+          <button class="btn btn-secondary" style="width: 100%;">Bắt đầu</button>
+        </div>
+
+        <div class="price-card featured">
+          <div class="price-name">Heritage</div>
+          <div class="price-tag">7M<span class="unit">/tháng</span></div>
+          <div class="price-suit">SMB 5-50 nhân sự</div>
+          <ul class="price-features">
+            <li>Tất cả của gói Origin</li>
+            <li>Brand Storytelling AI (50 post/tháng)</li>
+            <li>Multi-language (Vi/En)</li>
+            <li>Cultural Resonance Dashboard</li>
+            <li>Featured slot (3 sản phẩm)</li>
+            <li>Account manager</li>
+          </ul>
+          <button class="btn btn-primary" style="width: 100%; background: var(--olive);">Đặt lịch demo</button>
+        </div>
+
+        <div class="price-card">
+          <div class="price-name">Legacy</div>
+          <div class="price-tag">15M<span class="unit">/tháng</span></div>
+          <div class="price-suit">Brand lớn · Tập đoàn</div>
+          <ul class="price-features">
+            <li>Tất cả của gói Heritage</li>
+            <li>Custom Persona riêng (1 persona)</li>
+            <li>Multi-language full (Vi/En/Jp/Kr/Cn)</li>
+            <li>Unlimited content generation</li>
+            <li>Featured campaign trên homepage</li>
+            <li>Priority support · SLA 99.5%</li>
+          </ul>
+          <button class="btn btn-secondary" style="width: 100%;">Liên hệ</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Case study -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Case Study <span class="ornament">·</span> Thăng Long Chè Việt</h2>
+      </div>
+      <div style="max-width: 800px; margin: 0 auto; background: var(--paper); border: 1px solid var(--cream-dark); border-radius: var(--radius-lg); padding: 36px; box-shadow: var(--shadow);">
+        <div style="display: flex; gap: 24px; align-items: center; margin-bottom: 24px;">
+          <div style="width: 100px; height: 100px; background: linear-gradient(135deg, #E8DFC9, #D4C49B); border-radius: 16px; display: grid; place-items: center; color: var(--terracotta-d); font-weight: 700; text-align: center; font-size: 13px; line-height: 1.2;">THĂNG LONG<br>CHÈ VIỆT</div>
+          <div>
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 24px; color: var(--ink); margin-bottom: 4px;">Thăng Long Chè Việt</h3>
+            <p style="color: var(--ink-soft); font-size: 14px;">3 đời gia truyền · Hà Nội · Trà sen Tây Hồ truyền thống</p>
+            <p style="color: var(--olive); font-size: 13px; margin-top: 4px; font-weight: 600;">⭐ Featured Partner · Khách hàng đầu tiên</p>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px;">
+          <div style="text-align: center;">
+            <div style="font-family: 'Playfair Display', serif; font-size: 32px; color: var(--olive); font-weight: 700;">+340%</div>
+            <div style="font-size: 11px; color: var(--ink-mute); letter-spacing: 1px; margin-top: 4px;">ENGAGEMENT FB</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="font-family: 'Playfair Display', serif; font-size: 32px; color: var(--olive); font-weight: 700;">5.2x</div>
+            <div style="font-size: 11px; color: var(--ink-mute); letter-spacing: 1px; margin-top: 4px;">DOANH THU ONLINE</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="font-family: 'Playfair Display', serif; font-size: 32px; color: var(--olive); font-weight: 700;">12 nước</div>
+            <div style="font-size: 11px; color: var(--ink-mute); letter-spacing: 1px; margin-top: 4px;">XUẤT KHẨU MỚI</div>
+          </div>
+        </div>
+        <p style="color: var(--ink-soft); font-style: italic; border-left: 3px solid var(--terracotta); padding-left: 16px;">
+          "Trước đây tôi không biết kể câu chuyện trà Thăng Long sao cho khách Tây hiểu. LEGA IA giúp tôi đào lại từ ký ức cha tôi, ông tôi — và biến nó thành brand story bán được. Đầu tư xứng đáng nhất 3 năm qua."
+        </p>
+        <p style="text-align: right; margin-top: 12px; color: var(--ink-mute); font-size: 13px;">— Bà Nguyễn Thị H., CEO Thăng Long Chè Việt</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============== LINH AGENT (Floating, Persistent) ============== -->
+<div class="linh-fab" onclick="toggleLinh()">
+  L
+  <div class="linh-fab-dot"></div>
+</div>
+
+<div class="linh-panel" id="linhPanel">
+  <div class="linh-panel-header">
+    <div class="linh-panel-avatar">L</div>
+    <div class="linh-panel-info">
+      <strong>Linh</strong>
+      <span>AI Companion · luôn ở bên bạn</span>
+    </div>
+    <button class="linh-panel-close" onclick="toggleLinh()">✕</button>
+  </div>
+  <div class="linh-panel-body" id="linhBody">
+    <div class="linh-msg">
+      Mời người vào chơi. Em là <strong>Linh</strong> — AI companion của LEGA IA, luôn ở bên người trong mọi trang.
+    </div>
+    <div class="linh-msg">
+      Em có thể giúp người:
+      <div class="linh-suggest">
+        <button class="linh-suggest-btn" onclick="navigate('/kham-pha'); closeLinh();">🏛️ Khám phá văn hoá Việt</button>
+        <button class="linh-suggest-btn" onclick="navigate('/can-tinh'); closeLinh();">🎭 Làm test căn tính (~7 phút)</button>
+        <button class="linh-suggest-btn" onclick="navigate('/di-san-so'); closeLinh();">🏪 Tư vấn cho doanh nghiệp di sản</button>
+        <button class="linh-suggest-btn" onclick="alert('Linh: Hôm nay em gợi ý người đọc về Quan họ - 213 làn điệu chính.');">📖 Hôm nay nên đọc gì?</button>
+      </div>
+    </div>
+  </div>
+  <div class="linh-panel-input">
+    <input type="text" placeholder="Hỏi Linh..." id="linhInput">
+    <button onclick="sendToLinh()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- ============== FOOTER ============== -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">
+        <div class="footer-brand-mark">L</div>
+        <div>
+          <strong style="font-family: 'Playfair Display', serif; color: var(--gold);">LEGA IA</strong>
+          <div style="font-size: 10px; opacity: 0.6; letter-spacing: 1.5px;">BẢO TÀNG SỐNG VĂN HOÁ VIỆT</div>
+        </div>
+      </div>
+      <p class="footer-tagline">"Văn hoá là Hồn Cốt của Dân Tộc."</p>
+    </div>
+    <div class="footer-col">
+      <h5>SẢN PHẨM</h5>
+      <ul>
+        <li>Khám Phá</li>
+        <li>Căn Tính</li>
+        <li>Di Sản Số</li>
+        <li>Pro Subscription</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>CỘNG ĐỒNG</h5>
+      <ul>
+        <li>Hội đồng nghệ nhân</li>
+        <li>Đối tác văn hoá</li>
+        <li>Đạo đức & Cam kết</li>
+        <li>Bản quyền</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>LIÊN HỆ</h5>
+      <ul>
+        <li>legacyvn.info@gmail.com</li>
+        <li>Hà Nội · Việt Nam</li>
+        <li>Hợp tác B2B</li>
+        <li>Đầu tư</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 LEGA IA · Phù Sa Việt design system · v2.0 MVP
+  </div>
+</footer>
+
+<script>
+// ============================================================
+// SIMPLE HASH ROUTER
+// ============================================================
+const routes = {
+  '/':                'page-home',
+  '/kham-pha':       'page-kham-pha',
+  '/tro-chuyen':     'page-tro-chuyen',
+  '/can-tinh':       'page-can-tinh',
+  '/can-tinh-ket-qua':'page-can-tinh-ket-qua',
+  '/di-san-so':      'page-di-san-so',
+};
+
+function navigate(path) {
+  window.location.hash = path;
+}
+
+function renderRoute() {
+  const path = window.location.hash.replace('#', '') || '/';
+  const pageId = routes[path] || routes['/'];
+
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const page = document.getElementById(pageId);
+  if (page) page.classList.add('active');
+
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.classList.toggle('active', link.dataset.route === path);
+  });
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+window.addEventListener('hashchange', renderRoute);
+window.addEventListener('DOMContentLoaded', renderRoute);
+
+// ============================================================
+// LINH AGENT
+// ============================================================
+function toggleLinh() {
+  document.getElementById('linhPanel').classList.toggle('open');
+}
+function openLinh() {
+  document.getElementById('linhPanel').classList.add('open');
+}
+function closeLinh() {
+  document.getElementById('linhPanel').classList.remove('open');
+}
+function sendToLinh() {
+  const input = document.getElementById('linhInput');
+  const text = input.value.trim();
+  if (!text) return;
+  const body = document.getElementById('linhBody');
+  body.innerHTML += `
+    <div class="linh-msg" style="background: var(--terracotta-l); color: var(--ink); margin-left: 30px;">${text}</div>
+    <div class="linh-msg">Mời người, đây chỉ là demo. Khi wire vào Anthropic API thật, em sẽ trả lời cụ thể câu hỏi của người ạ. <em>"Đường về quê chỉ một dặm xa..."</em></div>
+  `;
+  input.value = '';
+  body.scrollTop = body.scrollHeight;
+}
+
+// ============================================================
+// TEST OPTIONS
+// ============================================================
+document.addEventListener('click', e => {
+  if (e.target.closest('.test-option')) {
+    const opt = e.target.closest('.test-option');
+    opt.parentElement.querySelectorAll('.test-option').forEach(o => o.classList.remove('selected'));
+    opt.classList.add('selected');
+  }
+  if (e.target.closest('.tab-btn')) {
+    const btn = e.target.closest('.tab-btn');
+    btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  // Story tabs (featured stories tabbed interface)
+  const stTab = e.target.closest('.story-tab');
+  if (stTab) {
+    const wrap = stTab.closest('.story-tabs');
+    const idx = stTab.dataset.idx;
+    wrap.querySelectorAll('.story-tab').forEach(t => t.setAttribute('aria-selected', t === stTab ? 'true' : 'false'));
+    wrap.querySelectorAll('.story-panel').forEach(p => p.classList.toggle('active', p.dataset.idx === idx));
+    wrap.dataset.active = idx;
+  }
+});
+</script>
+
+<!-- =========================================================
+     TWEAKS PANEL
+     ========================================================= -->
+<div class="tweaks-panel" id="tweaksPanel" role="dialog" aria-label="Tweaks">
+  <div class="tweaks-head">
+    <div class="tweaks-head-mark">L</div>
+    <h4>Tweaks <small>· Diện mạo &amp; khí chất</small></h4>
+    <button class="tweaks-close" id="tweaksClose" aria-label="Đóng">✕</button>
+  </div>
+  <div class="tweaks-body">
+
+    <div class="tweaks-section">
+      <div class="tweaks-label">Hồn <em>palette</em></div>
+      <div class="tweaks-hint">Chuyển vùng văn hoá — đổi cả bảng màu lẫn tâm trạng.</div>
+      <div class="tweaks-options" role="radiogroup" data-tweak="hon">
+        <button class="tweaks-opt" role="radio" data-value="phu-sa">
+          <div class="tweaks-swatch">
+            <span style="background:#C8633C"></span><span style="background:#7C8A3D"></span><span style="background:#8B5A8C"></span><span style="background:#F5EFE0"></span>
+          </div>
+          <div class="tweaks-opt-name">Phù Sa</div>
+          <div class="tweaks-opt-sub">đất nung</div>
+        </button>
+        <button class="tweaks-opt" role="radio" data-value="son-mai">
+          <div class="tweaks-swatch">
+            <span style="background:#C72A1F"></span><span style="background:#1B1612"></span><span style="background:#D4A040"></span><span style="background:#F0E5C8"></span>
+          </div>
+          <div class="tweaks-opt-name">Sơn Mài</div>
+          <div class="tweaks-opt-sub">son · vàng kim</div>
+        </button>
+        <button class="tweaks-opt" role="radio" data-value="lua-tam">
+          <div class="tweaks-swatch">
+            <span style="background:#C97796"></span><span style="background:#8C6FA8"></span><span style="background:#E0B8A0"></span><span style="background:#FAF1ED"></span>
+          </div>
+          <div class="tweaks-opt-name">Lụa Tằm</div>
+          <div class="tweaks-opt-sub">silk pastel</div>
+        </button>
+        <button class="tweaks-opt" role="radio" data-value="muc-nho">
+          <div class="tweaks-swatch">
+            <span style="background:#2D2418"></span><span style="background:#5C4E40"></span><span style="background:#8B7E6E"></span><span style="background:#F2EBDB"></span>
+          </div>
+          <div class="tweaks-opt-name">Mực Nho</div>
+          <div class="tweaks-opt-sub">đơn sắc</div>
+        </button>
+      </div>
+    </div>
+
+    <div class="tweaks-section">
+      <div class="tweaks-label">Khí Chất <em>tone</em></div>
+      <div class="tweaks-hint">Quyết định "giọng" — từ tịnh đến hùng.</div>
+      <div class="tweaks-options col3" role="radiogroup" data-tweak="khi">
+        <button class="tweaks-opt" role="radio" data-value="tram-tinh">
+          <div class="tweaks-glyph">⌜&nbsp;⌟</div>
+          <div class="tweaks-opt-name">Trầm Tĩnh</div>
+          <div class="tweaks-opt-sub">tịnh · mảnh</div>
+        </button>
+        <button class="tweaks-opt" role="radio" data-value="trang-trong">
+          <div class="tweaks-glyph">◆</div>
+          <div class="tweaks-opt-name">Trang Trọng</div>
+          <div class="tweaks-opt-sub">cân · đều</div>
+        </button>
+        <button class="tweaks-opt" role="radio" data-value="hao-sang">
+          <div class="tweaks-glyph" style="font-weight:800">A</div>
+          <div class="tweaks-opt-name">Hào Sảng</div>
+          <div class="tweaks-opt-sub">đậm · lớn</div>
+        </button>
+      </div>
+    </div>
+
+    <div class="tweaks-section">
+      <div class="tweaks-label">Hoa Văn <em>texture</em></div>
+      <div class="tweaks-hint">Lớp nền — như giấy, như trống đồng, như mây.</div>
+      <div class="tweaks-options" role="radiogroup" data-tweak="hoa">
+        <button class="tweaks-opt" role="radio" data-value="tron">
+          <div class="tweaks-pat" data-p="tron"></div>
+          <div class="tweaks-opt-name">Trơn</div>
+        </button>
+        <button class="tweaks-opt" role="radio" data-value="giay-do">
+          <div class="tweaks-pat" data-p="giay-do"></div>
+          <div class="tweaks-opt-name">Giấy Dó</div>
+        </button>
+        <button class="tweaks-opt" role="radio" data-value="trong-dong">
+          <div class="tweaks-pat" data-p="trong-dong"></div>
+          <div class="tweaks-opt-name">Trống Đồng</div>
+        </button>
+        <button class="tweaks-opt" role="radio" data-value="van-may">
+          <div class="tweaks-pat" data-p="van-may"></div>
+          <div class="tweaks-opt-name">Vân Mây</div>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<button class="tweaks-fab" id="tweaksFab" aria-label="Mở Tweaks" title="Tweaks">✦</button>
+
+<script>
+// ============================================================
+// TWEAKS — apply state, panel toggle, host protocol
+// ============================================================
+(function() {
+  const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+    "hon": "phu-sa",
+    "khi": "trang-trong",
+    "hoa": "giay-do"
+  }/*EDITMODE-END*/;
+
+  const state = { ...TWEAK_DEFAULTS };
+  const body  = document.body;
+  const panel = document.getElementById('tweaksPanel');
+  const fab   = document.getElementById('tweaksFab');
+
+  function applyState() {
+    body.setAttribute('data-hon', state.hon);
+    body.setAttribute('data-khi', state.khi);
+    body.setAttribute('data-hoa', state.hoa);
+    document.querySelectorAll('[data-tweak]').forEach(group => {
+      const key = group.dataset.tweak;
+      group.querySelectorAll('.tweaks-opt').forEach(opt => {
+        opt.setAttribute('aria-checked', opt.dataset.value === state[key] ? 'true' : 'false');
+      });
+    });
+  }
+
+  function setTweak(key, value) {
+    if (state[key] === value) return;
+    state[key] = value;
+    applyState();
+    // persist via host
+    try {
+      window.parent.postMessage({ type: '__edit_mode_set_keys', edits: { [key]: value } }, '*');
+    } catch (e) {}
+  }
+
+  // Click handler — radio-style
+  document.querySelectorAll('[data-tweak]').forEach(group => {
+    group.addEventListener('click', e => {
+      const opt = e.target.closest('.tweaks-opt');
+      if (!opt) return;
+      setTweak(group.dataset.tweak, opt.dataset.value);
+    });
+  });
+
+  // Panel open/close
+  let panelOpen = false;
+  function openPanel() {
+    panel.classList.add('open');
+    fab.classList.remove('show');
+    panelOpen = true;
+  }
+  function closePanel() {
+    panel.classList.remove('open');
+    fab.classList.add('show');
+    panelOpen = false;
+  }
+  document.getElementById('tweaksClose').addEventListener('click', () => {
+    closePanel();
+    fab.classList.remove('show'); // when toolbar deactivates, fab also hides
+    try { window.parent.postMessage({ type: '__edit_mode_dismissed' }, '*'); } catch (e) {}
+  });
+  fab.addEventListener('click', openPanel);
+
+  // Host protocol — listener FIRST, then announce
+  window.addEventListener('message', (e) => {
+    const msg = e.data;
+    if (!msg || typeof msg !== 'object') return;
+    if (msg.type === '__activate_edit_mode')   openPanel();
+    if (msg.type === '__deactivate_edit_mode') {
+      panel.classList.remove('open');
+      fab.classList.remove('show');
+      panelOpen = false;
+    }
+  });
+
+  applyState();
+  try { window.parent.postMessage({ type: '__edit_mode_available' }, '*'); } catch (e) {}
+})();
+</script>
+
+</body>
+</html>

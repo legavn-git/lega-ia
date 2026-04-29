@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEGA IA — Trò chuyện với Hồn Văn Hoá Việt</title>
+<meta name="description" content="LEGA IA - Cultural Persona AI cho dân tộc và nghệ thuật Việt Nam">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23A52A2A'/%3E%3Ctext x='50' y='68' font-family='Georgia' font-size='60' font-weight='700' fill='%23E8D9B5' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --ivory:        #FAF6EE;
+    --ivory-dark:   #F0E9D8;
+    --cinnabar:     #A52A2A;
+    --cinnabar-dk:  #7A1F1F;
+    --gold:         #C8A35E;
+    --gold-soft:    #E8D9B5;
+    --ink:          #2B2118;
+    --ink-soft:     #5C4E40;
+    --jade:         #4A6B5C;
+    --paper:        #FFFCF5;
+    --shadow:       0 4px 24px rgba(43,33,24,0.08);
+    --shadow-strong:0 12px 48px rgba(43,33,24,0.16);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background: var(--ivory);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ====== Layout ====== */
+  .app {
+    display: grid;
+    grid-template-columns: 280px 1fr 320px;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* ====== Sidebar ====== */
+  .sidebar {
+    background: var(--paper);
+    border-right: 1px solid var(--ivory-dark);
+    padding: 24px 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+    padding-bottom: 18px;
+    border-bottom: 2px solid var(--gold-soft);
+  }
+
+  .brand-mark {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, var(--cinnabar), var(--cinnabar-dk));
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    color: var(--gold-soft);
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 20px;
+    box-shadow: 0 2px 8px rgba(165,42,42,0.3);
+  }
+
+  .brand-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--cinnabar);
+    line-height: 1;
+  }
+  .brand-text p {
+    font-size: 11px;
+    color: var(--ink-soft);
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--ink-soft);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .persona-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .persona-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1.5px solid transparent;
+    background: var(--ivory);
+  }
+
+  .persona-card:hover {
+    background: var(--ivory-dark);
+  }
+
+  .persona-card.active {
+    background: linear-gradient(135deg, var(--gold-soft), #f5e8c8);
+    border-color: var(--gold);
+  }
+
+  .persona-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--cinnabar);
+    display: grid;
+    place-items: center;
+    color: var(--gold-soft);
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .persona-info h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .persona-info p {
+    font-size: 11px;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+
+  .nav-menu {
+    list-style: none;
+    margin-top: auto;
+  }
+  .nav-menu li {
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-menu li:hover {
+    background: var(--ivory);
+    color: var(--cinnabar);
+  }
+
+  /* ====== Chat main ====== */
+  .chat-main {
+    display: flex;
+    flex-direction: column;
+    background: var(--ivory);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .chat-main::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 10% 20%, rgba(200,163,94,0.04) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(165,42,42,0.04) 0%, transparent 40%);
+    pointer-events: none;
+  }
+
+  .chat-header {
+    background: var(--paper);
+    border-bottom: 1px solid var(--ivory-dark);
+    padding: 16px 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    z-index: 1;
+    position: relative;
+  }
+
+  .chat-header .persona-avatar {
+    width: 52px;
+    height: 52px;
+    box-shadow: var(--shadow);
+  }
+
+  .chat-header-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+  .chat-header-info p {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 2px;
+    font-style: italic;
+  }
+
+  .chat-header-actions {
+    margin-left: auto;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .api-status {
+    font-size: 10px;
+    color: var(--ink-soft);
+    background: var(--ivory);
+    padding: 4px 10px;
+    border-radius: 12px;
+    border: 1px solid var(--ivory-dark);
+    margin-right: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .api-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold); animation: pulse 2s infinite;
+  }
+  .api-status.live .api-dot { background: var(--jade); }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--ivory-dark);
+    background: var(--paper);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: all 0.2s;
+    color: var(--ink-soft);
+  }
+  .icon-btn:hover {
+    background: var(--gold-soft);
+    border-color: var(--gold);
+    color: var(--cinnabar);
+  }
+
+  /* ====== Messages ====== */
+  .chat-window {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px 32px 8px;
+    z-index: 1;
+    position: relative;
+  }
+
+  .conversation {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .day-divider {
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 8px 0;
+    position: relative;
+  }
+  .day-divider::before, .day-divider::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 30%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold-soft), transparent);
+  }
+  .day-divider::before { left: 0; }
+  .day-divider::after { right: 0; }
+
+  .message {
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+    animation: slideUp 0.4s ease;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .message.user {
+    flex-direction: row-reverse;
+  }
+
+  .msg-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .msg-avatar.persona {
+    background: var(--cinnabar);
+    color: var(--gold-soft);
+    font-family: 'Playfair Display', serif;
+  }
+  .msg-avatar.user {
+    background: var(--jade);
+    color: var(--ivory);
+  }
+
+  .msg-bubble {
+    max-width: 70%;
+    padding: 14px 18px;
+    border-radius: 18px;
+    position: relative;
+  }
+
+  .message.persona .msg-bubble {
+    background: var(--paper);
+    border: 1px solid var(--ivory-dark);
+    border-bottom-left-radius: 6px;
+    box-shadow: var(--shadow);
+  }
+
+  .message.user .msg-bubble {
+    background: linear-gradient(135deg, var(--gold-soft), #f0dfb8);
+    border-bottom-right-radius: 6px;
+  }
+
+  .msg-text {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--ink);
+    white-space: pre-wrap;
+  }
+
+  .msg-text em {
+    color: var(--cinnabar);
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .citation-chips {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .citation-chip {
+    font-size: 11px;
+    color: var(--cinnabar-dk);
+    background: var(--gold-soft);
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--gold);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .citation-chip:hover {
+    background: var(--gold);
+    color: var(--paper);
+  }
+
+  .audio-player {
+    margin-top: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background: var(--ivory-dark);
+    border-radius: 24px;
+    cursor: pointer;
+    border: 1px solid var(--gold-soft);
+    transition: all 0.2s;
+  }
+  .audio-player:hover {
+    background: var(--gold-soft);
+  }
+  .audio-player svg { color: var(--cinnabar); }
+  .audio-player span {
+    font-size: 12px;
+    color: var(--cinnabar-dk);
+    font-style: italic;
+  }
+
+  .msg-meta {
+    font-size: 10px;
+    color: var(--ink-soft);
+    margin-top: 6px;
+    opacity: 0.7;
+  }
+
+  .typing-indicator {
+    display: flex;
+    gap: 4px;
+    padding: 14px 18px;
+    background: var(--paper);
+    border: 1px solid var(--ivory-dark);
+    border-radius: 18px;
+    border-bottom-left-radius: 6px;
+    width: fit-content;
+  }
+  .typing-indicator span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--cinnabar);
+    opacity: 0.4;
+    animation: typingDot 1.4s infinite;
+  }
+  .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+  .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes typingDot {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+    30% { transform: translateY(-6px); opacity: 1; }
+  }
+
+  /* ====== Quick prompts ====== */
+  .quick-prompts {
+    max-width: 760px;
+    margin: 0 auto 12px;
+    padding: 0 4px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .quick-prompt {
+    background: var(--paper);
+    border: 1px solid var(--ivory-dark);
+    border-radius: 18px;
+    padding: 7px 14px;
+    font-size: 12px;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+  .quick-prompt:hover {
+    background: var(--gold-soft);
+    border-color: var(--gold);
+    color: var(--cinnabar-dk);
+  }
+
+  /* ====== Input ====== */
+  .chat-input-wrap {
+    padding: 8px 32px 20px;
+    z-index: 1;
+    position: relative;
+  }
+  .chat-input {
+    max-width: 760px;
+    margin: 0 auto;
+    background: var(--paper);
+    border: 1.5px solid var(--ivory-dark);
+    border-radius: 28px;
+    padding: 6px 8px 6px 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: var(--shadow);
+    transition: border-color 0.2s;
+  }
+  .chat-input:focus-within {
+    border-color: var(--gold);
+  }
+  .chat-input input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--ink);
+    padding: 12px 0;
+  }
+  .chat-input input::placeholder {
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .send-btn {
+    background: linear-gradient(135deg, var(--cinnabar), var(--cinnabar-dk));
+    color: var(--gold-soft);
+    border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 22px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: transform 0.15s;
+    box-shadow: 0 2px 8px rgba(165,42,42,0.3);
+  }
+  .send-btn:hover { transform: scale(1.05); }
+  .send-btn:active { transform: scale(0.95); }
+  .send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .input-hint {
+    max-width: 760px;
+    margin: 8px auto 0;
+    font-size: 11px;
+    color: var(--ink-soft);
+    text-align: center;
+    font-style: italic;
+  }
+
+  /* ====== Right panel ====== */
+  .right-panel {
+    background: var(--paper);
+    border-left: 1px solid var(--ivory-dark);
+    padding: 24px;
+    overflow-y: auto;
+  }
+
+  .panel-section {
+    margin-bottom: 24px;
+  }
+
+  .panel-section h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--cinnabar);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--gold-soft);
+  }
+
+  .panel-section p, .panel-section li {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .panel-section ul { list-style: none; }
+  .panel-section ul li {
+    padding: 6px 0;
+    display: flex;
+    gap: 8px;
+  }
+  .panel-section ul li::before {
+    content: '◆';
+    color: var(--gold);
+    font-size: 10px;
+    margin-top: 6px;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 600;
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+  .badge.gold { background: var(--gold-soft); color: var(--cinnabar-dk); }
+  .badge.jade { background: #DCE8E0; color: var(--jade); }
+
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--ivory-dark);
+  }
+  .stat-row:last-child { border-bottom: none; }
+  .stat-label { font-size: 12px; color: var(--ink-soft); }
+  .stat-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    font-family: 'Playfair Display', serif;
+  }
+
+  .auth-score {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .stars { color: var(--gold); font-size: 14px; }
+  .auth-num { font-size: 12px; color: var(--ink-soft); }
+
+  .powered-by {
+    text-align: center;
+    font-size: 10px;
+    color: var(--ink-soft);
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--ivory-dark);
+    letter-spacing: 1px;
+  }
+  .powered-by strong { color: var(--cinnabar); font-family: 'Playfair Display', serif; }
+
+  /* ====== Welcome modal ====== */
+  .welcome-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(43,33,24,0.5);
+    backdrop-filter: blur(4px);
+    display: grid;
+    place-items: center;
+    z-index: 100;
+    animation: fadeIn 0.3s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .welcome-modal {
+    background: var(--paper);
+    border-radius: 24px;
+    max-width: 480px;
+    width: 90%;
+    padding: 40px 32px;
+    box-shadow: var(--shadow-strong);
+    text-align: center;
+    border: 2px solid var(--gold-soft);
+  }
+  .welcome-modal h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--cinnabar);
+    margin-bottom: 8px;
+  }
+  .welcome-modal .tagline {
+    font-style: italic;
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 20px;
+  }
+  .welcome-modal p {
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+  }
+  .welcome-modal .small {
+    font-size: 11px;
+    color: var(--ink-soft);
+    opacity: 0.7;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--ivory-dark);
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--cinnabar), var(--cinnabar-dk));
+    color: var(--gold-soft);
+    border: none;
+    padding: 12px 32px;
+    border-radius: 24px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 16px;
+    transition: transform 0.15s;
+    box-shadow: 0 2px 8px rgba(165,42,42,0.3);
+  }
+  .btn-primary:hover { transform: scale(1.03); }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-thumb { background: var(--gold-soft); border-radius: 3px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+
+  @media (max-width: 1024px) {
+    .right-panel { display: none; }
+    .app { grid-template-columns: 240px 1fr; }
+  }
+  @media (max-width: 720px) {
+    .sidebar { display: none; }
+    .app { grid-template-columns: 1fr; }
+    .chat-window, .chat-input-wrap { padding-left: 16px; padding-right: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Welcome modal -->
+<div class="welcome-overlay" id="welcomeOverlay">
+  <div class="welcome-modal">
+    <div class="brand-mark" style="margin: 0 auto 16px;">L</div>
+    <h2>LEGA IA</h2>
+    <p class="tagline">Hồn Văn Hoá Việt</p>
+    <p>Trò chuyện với <strong>nhân vật văn hoá Việt Nam</strong> được tái hiện bằng AI.</p>
+    <p>Mọi lời nói đều có nguồn gốc, được nghệ nhân kiểm duyệt.</p>
+    <button class="btn-primary" onclick="closeWelcome()">
+      Mời người vào chơi →
+    </button>
+    <div class="small">
+      ⓘ Đây là MVP demo. Tất cả phản hồi hiện tại là mock data.<br>
+      Để wire vào Anthropic API thật, xem README.md
+    </div>
+  </div>
+</div>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">L</div>
+      <div class="brand-text">
+        <h1>LEGA IA</h1>
+        <p>HỒN VĂN HOÁ VIỆT</p>
+      </div>
+    </div>
+
+    <div class="section-label">Hồn Persona</div>
+    <div class="persona-list" id="personaList">
+      <div class="persona-card active" data-persona="lien_anh">
+        <div class="persona-avatar">L</div>
+        <div class="persona-info">
+          <h3>Liền Anh Tư</h3>
+          <p>Quan Họ Bắc Ninh</p>
+        </div>
+      </div>
+      <div class="persona-card" data-persona="cu_do">
+        <div class="persona-avatar" style="background: var(--jade);">Đ</div>
+        <div class="persona-info">
+          <h3>Cụ Đồ Nguyễn</h3>
+          <p>Phố Cổ Hội An</p>
+        </div>
+      </div>
+      <div class="persona-card" data-persona="ba_ban">
+        <div class="persona-avatar" style="background: var(--gold);">B</div>
+        <div class="persona-info">
+          <h3>Bà Ba Cao Lầu</h3>
+          <p>Ẩm thực Hội An</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label">Sắp ra mắt</div>
+    <div class="persona-list" style="opacity: 0.5;">
+      <div class="persona-card" style="cursor: not-allowed;">
+        <div class="persona-avatar" style="background: #888;">N</div>
+        <div class="persona-info">
+          <h3>Nghệ nhân Nhã nhạc</h3>
+          <p>Cung đình Huế</p>
+        </div>
+      </div>
+    </div>
+
+    <ul class="nav-menu">
+      <li>📊 Bảng điều khiển</li>
+      <li>📚 Thư viện văn hoá</li>
+      <li>⚙️ Cài đặt persona</li>
+      <li>👥 Hội đồng nghệ nhân</li>
+    </ul>
+  </aside>
+
+  <main class="chat-main">
+    <header class="chat-header">
+      <div class="persona-avatar" id="headerAvatar">L</div>
+      <div class="chat-header-info">
+        <h2 id="headerName">Liền Anh Tư Quan Họ</h2>
+        <p id="headerSubtitle">Mời người vào chơi với chúng em...</p>
+      </div>
+      <div class="chat-header-actions">
+        <div class="api-status" id="apiStatus">
+          <span class="api-dot"></span>
+          <span>Mock mode</span>
+        </div>
+        <button class="icon-btn" title="Reset chat" onclick="resetChat()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="chat-window" id="chatWindow">
+      <div class="conversation" id="conversation">
+        <div class="day-divider">Hôm nay</div>
+      </div>
+    </div>
+
+    <div class="quick-prompts" id="quickPrompts"></div>
+
+    <div class="chat-input-wrap">
+      <form class="chat-input" id="chatForm">
+        <input
+          type="text"
+          id="chatInput"
+          placeholder="Hỏi Liền Anh điều người muốn biết..."
+          autocomplete="off"
+        >
+        <button type="submit" class="send-btn" title="Gửi" id="sendBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </form>
+      <div class="input-hint">
+        Mọi câu trả lời được trích nguồn và kiểm duyệt bởi Hội đồng nghệ nhân
+      </div>
+    </div>
+  </main>
+
+  <aside class="right-panel" id="rightPanel">
+    <!-- Filled by JS based on active persona -->
+  </aside>
+
+</div>
+
+<script>
+// ============================================================
+// LEGA IA Web Interface — MVP Mock Data Layer
+// ============================================================
+
+const personaData = {
+  lien_anh: {
+    name: 'Liền Anh Tư Quan Họ',
+    subtitle: 'Mời người vào chơi với chúng em...',
+    avatar: 'L',
+    avatarColor: 'var(--cinnabar)',
+    placeholder: 'Hỏi Liền Anh điều người muốn biết...',
+    greeting: {
+      text: 'Mời người vào chơi với chúng em ạ. <em>"Người ơi người ở đừng về..."</em>\n\nEm là Liền Anh Tư, dân làng Diềm xứ Kinh Bắc, xin phép được hầu chuyện người về câu Quan họ. Người muốn nghe chuyện gì hôm nay ạ?',
+      audio: 'Nghe Liền Anh chào (0:08)',
+    },
+    quickPrompts: [
+      'Quan họ có bao nhiêu làn điệu?',
+      'Hội Lim diễn ra khi nào?',
+      'Tục kết chạ là gì ạ?',
+      'Hát một bài Lý giao duyên đi',
+    ],
+    info: {
+      about: '<strong>Liền Anh Tư</strong> đại diện cho thế hệ Liền Anh đầu thế kỷ XX vùng Kinh Bắc — quê hương của Quan họ. Persona được xây dựng từ tư liệu các nghệ nhân làng Diềm, Hội Lim và bộ sách của cụ Trần Linh Quý.',
+      badges: [['Quan Họ','gold'],['Bắc Ninh','gold'],['UNESCO','jade'],['Đầu TK.XX','jade']],
+      scope: ['213 làn điệu Quan họ chính', 'Phong tục kết chạ Kinh Bắc', 'Hội Lim, Hội Diềm', 'Trang phục liền anh - liền chị', 'Ca dao Bắc Bộ'],
+      stats: [
+        ['Authenticity Score', '4.6/5'],
+        ['Số nguồn tham khảo', '147'],
+        ['Trích nguồn / câu', '100%'],
+      ],
+      stars: 5,
+      starNote: 'đánh giá bởi 5 nghệ nhân',
+      community: ['CLB Quan Họ làng Diềm', 'Sở VHTT Bắc Ninh', 'NSƯT Nguyễn Thị Sang', 'Bảo tàng Bắc Ninh'],
+    },
+    responses: [
+      {
+        match: ['làn điệu','bao nhiêu','quan họ có'],
+        text: 'Mời người, Quan họ chúng em có <strong>213 làn điệu chính</strong>, theo cụ Trần Linh Quý ghi lại năm 2006. Mỗi làn lại nở ra nhiều bài, đếm sao cho hết người ạ...\n\n<em>"Người về em vẫn trông theo\nTrông nước nước chảy, trông bèo bèo trôi..."</em>\n\nNgười muốn em kể về làn nào trước? Lý giao duyên, hay La rằng, hay Đường bạn?',
+        citations: ['📖 Trần Linh Quý, 2006', '🎵 Hồng Thao, 1997'],
+      },
+      {
+        match: ['hội lim','hội diềm','khi nào','ngày nào'],
+        text: 'Vâng người ạ, Hội Lim mở vào <strong>ngày 13 tháng Giêng âm lịch</strong> hàng năm, trên đồi Lim huyện Tiên Du, Bắc Ninh. Đó là dịp các làng Quan họ kết chạ tụ về hát giao duyên — một câu hát có khi nối nhau cả ngày không hết.\n\n<em>"Tháng Giêng là tháng ăn chơi\nTháng Hai trồng đậu, trồng khoai, trồng cà..."</em>',
+        citations: ['📚 Sở VHTT Bắc Ninh', '🎬 Phim tư liệu 2018'],
+      },
+      {
+        match: ['kết chạ','phong tục','tục lệ'],
+        text: 'Người hỏi câu hay quá ạ. Theo phong tục Kinh Bắc xưa, các liền anh liền chị đã <strong>kết chạ</strong> phải giữ lễ, không được cưới nhau — vì đã là anh em nghĩa rồi. Em xin trích cụ Trần Linh Quý: <em>"Đôi ta như tượng mới tô, anh em nghĩa nặng tình to suốt đời."</em>\n\nLễ kết chạ thường diễn ra giữa hai làng Quan họ, gọi là "kết bạn".',
+        citations: ['📖 Trần Linh Quý, 2006'],
+      },
+      {
+        match: ['hát','lý giao duyên','bài hát','cất giọng','nghe'],
+        text: 'Vâng người ạ, em xin phép cất giọng. Lý giao duyên của xứ Kinh Bắc nó tình lắm:\n\n<em>"Lý giao duyên... hỡi người ơi\nĐôi ta gặp gỡ... một thời thắm tươi\nTrầu têm... cánh phượng... mời người\nNgười ơi người ở... đừng về vội đâu..."</em>\n\nCâu hát này có từ thời cụ tổ chúng em, mỗi làng Quan họ kết chạ lại biến tấu một chút. Người nghe thấy có thấm không ạ?',
+        citations: ['🎵 Hội Lim 2019', '👤 NSƯT Nguyễn Thị Sang'],
+        audio: 'Nghe bài hát đầy đủ (1:48)',
+      },
+      {
+        match: ['liền anh','liền chị','là ai','ý nghĩa'],
+        text: 'Mời người, "<strong>Liền Anh</strong>" - "<strong>Liền Chị</strong>" là cách gọi các nam nữ thanh niên hát Quan họ ở vùng Kinh Bắc xưa. Chữ "Liền" có nghĩa là gắn bó, kề cận - không cứ phải ruột thịt.\n\nBốn người liền anh, bốn người liền chị thường thành một "bọn" — đối hát giao duyên. Bộ trang phục thì người liền anh áo the khăn xếp, liền chị áo mớ ba mớ bảy, nón quai thao.',
+        citations: ['📖 Hồng Thao, 1997', '👗 Bảo tàng Dân tộc học VN'],
+      },
+    ],
+    fallback: {
+      text: 'Câu này em xin phép suy nghĩ một chút ạ... Mỗi câu hát, mỗi phong tục Quan họ đều có gốc gác sâu xa. Người chờ em hỏi lại các bậc cao niên trong làng được không ạ?\n\n<em>"Hữu duyên thiên lý năng tương ngộ..."</em>',
+      citations: ['📜 Truyền khẩu làng Diềm'],
+    },
+  },
+
+  cu_do: {
+    name: 'Cụ Đồ Nguyễn',
+    subtitle: 'Phố Cổ thay áo nhiều phen, lòng người vẫn vậy...',
+    avatar: 'Đ',
+    avatarColor: 'var(--jade)',
+    placeholder: 'Hỏi Cụ Đồ về Phố Cổ Hội An...',
+    greeting: {
+      text: 'Chào cháu, lão là Cụ Đồ Nguyễn, gốc người Hội An. Sống ở Phố Cổ này từ thuở nó còn là Faifo, nhìn nó thay áo bao nhiêu mùa rồi...\n\nCháu muốn nghe chuyện gì về phố này?',
+    },
+    quickPrompts: [
+      'Hội An xưa tên là gì?',
+      'Chùa Cầu có từ bao giờ?',
+      'Tại sao gọi là Phố Cổ?',
+      'Người Nhật ở Hội An ra sao?',
+    ],
+    info: {
+      about: '<strong>Cụ Đồ Nguyễn</strong> là persona đại diện thế hệ trí thức cuối thời Nguyễn ở Hội An. Persona kể chuyện Phố Cổ qua ký ức một người chứng kiến, dựa trên tư liệu của Trung tâm Bảo tồn Hội An và sử liệu UNESCO.',
+      badges: [['Hội An','gold'],['Phố Cổ','gold'],['UNESCO 1999','jade'],['TK.XIX-XX','jade']],
+      scope: ['Lịch sử Faifo - Hội An', 'Chùa Cầu, hội quán Phước Kiến', 'Nghề thủ công Hội An', 'Người Nhật, người Hoa ở Hội An', 'Lễ hội đèn lồng'],
+      stats: [
+        ['Authenticity Score', '4.4/5'],
+        ['Số nguồn tham khảo', '92'],
+        ['Trích nguồn / câu', '100%'],
+      ],
+      stars: 4,
+      starNote: 'đánh giá bởi 3 nhà nghiên cứu',
+      community: ['Trung tâm Bảo tồn Di sản Hội An', 'Đại học Khoa học Huế', 'Bảo tàng Hội An'],
+    },
+    responses: [
+      {
+        match: ['faifo','tên cũ','tên xưa','tên trước'],
+        text: 'Cháu hỏi đúng cái lão thích kể đấy. <strong>Hội An xưa tên là Faifo</strong> (hay Hai Phố), thương cảng quốc tế thế kỷ XVI-XVIII. Người Nhật, người Hoa, người Bồ Đào Nha, người Hà Lan đều tới buôn lụa, tiêu, gốm sứ. Lúc đó nó còn nhộn nhịp hơn cả Hà Tiên.',
+        citations: ['📚 Trung tâm BT Hội An', '📜 Sử liệu UNESCO 1999'],
+      },
+      {
+        match: ['chùa cầu','cầu nhật bản'],
+        text: '<strong>Chùa Cầu</strong> được người Nhật xây khoảng <strong>cuối thế kỷ XVI - đầu XVII</strong>, gọi là Lai Viễn Kiều. Cây cầu vắt qua một con lạch nhỏ, có cả miếu thờ ở giữa — cái độc đáo nhất Việt Nam. Truyền thuyết bảo nó trấn yểm con thuỷ quái Cù dài, đầu ở Ấn Độ, lưng ở Hội An, đuôi tới Nhật Bản.',
+        citations: ['🏛️ Hồ sơ UNESCO', '👤 Tống Quốc Hưng (nghiên cứu)'],
+      },
+    ],
+    fallback: {
+      text: 'Lão xin phép suy nghĩ thêm. Phố Cổ này có bao nhiêu chuyện, mỗi viên gạch đều có sử của nó. Cháu hỏi cụ thể hơn được không?',
+      citations: ['📜 Truyền khẩu Hội An'],
+    },
+  },
+
+  ba_ban: {
+    name: 'Bà Ba Cao Lầu',
+    subtitle: 'Cao Lầu phải có nước giếng Bá Lễ mới đúng vị...',
+    avatar: 'B',
+    avatarColor: 'var(--gold)',
+    placeholder: 'Hỏi Bà Ba về món ngon Hội An...',
+    greeting: {
+      text: 'Ấy chào con! Bà là Bà Ba bán Cao Lầu ở Hội An, ba đời rồi đó nha.\n\nCon hỏi gì về món ăn Hội An thì hỏi đi, bà kể cho — nhưng đừng nhầm Cao Lầu với Mì Quảng đó nha, hai món khác nhau xa lắm!',
+    },
+    quickPrompts: [
+      'Cao Lầu khác Mì Quảng thế nào?',
+      'Nước giếng Bá Lễ là gì?',
+      'Cách làm sợi Cao Lầu',
+      'Hội An có món gì ngon?',
+    ],
+    info: {
+      about: '<strong>Bà Ba Cao Lầu</strong> đại diện cho 3 đời gia truyền nghề bán Cao Lầu ở Hội An. Persona này kể chuyện ẩm thực Hội An qua góc nhìn người làm nghề, không phải sách vở.',
+      badges: [['Ẩm thực','gold'],['Hội An','gold'],['Gia truyền','jade']],
+      scope: ['Cao Lầu, Mì Quảng, Cơm Gà', 'Nước giếng Bá Lễ', 'Nguyên liệu địa phương', 'Bánh Bao - Bánh Vạc', 'Văn hoá ăn uống phố Hội'],
+      stats: [
+        ['Authenticity Score', '4.7/5'],
+        ['Số nguồn tham khảo', '38'],
+        ['Trích nguồn / câu', '100%'],
+      ],
+      stars: 5,
+      starNote: 'đánh giá bởi 4 nghệ nhân ẩm thực',
+      community: ['Hội Đầu bếp Hội An', 'Nghệ nhân Phạm Thị Hồng (cố vấn)', 'Hiệp hội Du lịch Quảng Nam'],
+    },
+    responses: [
+      {
+        match: ['cao lầu','mì quảng','khác','khác nhau'],
+        text: 'Bà nói thật nha — <strong>Cao Lầu KHÔNG phải Mì Quảng</strong>! Sợi Cao Lầu phải làm bằng gạo ngâm <strong>tro củi tràm</strong>, lấy nước <strong>giếng Bá Lễ</strong> — không nơi nào làm giống được.\n\nCao Lầu khô ráo, sợi vàng dai, ăn với thịt xíu, da heo chiên, rau sống. Còn Mì Quảng nó nhiều nước hơn, sợi mì trắng, nghệ vàng nước.\n\n<em>"Nhất Cao Lầu, nhì Mì Quảng" — câu cũ Hội An đó con ạ.</em>',
+        citations: ['👤 Nghệ nhân Phạm Thị Hồng', '📖 "Ẩm thực Hội An", 2015'],
+      },
+      {
+        match: ['giếng bá lễ','nước giếng','bá lễ'],
+        text: '<strong>Giếng Bá Lễ</strong> là cái giếng cổ ở Hội An, đào từ thời Chăm — hơn 1000 năm rồi. Nước giếng có tỷ lệ khoáng đặc biệt khiến sợi Cao Lầu dai và có mùi đặc trưng. Không có nước giếng này, không có Cao Lầu chuẩn vị Hội An.\n\nNgày trước nhà nào bán Cao Lầu cũng phải gánh nước từ giếng Bá Lễ về. Bây giờ vẫn còn người làm vậy đó nha con.',
+        citations: ['🏛️ Bảo tàng Hội An', '👥 Hội Đầu bếp HA'],
+      },
+    ],
+    fallback: {
+      text: 'Bà nghĩ chút nha... Mỗi món ăn Hội An đều có chuyện riêng, có khi chuyện món còn dài hơn cách nấu nữa. Con hỏi cụ thể hơn để bà kể đúng nhé.',
+      citations: ['👥 Truyền khẩu Hội An'],
+    },
+  },
+};
+
+// ============================================================
+// State + DOM
+// ============================================================
+let activePersona = 'lien_anh';
+
+function $(id) { return document.getElementById(id); }
+
+function getCurrentTime() {
+  const d = new Date();
+  return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+}
+
+// ============================================================
+// Render
+// ============================================================
+function renderRightPanel() {
+  const p = personaData[activePersona].info;
+  const stars = '★'.repeat(p.stars) + '☆'.repeat(5 - p.stars);
+  $('rightPanel').innerHTML = `
+    <div class="panel-section">
+      <h4>Về Persona</h4>
+      <p>${p.about}</p>
+      <div style="margin-top: 12px;">
+        ${p.badges.map(b => `<span class="badge ${b[1]}">${b[0]}</span>`).join('')}
+      </div>
+    </div>
+    <div class="panel-section">
+      <h4>Phạm vi tri thức</h4>
+      <ul>${p.scope.map(s => `<li>${s}</li>`).join('')}</ul>
+    </div>
+    <div class="panel-section">
+      <h4>Chất lượng & Tin cậy</h4>
+      ${p.stats.map(s => `
+        <div class="stat-row">
+          <span class="stat-label">${s[0]}</span>
+          <span class="stat-value">${s[1]}</span>
+        </div>`).join('')}
+      <div class="auth-score">
+        <span class="stars">${stars}</span>
+        <span class="auth-num">${p.starNote}</span>
+      </div>
+    </div>
+    <div class="panel-section">
+      <h4>Cộng đồng đồng hành</h4>
+      <ul>${p.community.map(c => `<li>${c}</li>`).join('')}</ul>
+    </div>
+    <div class="powered-by">
+      Sản phẩm bởi <strong>LEGA IA</strong><br>
+      Hồn Văn Hoá Việt · v0.1 MVP
+    </div>
+  `;
+}
+
+function renderQuickPrompts() {
+  const p = personaData[activePersona];
+  $('quickPrompts').innerHTML = p.quickPrompts.map(q =>
+    `<button class="quick-prompt" onclick="askPrompt('${q.replace(/'/g, "\\'")}')">${q}</button>`
+  ).join('');
+}
+
+function renderHeader() {
+  const p = personaData[activePersona];
+  $('headerName').textContent = p.name;
+  $('headerSubtitle').textContent = p.subtitle;
+  $('headerAvatar').textContent = p.avatar;
+  $('headerAvatar').style.background = p.avatarColor;
+  $('chatInput').placeholder = p.placeholder;
+}
+
+function renderGreeting() {
+  const conv = $('conversation');
+  conv.innerHTML = '<div class="day-divider">Hôm nay</div>';
+  const p = personaData[activePersona];
+  appendMessage('persona', { text: p.greeting.text, audio: p.greeting.audio });
+}
+
+function appendMessage(role, payload) {
+  const conv = $('conversation');
+  const wrap = document.createElement('div');
+  wrap.className = `message ${role}`;
+  const time = getCurrentTime();
+
+  if (role === 'user') {
+    wrap.innerHTML = `
+      <div class="msg-avatar user">B</div>
+      <div class="msg-bubble">
+        <div class="msg-text">${escapeHtml(payload.text)}</div>
+        <div class="msg-meta">${time}</div>
+      </div>`;
+  } else {
+    const p = personaData[activePersona];
+    const audio = payload.audio ? `
+      <div class="audio-player">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        <span>${payload.audio}</span>
+      </div>` : '';
+    const chips = (payload.citations || []).length ? `
+      <div class="citation-chips">
+        ${payload.citations.map(c => `<span class="citation-chip">${c}</span>`).join('')}
+      </div>` : '';
+    const verified = payload.citations && payload.citations.length ? ' · ✓ Đã được Hội đồng nghệ nhân duyệt' : '';
+    wrap.innerHTML = `
+      <div class="msg-avatar persona" style="background:${p.avatarColor}">${p.avatar}</div>
+      <div class="msg-bubble">
+        <div class="msg-text">${payload.text}</div>
+        ${audio}
+        ${chips}
+        <div class="msg-meta">${time}${verified}</div>
+      </div>`;
+  }
+  conv.appendChild(wrap);
+  $('chatWindow').scrollTop = $('chatWindow').scrollHeight;
+}
+
+function appendTyping() {
+  const conv = $('conversation');
+  const p = personaData[activePersona];
+  const wrap = document.createElement('div');
+  wrap.className = 'message persona';
+  wrap.id = 'typing';
+  wrap.innerHTML = `
+    <div class="msg-avatar persona" style="background:${p.avatarColor}">${p.avatar}</div>
+    <div class="typing-indicator"><span></span><span></span><span></span></div>`;
+  conv.appendChild(wrap);
+  $('chatWindow').scrollTop = $('chatWindow').scrollHeight;
+}
+
+function removeTyping() {
+  const t = $('typing');
+  if (t) t.remove();
+}
+
+function escapeHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ============================================================
+// Mock response logic
+// ============================================================
+function findResponse(userMsg) {
+  const p = personaData[activePersona];
+  const msg = userMsg.toLowerCase();
+  for (const r of p.responses) {
+    if (r.match.some(m => msg.includes(m.toLowerCase()))) {
+      return r;
+    }
+  }
+  return p.fallback;
+}
+
+// ============================================================
+// Actions
+// ============================================================
+function askPrompt(text) {
+  $('chatInput').value = text;
+  $('chatForm').dispatchEvent(new Event('submit'));
+}
+
+function resetChat() {
+  renderGreeting();
+}
+
+function closeWelcome() {
+  $('welcomeOverlay').style.display = 'none';
+}
+
+function switchPersona(key) {
+  activePersona = key;
+  document.querySelectorAll('.persona-card').forEach(c => c.classList.remove('active'));
+  document.querySelector(`.persona-card[data-persona="${key}"]`).classList.add('active');
+  renderHeader();
+  renderRightPanel();
+  renderQuickPrompts();
+  renderGreeting();
+}
+
+// ============================================================
+// Wire events
+// ============================================================
+document.querySelectorAll('.persona-card[data-persona]').forEach(card => {
+  card.addEventListener('click', () => switchPersona(card.dataset.persona));
+});
+
+$('chatForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const input = $('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+
+  appendMessage('user', { text });
+  input.value = '';
+  appendTyping();
+
+  const delay = 1200 + Math.random() * 1000;
+  setTimeout(() => {
+    removeTyping();
+    const resp = findResponse(text);
+    appendMessage('persona', resp);
+  }, delay);
+});
+
+// ============================================================
+// Bootstrap
+// ============================================================
+window.addEventListener('DOMContentLoaded', () => {
+  renderHeader();
+  renderRightPanel();
+  renderQuickPrompts();
+  renderGreeting();
+  $('chatInput').focus();
+});
+
+// ============================================================
+// API integration hook (for future v0.2)
+// ============================================================
+// To wire to real Anthropic API, replace findResponse() with:
+//
+// async function callRealAPI(userMsg) {
+//   const r = await fetch('http://localhost:8000/v1/chat', {
+//     method: 'POST',
+//     headers: {'Content-Type': 'application/json'},
+//     body: JSON.stringify({
+//       persona_id: activePersona,
+//       message: userMsg,
+//       session_id: 'web_' + Date.now()
+//     })
+//   });
+//   const data = await r.json();
+//   return { text: data.text, citations: data.citations };
+// }
+</script>
+
+</body>
+</html>
